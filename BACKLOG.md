@@ -38,6 +38,18 @@ data centers, minimal map. Anything here needs a named data source before it mov
   view: strongest rule currently in force per county, once several counties have rows. Needed soon:
   Frederick's removal of data centers and Fairfax's zoning standards currently shade the same color.
 
+## Map: zoning and land use layer
+Goal: see how residential, commercial, industrial, and other uses sit against the grid and data centers.
+Zoning (what the rules allow) and land use (what is on the ground) are different layers; both matter here.
+- Official zoning: each county, city, and town publishes its own GIS (14 jurisdictions plus towns), with
+  different district names, formats, and licenses. Needs a source and license check per jurisdiction and a
+  crosswalk from local districts to a few shared categories. A project of its own.
+- Land use from OSM `landuse=*` polygons: same dated Geofabrik extract and ODbL license as the other layers,
+  one builder. Shows current use, not what zoning permits, and OSM coverage is uneven.
+- Possible first slice: only the districts where data centers are allowed (e.g. Loudoun's, Culpeper town's
+  Data Center Overlay), since those tie directly to the policy rows.
+- Overlaps v2 step 3 (homes and schools near data centers).
+
 ## Map: individual building footprints
 - The v1 basemap stops at zoom 14 (86 MB), where buildings are merged blocks. Zoom 15 has separate
   footprints but is too large for a single file in the repo (161 MB for the counties alone, measured
