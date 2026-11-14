@@ -678,5 +678,39 @@
     "source_type": "reporting",
     "as_of": "2026-11-08",
     "notes": "Public hearing on the 2025-07-08 agenda (https://meetings.municode.com/adaHtmlDocument/index?cc=WARRNTONVA&me=73e566fe460742968a7624b26f0b3cf0&ip=False); minutes not found online. Vote 6-0 with McGuire absent per FauquierNow 2025-07-11. About 76 industrial parcels (about 290 acres) affected per the staff report as reported. Does not affect the special use permit approved in February 2023 for Amazon's Blackwell Road data center, which is still in litigation (events layer). Data centers had been allowed since a 2021 zoning amendment, which plaintiffs argue was improperly adopted; that amendment's date not yet sourced."
+  },
+  {
+    "policy_id": "LEESBURG-TLZNOA2024-0001",
+    "geoid": "51107",
+    "jurisdiction": "Loudoun County",
+    "town": "Leesburg",
+    "date": "2024-05-02",
+    "stage": "proposed",
+    "action": "zoning_amendment",
+    "threshold_mw": "",
+    "topics": "siting",
+    "summary": "Planning Commission public hearing on zoning amendment TLZNOA2024-0001, making data centers a special exception use with minimum use standards in the I-1 (Industrial/Research Park) and PEC (Planned Employment Center) districts.",
+    "source_title": "TLZNOA2024-0001 Data Center Special Exception (Town of Leesburg public hearing notice)",
+    "source_url": "https://www.leesburgva.gov/Home/Components/Calendar/Event/36142/60",
+    "source_type": "primary",
+    "as_of": "2026-11-13",
+    "notes": "Amends Secs. 6.7, 8.6, and 9.2 of the town zoning ordinance. Planning Commission recommendation not read."
+  },
+  {
+    "policy_id": "LEESBURG-TLZNOA2024-0001",
+    "geoid": "51107",
+    "jurisdiction": "Loudoun County",
+    "town": "Leesburg",
+    "date": "2024-05-14",
+    "stage": "adopted",
+    "action": "zoning_amendment",
+    "threshold_mw": "",
+    "topics": "siting",
+    "summary": "Town Council made data centers a special exception use, ending by-right approval in the town's industrial and employment districts; every new data center now needs Planning Commission and Town Council hearings.",
+    "source_title": "Leesburg Council Imposes Special Exception Requirement for Data Centers (Loudoun Now)",
+    "source_url": "https://www.loudounnow.com/news/leesburg/leesburg-council-imposes-special-exception-requirement-for-data-centers/article_4278a8e2-12f2-11ef-a6b7-ff925647a4d3.html",
+    "source_type": "reporting",
+    "as_of": "2026-11-13",
+    "notes": "Public hearing item 14.b on the Council's 2024-05-14 agenda (https://leesburgva.granicus.com/AgendaViewer.php?view_id=2&clip_id=2309); minutes and ordinance not read (town site refuses automated fetches and serves PDFs as downloads). Staff said it would not affect current applications (Loudoun Now 2024-05-15). Seen only in search results, not read: Ord. No. 2024-O-012; a 6-1 vote (Loudoun Times); coverage of substations as well as data centers; and a town annual report saying all districts. Data center use standards adopted 2023 are a separate, uncoded action."
   }
 ]
