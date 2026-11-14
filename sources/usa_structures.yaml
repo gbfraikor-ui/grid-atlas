@@ -1,0 +1,23 @@
+# Source config: FEMA USA Structures, Virginia. Building footprints with an occupancy class.
+# pipeline/fetch.py reads this file to know what to download and how to cite it.
+# Statewide file; the builder keeps only buildings near the region's data centers.
+
+id: usa_structures
+title: USA Structures, Virginia (Deliverable 2025-06-06)
+publisher: Federal Emergency Management Agency (FEMA) and Oak Ridge National Laboratory (ORNL)
+url: https://fema-femadata.s3.us-east-1.amazonaws.com/Partners/ORNL/USA_Structures/Virginia/Deliverable20250606VA.zip
+format: file geodatabase (zipped), layer VA_Structures
+license: CC BY 4.0 (attribute FEMA and ORNL)
+
+# License: FEMA's own metadata in the zip (VA_Structures_metadata.xml) lists no use or access
+# constraints. Copies FEMA data is published through on ArcGIS Online carry CC BY 4.0, so we
+# follow that and credit FEMA and ORNL. Download page: https://gis-fema.hub.arcgis.com/pages/usa-structures-data
+
+# Fields used: OCC_CLS (top-level occupancy class, FEMA Building Occupancy Classification standard
+# of 2018-07-31), PRIM_OCC (primary use within that class), and the footprint geometry.
+# Never read or publish PROP_ADDR, PROP_CITY, PROP_ZIP (street addresses) or individual footprints;
+# the site gets counts only.
+# Occupancy class comes partly from a spatial join with LightBox SmartParcels (commercial parcel
+# data, 2021-06-01) per the metadata lineage. Buildings under 450 sq ft are not included.
+
+# Checked 2026-11-14: HTTP 200, about 621 MB, last modified 2025-06-11.

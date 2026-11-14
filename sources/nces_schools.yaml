@@ -1,0 +1,18 @@
+# Source config: NCES public school locations, school year 2024-25.
+# pipeline/fetch.py reads this file to know what to download and how to cite it.
+# National file; the builder keeps only schools in the region's jurisdictions.
+
+id: nces_schools
+title: EDGE Geocode, Public School Locations 2024-25
+publisher: National Center for Education Statistics (NCES), U.S. Department of Education
+url: https://nces.ed.gov/programs/edge/data/EDGE_GEOCODE_PUBLICSCH_2425.zip
+format: zip with a shapefile (Shapefile_SCH.zip), text, Excel, and SAS versions
+license: Public domain (U.S. federal government work)
+
+# One point per public school, geocoded from the school's address in the Common Core of Data.
+# The point is not the school grounds, so distances run from that point.
+# Public schools only: private schools are in a separate, older NCES survey (not used).
+# Catalog page: https://catalog.data.gov/dataset/public-school-locations-2024-25
+
+# Checked 2026-11-14: HTTP 200, about 30 MB, last modified 2025-12-19.
+# Rows carry the school name, address, 5-digit county FIPS, latitude, and longitude.
