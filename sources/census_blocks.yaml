@@ -1,0 +1,21 @@
+# Source config: Census 2020 tabulation blocks for Virginia, with population and housing counts.
+# pipeline/fetch.py reads this file to know what to download and how to cite it.
+# Statewide file; the builder keeps only blocks in the region's jurisdictions.
+
+id: census_blocks
+title: TIGER/Line Shapefile, 2020, Virginia, 2020 Census Tabulation Blocks
+publisher: U.S. Census Bureau
+url: https://www2.census.gov/geo/tiger/TIGER2020/TABBLOCK20/tl_2020_51_tabblock20.zip
+format: shapefile (zipped)
+license: Public domain (U.S. federal government work)
+
+# Fields used: GEOID20 (block id), POP20 (2020 population), HOUSING20 (2020 housing units),
+# ALAND20 (land area, m2). Counts are from the 2020 Census redistricting data (P.L. 94-171),
+# which the Census Bureau protects with differential privacy: single-block counts are noisy,
+# sums over many blocks are reliable. Report totals, not individual blocks.
+
+# Why TIGER/Line here and not the cartographic boundary file: only TIGER/Line has
+# block-level shapes with POP20 and HOUSING20 attached.
+
+# Checked 2026-11-14: HTTP 200, about 311 MB zipped (shapefile about 287 MB),
+# 163,491 blocks, last modified 2023-01-06. Fields read from the zip's .dbf header.
