@@ -8,7 +8,7 @@ Reads:  data/processed/<region>/data_centers.geojson, substations.geojson
 Writes: data/processed/<region>/rings.geojson         one merged shape per layer and distance
 
 These are reference distances measured from mapped OSM features, not legal setbacks: ordinances
-measure from lot lines or property boundaries, and substations here are single points.
+measure from lot lines or property boundaries; we measure from OSM outlines (a few are points).
 """
 
 import argparse

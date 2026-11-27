@@ -13,8 +13,8 @@ Writes: data/processed/<region>/buildings_near.csv   counts per layer, distance,
 
 Method: for every residential building and school, the distance to the nearest data center
 (or substation) is measured edge to edge in a local projection in meters, then compared with each
-rule distance. Data centers are OSM outlines (a few points); substations are single points inside
-the site, not fence lines; schools are address points, not school grounds; homes are FEMA footprints,
+rule distance. Data centers and substations are OSM outlines (a few points only); schools are
+address points, not school grounds; homes are FEMA footprints,
 not lot lines (Fairfax measures to residential lot lines). A residential building counts once however
 many homes it holds, so multi-family buildings are counted separately as well.
 Street addresses in the FEMA file are never read.

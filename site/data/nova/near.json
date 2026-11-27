@@ -3,7 +3,7 @@
     "people": "Census 2020 population in blocks touched by the ring, times the share of each block's area inside it. Assumes people are spread evenly across a block, so it overcounts at short distances where data centers sit in large blocks; use building counts there.",
     "residential_buildings": "FEMA residential building footprints whose nearest edge is within the distance. One building counts once however many homes it holds.",
     "public_schools": "NCES public school address points within the distance (the point, not the grounds).",
-    "distances": "Measured from OSM data center outlines and substation points, not from lot lines or fences. Reference distances, not legal setbacks."
+    "distances": "Measured from OSM data center and substation outlines (a few are points only), not from lot lines. Reference distances, not legal setbacks."
   },
   "sources": {
     "census_blocks": {
@@ -310,39 +310,39 @@
       "layer": "substations",
       "distance_ft": 200,
       "geoid": "51013",
-      "people": 356,
-      "housing_units": 199,
-      "residential_buildings": 19,
-      "multi_family_buildings": 3,
+      "people": 889,
+      "housing_units": 507,
+      "residential_buildings": 54,
+      "multi_family_buildings": 4,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 200,
       "geoid": "51047",
-      "people": 18,
-      "housing_units": 7,
-      "residential_buildings": 0,
-      "multi_family_buildings": 0,
+      "people": 40,
+      "housing_units": 15,
+      "residential_buildings": 5,
+      "multi_family_buildings": 2,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 200,
       "geoid": "51059",
-      "people": 528,
-      "housing_units": 194,
-      "residential_buildings": 66,
-      "multi_family_buildings": 3,
+      "people": 1337,
+      "housing_units": 500,
+      "residential_buildings": 198,
+      "multi_family_buildings": 5,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 200,
       "geoid": "51061",
-      "people": 4,
-      "housing_units": 1,
-      "residential_buildings": 6,
+      "people": 16,
+      "housing_units": 5,
+      "residential_buildings": 10,
       "multi_family_buildings": 0,
       "public_schools": 0
     },
@@ -350,9 +350,9 @@
       "layer": "substations",
       "distance_ft": 200,
       "geoid": "51069",
-      "people": 23,
-      "housing_units": 8,
-      "residential_buildings": 3,
+      "people": 66,
+      "housing_units": 23,
+      "residential_buildings": 10,
       "multi_family_buildings": 0,
       "public_schools": 0
     },
@@ -360,29 +360,29 @@
       "layer": "substations",
       "distance_ft": 200,
       "geoid": "51107",
-      "people": 111,
-      "housing_units": 43,
-      "residential_buildings": 11,
-      "multi_family_buildings": 1,
+      "people": 375,
+      "housing_units": 135,
+      "residential_buildings": 27,
+      "multi_family_buildings": 2,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 200,
       "geoid": "51153",
-      "people": 340,
-      "housing_units": 126,
-      "residential_buildings": 28,
-      "multi_family_buildings": 8,
+      "people": 873,
+      "housing_units": 331,
+      "residential_buildings": 69,
+      "multi_family_buildings": 20,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 200,
       "geoid": "51179",
-      "people": 33,
-      "housing_units": 10,
-      "residential_buildings": 1,
+      "people": 101,
+      "housing_units": 35,
+      "residential_buildings": 8,
       "multi_family_buildings": 0,
       "public_schools": 0
     },
@@ -390,49 +390,49 @@
       "layer": "substations",
       "distance_ft": 200,
       "geoid": "51510",
-      "people": 146,
-      "housing_units": 95,
-      "residential_buildings": 0,
-      "multi_family_buildings": 0,
+      "people": 400,
+      "housing_units": 265,
+      "residential_buildings": 7,
+      "multi_family_buildings": 2,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 200,
       "geoid": "51683",
-      "people": 74,
-      "housing_units": 35,
-      "residential_buildings": 5,
-      "multi_family_buildings": 0,
+      "people": 237,
+      "housing_units": 111,
+      "residential_buildings": 14,
+      "multi_family_buildings": 2,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 200,
       "geoid": "51685",
-      "people": 21,
-      "housing_units": 6,
-      "residential_buildings": 0,
-      "multi_family_buildings": 0,
+      "people": 48,
+      "housing_units": 13,
+      "residential_buildings": 2,
+      "multi_family_buildings": 2,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 500,
       "geoid": "51013",
-      "people": 2615,
-      "housing_units": 1551,
-      "residential_buildings": 141,
-      "multi_family_buildings": 23,
+      "people": 4341,
+      "housing_units": 2591,
+      "residential_buildings": 236,
+      "multi_family_buildings": 56,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 500,
       "geoid": "51047",
-      "people": 89,
-      "housing_units": 34,
-      "residential_buildings": 19,
+      "people": 130,
+      "housing_units": 49,
+      "residential_buildings": 28,
       "multi_family_buildings": 3,
       "public_schools": 0
     },
@@ -440,19 +440,19 @@
       "layer": "substations",
       "distance_ft": 500,
       "geoid": "51059",
-      "people": 3878,
-      "housing_units": 1439,
-      "residential_buildings": 624,
-      "multi_family_buildings": 18,
+      "people": 6271,
+      "housing_units": 2361,
+      "residential_buildings": 1071,
+      "multi_family_buildings": 42,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 500,
       "geoid": "51061",
-      "people": 29,
-      "housing_units": 9,
-      "residential_buildings": 24,
+      "people": 53,
+      "housing_units": 17,
+      "residential_buildings": 42,
       "multi_family_buildings": 0,
       "public_schools": 0
     },
@@ -460,9 +460,9 @@
       "layer": "substations",
       "distance_ft": 500,
       "geoid": "51069",
-      "people": 141,
-      "housing_units": 49,
-      "residential_buildings": 25,
+      "people": 223,
+      "housing_units": 79,
+      "residential_buildings": 52,
       "multi_family_buildings": 0,
       "public_schools": 0
     },
@@ -470,59 +470,59 @@
       "layer": "substations",
       "distance_ft": 500,
       "geoid": "51107",
-      "people": 755,
-      "housing_units": 285,
-      "residential_buildings": 73,
-      "multi_family_buildings": 4,
+      "people": 1338,
+      "housing_units": 482,
+      "residential_buildings": 156,
+      "multi_family_buildings": 5,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 500,
       "geoid": "51153",
-      "people": 2403,
-      "housing_units": 879,
-      "residential_buildings": 200,
-      "multi_family_buildings": 34,
+      "people": 3569,
+      "housing_units": 1295,
+      "residential_buildings": 332,
+      "multi_family_buildings": 49,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 500,
       "geoid": "51179",
-      "people": 187,
-      "housing_units": 64,
-      "residential_buildings": 30,
-      "multi_family_buildings": 0,
+      "people": 310,
+      "housing_units": 109,
+      "residential_buildings": 61,
+      "multi_family_buildings": 4,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 500,
       "geoid": "51510",
-      "people": 917,
-      "housing_units": 583,
-      "residential_buildings": 18,
-      "multi_family_buildings": 5,
+      "people": 1630,
+      "housing_units": 1055,
+      "residential_buildings": 34,
+      "multi_family_buildings": 11,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 500,
       "geoid": "51683",
-      "people": 546,
-      "housing_units": 249,
-      "residential_buildings": 39,
-      "multi_family_buildings": 5,
+      "people": 850,
+      "housing_units": 384,
+      "residential_buildings": 81,
+      "multi_family_buildings": 11,
       "public_schools": 1
     },
     {
       "layer": "substations",
       "distance_ft": 500,
       "geoid": "51685",
-      "people": 100,
-      "housing_units": 28,
-      "residential_buildings": 6,
+      "people": 156,
+      "housing_units": 44,
+      "residential_buildings": 10,
       "multi_family_buildings": 2,
       "public_schools": 0
     },
@@ -530,39 +530,39 @@
       "layer": "substations",
       "distance_ft": 750,
       "geoid": "51013",
-      "people": 7057,
-      "housing_units": 4195,
-      "residential_buildings": 399,
-      "multi_family_buildings": 93,
+      "people": 9639,
+      "housing_units": 5653,
+      "residential_buildings": 574,
+      "multi_family_buildings": 135,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 750,
       "geoid": "51047",
-      "people": 190,
-      "housing_units": 77,
-      "residential_buildings": 45,
-      "multi_family_buildings": 4,
+      "people": 238,
+      "housing_units": 95,
+      "residential_buildings": 66,
+      "multi_family_buildings": 12,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 750,
       "geoid": "51059",
-      "people": 9544,
-      "housing_units": 3563,
-      "residential_buildings": 1640,
-      "multi_family_buildings": 75,
-      "public_schools": 0
+      "people": 13721,
+      "housing_units": 5143,
+      "residential_buildings": 2308,
+      "multi_family_buildings": 113,
+      "public_schools": 1
     },
     {
       "layer": "substations",
       "distance_ft": 750,
       "geoid": "51061",
-      "people": 66,
-      "housing_units": 22,
-      "residential_buildings": 54,
+      "people": 99,
+      "housing_units": 32,
+      "residential_buildings": 86,
       "multi_family_buildings": 0,
       "public_schools": 0
     },
@@ -570,9 +570,9 @@
       "layer": "substations",
       "distance_ft": 750,
       "geoid": "51069",
-      "people": 311,
-      "housing_units": 110,
-      "residential_buildings": 94,
+      "people": 425,
+      "housing_units": 152,
+      "residential_buildings": 152,
       "multi_family_buildings": 0,
       "public_schools": 0
     },
@@ -580,29 +580,29 @@
       "layer": "substations",
       "distance_ft": 750,
       "geoid": "51107",
-      "people": 1746,
-      "housing_units": 648,
-      "residential_buildings": 213,
-      "multi_family_buildings": 7,
+      "people": 2650,
+      "housing_units": 937,
+      "residential_buildings": 384,
+      "multi_family_buildings": 12,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 750,
       "geoid": "51153",
-      "people": 5697,
-      "housing_units": 2016,
-      "residential_buildings": 573,
-      "multi_family_buildings": 67,
+      "people": 7259,
+      "housing_units": 2550,
+      "residential_buildings": 814,
+      "multi_family_buildings": 98,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 750,
       "geoid": "51179",
-      "people": 398,
-      "housing_units": 137,
-      "residential_buildings": 91,
+      "people": 566,
+      "housing_units": 199,
+      "residential_buildings": 130,
       "multi_family_buildings": 4,
       "public_schools": 0
     },
@@ -610,29 +610,29 @@
       "layer": "substations",
       "distance_ft": 750,
       "geoid": "51510",
-      "people": 2458,
-      "housing_units": 1563,
-      "residential_buildings": 46,
-      "multi_family_buildings": 12,
+      "people": 3768,
+      "housing_units": 2423,
+      "residential_buildings": 86,
+      "multi_family_buildings": 25,
       "public_schools": 0
     },
     {
       "layer": "substations",
       "distance_ft": 750,
       "geoid": "51683",
-      "people": 1165,
-      "housing_units": 517,
-      "residential_buildings": 117,
-      "multi_family_buildings": 12,
+      "people": 1614,
+      "housing_units": 708,
+      "residential_buildings": 149,
+      "multi_family_buildings": 17,
       "public_schools": 1
     },
     {
       "layer": "substations",
       "distance_ft": 750,
       "geoid": "51685",
-      "people": 268,
-      "housing_units": 78,
-      "residential_buildings": 13,
+      "people": 391,
+      "housing_units": 114,
+      "residential_buildings": 21,
       "multi_family_buildings": 3,
       "public_schools": 0
     },
@@ -640,39 +640,39 @@
       "layer": "substations",
       "distance_ft": 5280,
       "geoid": "51013",
-      "people": 182120,
-      "housing_units": 94930,
-      "residential_buildings": 22101,
-      "multi_family_buildings": 1692,
-      "public_schools": 27
+      "people": 185036,
+      "housing_units": 96241,
+      "residential_buildings": 22533,
+      "multi_family_buildings": 1776,
+      "public_schools": 29
     },
     {
       "layer": "substations",
       "distance_ft": 5280,
       "geoid": "51047",
-      "people": 7085,
-      "housing_units": 2670,
-      "residential_buildings": 1966,
-      "multi_family_buildings": 86,
+      "people": 7444,
+      "housing_units": 2781,
+      "residential_buildings": 2061,
+      "multi_family_buildings": 89,
       "public_schools": 1
     },
     {
       "layer": "substations",
       "distance_ft": 5280,
       "geoid": "51059",
-      "people": 545810,
-      "housing_units": 206504,
-      "residential_buildings": 94926,
-      "multi_family_buildings": 4177,
-      "public_schools": 103
+      "people": 570686,
+      "housing_units": 215972,
+      "residential_buildings": 99390,
+      "multi_family_buildings": 4340,
+      "public_schools": 106
     },
     {
       "layer": "substations",
       "distance_ft": 5280,
       "geoid": "51061",
-      "people": 4965,
-      "housing_units": 1800,
-      "residential_buildings": 2580,
+      "people": 5366,
+      "housing_units": 1941,
+      "residential_buildings": 2718,
       "multi_family_buildings": 0,
       "public_schools": 1
     },
@@ -680,39 +680,39 @@
       "layer": "substations",
       "distance_ft": 5280,
       "geoid": "51069",
-      "people": 15590,
-      "housing_units": 5765,
-      "residential_buildings": 4880,
-      "multi_family_buildings": 25,
+      "people": 16213,
+      "housing_units": 6002,
+      "residential_buildings": 5066,
+      "multi_family_buildings": 26,
       "public_schools": 4
     },
     {
       "layer": "substations",
       "distance_ft": 5280,
       "geoid": "51107",
-      "people": 116040,
-      "housing_units": 40515,
-      "residential_buildings": 20792,
-      "multi_family_buildings": 394,
+      "people": 125704,
+      "housing_units": 43707,
+      "residential_buildings": 22576,
+      "multi_family_buildings": 410,
       "public_schools": 26
     },
     {
       "layer": "substations",
       "distance_ft": 5280,
       "geoid": "51153",
-      "people": 224883,
-      "housing_units": 73408,
-      "residential_buildings": 41776,
-      "multi_family_buildings": 2070,
+      "people": 231977,
+      "housing_units": 75674,
+      "residential_buildings": 43383,
+      "multi_family_buildings": 2142,
       "public_schools": 57
     },
     {
       "layer": "substations",
       "distance_ft": 5280,
       "geoid": "51179",
-      "people": 19433,
-      "housing_units": 6531,
-      "residential_buildings": 6032,
+      "people": 20439,
+      "housing_units": 6855,
+      "residential_buildings": 6437,
       "multi_family_buildings": 29,
       "public_schools": 5
     },
@@ -720,19 +720,19 @@
       "layer": "substations",
       "distance_ft": 5280,
       "geoid": "51510",
-      "people": 71392,
-      "housing_units": 37938,
-      "residential_buildings": 6706,
-      "multi_family_buildings": 579,
+      "people": 74611,
+      "housing_units": 39653,
+      "residential_buildings": 6915,
+      "multi_family_buildings": 634,
       "public_schools": 6
     },
     {
       "layer": "substations",
       "distance_ft": 5280,
       "geoid": "51600",
-      "people": 292,
-      "housing_units": 102,
-      "residential_buildings": 89,
+      "people": 361,
+      "housing_units": 124,
+      "residential_buildings": 101,
       "multi_family_buildings": 1,
       "public_schools": 0
     },
@@ -740,39 +740,39 @@
       "layer": "substations",
       "distance_ft": 5280,
       "geoid": "51610",
-      "people": 10700,
-      "housing_units": 4797,
-      "residential_buildings": 1761,
-      "multi_family_buildings": 103,
+      "people": 11312,
+      "housing_units": 5019,
+      "residential_buildings": 1923,
+      "multi_family_buildings": 104,
       "public_schools": 4
     },
     {
       "layer": "substations",
       "distance_ft": 5280,
       "geoid": "51683",
-      "people": 38378,
-      "housing_units": 12641,
-      "residential_buildings": 5855,
-      "multi_family_buildings": 164,
+      "people": 38914,
+      "housing_units": 12831,
+      "residential_buildings": 5976,
+      "multi_family_buildings": 168,
       "public_schools": 12
     },
     {
       "layer": "substations",
       "distance_ft": 5280,
       "geoid": "51685",
-      "people": 11313,
-      "housing_units": 3663,
-      "residential_buildings": 1809,
-      "multi_family_buildings": 89,
+      "people": 11660,
+      "housing_units": 3762,
+      "residential_buildings": 1907,
+      "multi_family_buildings": 90,
       "public_schools": 2
     },
     {
       "layer": "substations",
       "distance_ft": 5280,
       "geoid": "51840",
-      "people": 562,
-      "housing_units": 219,
-      "residential_buildings": 216,
+      "people": 599,
+      "housing_units": 236,
+      "residential_buildings": 233,
       "multi_family_buildings": 20,
       "public_schools": 1
     }
@@ -784,7 +784,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": 525.0,
-      "substations_ft": 1176.0
+      "substations_ft": 1092.0
     },
     {
       "nces_id": "510313001300",
@@ -792,7 +792,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": 840.0,
-      "substations_ft": 5065.0
+      "substations_ft": 5005.0
     },
     {
       "nces_id": "510313002851",
@@ -808,7 +808,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": 944.0,
-      "substations_ft": 2354.0
+      "substations_ft": 2206.0
     },
     {
       "nces_id": "510225003091",
@@ -816,7 +816,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": 993.0,
-      "substations_ft": 1353.0
+      "substations_ft": 1276.0
     },
     {
       "nces_id": "510225002285",
@@ -832,7 +832,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": 1271.0,
-      "substations_ft": 2799.0
+      "substations_ft": 2374.0
     },
     {
       "nces_id": "510126000478",
@@ -848,7 +848,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": 1293.0,
-      "substations_ft": 3984.0
+      "substations_ft": 3956.0
     },
     {
       "nces_id": "510236000977",
@@ -856,7 +856,7 @@
       "geoid": "51683",
       "county": "Manassas city",
       "data_centers_ft": 1564.0,
-      "substations_ft": 3910.0
+      "substations_ft": 3536.0
     },
     {
       "nces_id": "510313002753",
@@ -864,7 +864,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": 1578.0,
-      "substations_ft": 1320.0
+      "substations_ft": 1306.0
     },
     {
       "nces_id": "510236002067",
@@ -872,7 +872,7 @@
       "geoid": "51683",
       "county": "Manassas city",
       "data_centers_ft": 1637.0,
-      "substations_ft": 2905.0
+      "substations_ft": 2544.0
     },
     {
       "nces_id": "510313001321",
@@ -880,7 +880,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": 1655.0,
-      "substations_ft": 2882.0
+      "substations_ft": 2370.0
     },
     {
       "nces_id": "510126000458",
@@ -896,7 +896,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": 1819.0,
-      "substations_ft": 2830.0
+      "substations_ft": 2676.0
     },
     {
       "nces_id": "510126000587",
@@ -944,7 +944,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": 2182.0,
-      "substations_ft": 3403.0
+      "substations_ft": 2885.0
     },
     {
       "nces_id": "510225002776",
@@ -968,7 +968,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": 2450.0,
-      "substations_ft": 3125.0
+      "substations_ft": 2965.0
     },
     {
       "nces_id": "510225002989",
@@ -976,7 +976,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": 2450.0,
-      "substations_ft": 3125.0
+      "substations_ft": 2965.0
     },
     {
       "nces_id": "510126002008",
@@ -1016,7 +1016,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": 2498.0,
-      "substations_ft": 3043.0
+      "substations_ft": 2708.0
     },
     {
       "nces_id": "510313002200",
@@ -1032,7 +1032,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": 2602.0,
-      "substations_ft": 3612.0
+      "substations_ft": 3467.0
     },
     {
       "nces_id": "510126000470",
@@ -1040,7 +1040,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": 2627.0,
-      "substations_ft": 3420.0
+      "substations_ft": 3022.0
     },
     {
       "nces_id": "510313003021",
@@ -1048,7 +1048,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": 2706.0,
-      "substations_ft": 2270.0
+      "substations_ft": 2233.0
     },
     {
       "nces_id": "510313002968",
@@ -1056,7 +1056,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": 2774.0,
-      "substations_ft": 4295.0
+      "substations_ft": 3890.0
     },
     {
       "nces_id": "510225000921",
@@ -1072,7 +1072,7 @@
       "geoid": "51683",
       "county": "Manassas city",
       "data_centers_ft": 2983.0,
-      "substations_ft": 2908.0
+      "substations_ft": 2831.0
     },
     {
       "nces_id": "510225000913",
@@ -1080,7 +1080,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": 3015.0,
-      "substations_ft": 3764.0
+      "substations_ft": 3710.0
     },
     {
       "nces_id": "510225002762",
@@ -1088,7 +1088,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": 3238.0,
-      "substations_ft": 4202.0
+      "substations_ft": 3776.0
     },
     {
       "nces_id": "510126000571",
@@ -1096,7 +1096,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": 3401.0,
-      "substations_ft": 3527.0
+      "substations_ft": 3525.0
     },
     {
       "nces_id": "510225001845",
@@ -1112,7 +1112,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": 3839.0,
-      "substations_ft": 4473.0
+      "substations_ft": 4008.0
     },
     {
       "nces_id": "510225000918",
@@ -1120,7 +1120,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": 3991.0,
-      "substations_ft": 2559.0
+      "substations_ft": 2535.0
     },
     {
       "nces_id": "510225002764",
@@ -1128,7 +1128,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": 4008.0,
-      "substations_ft": 4846.0
+      "substations_ft": 4491.0
     },
     {
       "nces_id": "510313002588",
@@ -1160,7 +1160,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": 4342.0,
-      "substations_ft": 4647.0
+      "substations_ft": 4279.0
     },
     {
       "nces_id": "510313001867",
@@ -1176,7 +1176,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": 4427.0,
-      "substations_ft": 4566.0
+      "substations_ft": 4189.0
     },
     {
       "nces_id": "510126000496",
@@ -1192,7 +1192,7 @@
       "geoid": "51683",
       "county": "Manassas city",
       "data_centers_ft": 4639.0,
-      "substations_ft": 3831.0
+      "substations_ft": 3662.0
     },
     {
       "nces_id": "510313002586",
@@ -1232,7 +1232,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": 5116.0,
-      "substations_ft": 3718.0
+      "substations_ft": 3544.0
     },
     {
       "nces_id": "510225000932",
@@ -1248,7 +1248,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": 5156.0,
-      "substations_ft": 2090.0
+      "substations_ft": 1791.0
     },
     {
       "nces_id": "510126002007",
@@ -1256,7 +1256,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": 5168.0,
-      "substations_ft": 5192.0
+      "substations_ft": 5011.0
     },
     {
       "nces_id": "510225002154",
@@ -1288,7 +1288,7 @@
       "geoid": "51069",
       "county": "Frederick County",
       "data_centers_ft": null,
-      "substations_ft": 5091.0
+      "substations_ft": 4987.0
     },
     {
       "nces_id": "510012000044",
@@ -1296,7 +1296,7 @@
       "geoid": "51510",
       "county": "Alexandria city",
       "data_centers_ft": null,
-      "substations_ft": 3683.0
+      "substations_ft": 3528.0
     },
     {
       "nces_id": "510012000047",
@@ -1304,7 +1304,7 @@
       "geoid": "51510",
       "county": "Alexandria city",
       "data_centers_ft": null,
-      "substations_ft": 2565.0
+      "substations_ft": 2322.0
     },
     {
       "nces_id": "510012000048",
@@ -1312,7 +1312,7 @@
       "geoid": "51510",
       "county": "Alexandria city",
       "data_centers_ft": null,
-      "substations_ft": 4644.0
+      "substations_ft": 4537.0
     },
     {
       "nces_id": "510012000050",
@@ -1320,7 +1320,7 @@
       "geoid": "51510",
       "county": "Alexandria city",
       "data_centers_ft": null,
-      "substations_ft": 3445.0
+      "substations_ft": 3397.0
     },
     {
       "nces_id": "510012001826",
@@ -1328,7 +1328,7 @@
       "geoid": "51510",
       "county": "Alexandria city",
       "data_centers_ft": null,
-      "substations_ft": 1656.0
+      "substations_ft": 1478.0
     },
     {
       "nces_id": "510012002999",
@@ -1336,7 +1336,7 @@
       "geoid": "51510",
       "county": "Alexandria city",
       "data_centers_ft": null,
-      "substations_ft": 1990.0
+      "substations_ft": 1832.0
     },
     {
       "nces_id": "510027000013",
@@ -1344,7 +1344,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 3156.0
+      "substations_ft": 3064.0
     },
     {
       "nces_id": "510027000081",
@@ -1352,7 +1352,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 3066.0
+      "substations_ft": 2716.0
     },
     {
       "nces_id": "510027000082",
@@ -1360,7 +1360,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 2388.0
+      "substations_ft": 2096.0
     },
     {
       "nces_id": "510027000084",
@@ -1368,7 +1368,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 4832.0
+      "substations_ft": 4763.0
     },
     {
       "nces_id": "510027000087",
@@ -1376,7 +1376,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 3168.0
+      "substations_ft": 2862.0
     },
     {
       "nces_id": "510027000090",
@@ -1384,7 +1384,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 4441.0
+      "substations_ft": 4163.0
     },
     {
       "nces_id": "510027000093",
@@ -1393,6 +1393,14 @@
       "county": "Arlington County",
       "data_centers_ft": null,
       "substations_ft": 2404.0
+    },
+    {
+      "nces_id": "510027000094",
+      "name": "Alice West Fleet Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 5247.0
     },
     {
       "nces_id": "510027000099",
@@ -1408,7 +1416,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 4341.0
+      "substations_ft": 4253.0
     },
     {
       "nces_id": "510027000101",
@@ -1416,7 +1424,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 4458.0
+      "substations_ft": 4317.0
     },
     {
       "nces_id": "510027000102",
@@ -1424,7 +1432,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 2945.0
+      "substations_ft": 2914.0
     },
     {
       "nces_id": "510027000103",
@@ -1440,7 +1448,15 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 3964.0
+      "substations_ft": 3872.0
+    },
+    {
+      "nces_id": "510027000107",
+      "name": "Swanson Middle",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 5249.0
     },
     {
       "nces_id": "510027000110",
@@ -1448,7 +1464,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 2562.0
+      "substations_ft": 2332.0
     },
     {
       "nces_id": "510027000111",
@@ -1456,7 +1472,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 3884.0
+      "substations_ft": 3764.0
     },
     {
       "nces_id": "510027000112",
@@ -1464,7 +1480,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 1829.0
+      "substations_ft": 1819.0
     },
     {
       "nces_id": "510027000113",
@@ -1472,7 +1488,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 4139.0
+      "substations_ft": 4104.0
     },
     {
       "nces_id": "510027000752",
@@ -1480,7 +1496,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 4831.0
+      "substations_ft": 4693.0
     },
     {
       "nces_id": "510027001067",
@@ -1488,7 +1504,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 2648.0
+      "substations_ft": 2562.0
     },
     {
       "nces_id": "510027001900",
@@ -1496,7 +1512,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 4487.0
+      "substations_ft": 4442.0
     },
     {
       "nces_id": "510027001940",
@@ -1512,7 +1528,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 1692.0
+      "substations_ft": 1598.0
     },
     {
       "nces_id": "510027002404",
@@ -1520,7 +1536,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 2194.0
+      "substations_ft": 2073.0
     },
     {
       "nces_id": "510027002659",
@@ -1528,7 +1544,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 1692.0
+      "substations_ft": 1598.0
     },
     {
       "nces_id": "510027002875",
@@ -1536,7 +1552,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 2947.0
+      "substations_ft": 2934.0
     },
     {
       "nces_id": "510027003006",
@@ -1544,7 +1560,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 4018.0
+      "substations_ft": 3983.0
     },
     {
       "nces_id": "510027003093",
@@ -1552,7 +1568,7 @@
       "geoid": "51013",
       "county": "Arlington County",
       "data_centers_ft": null,
-      "substations_ft": 2015.0
+      "substations_ft": 1916.0
     },
     {
       "nces_id": "510105001959",
@@ -1560,7 +1576,7 @@
       "geoid": "51047",
       "county": "Culpeper County",
       "data_centers_ft": null,
-      "substations_ft": 2269.0
+      "substations_ft": 2125.0
     },
     {
       "nces_id": "510126000059",
@@ -1568,7 +1584,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4921.0
+      "substations_ft": 4875.0
     },
     {
       "nces_id": "510126000073",
@@ -1576,7 +1592,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3612.0
+      "substations_ft": 3377.0
     },
     {
       "nces_id": "510126000423",
@@ -1584,7 +1600,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4439.0
+      "substations_ft": 4218.0
     },
     {
       "nces_id": "510126000424",
@@ -1592,7 +1608,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4876.0
+      "substations_ft": 4649.0
     },
     {
       "nces_id": "510126000426",
@@ -1600,7 +1616,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3407.0
+      "substations_ft": 3282.0
     },
     {
       "nces_id": "510126000428",
@@ -1608,7 +1624,15 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2076.0
+      "substations_ft": 2016.0
+    },
+    {
+      "nces_id": "510126000429",
+      "name": "Belle View Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 5272.0
     },
     {
       "nces_id": "510126000431",
@@ -1616,7 +1640,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2284.0
+      "substations_ft": 2058.0
     },
     {
       "nces_id": "510126000433",
@@ -1627,12 +1651,20 @@
       "substations_ft": 4318.0
     },
     {
+      "nces_id": "510126000435",
+      "name": "Bucknell Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 5219.0
+    },
+    {
       "nces_id": "510126000438",
       "name": "Bush Hill Elementary",
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4847.0
+      "substations_ft": 4663.0
     },
     {
       "nces_id": "510126000439",
@@ -1640,7 +1672,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2709.0
+      "substations_ft": 2657.0
     },
     {
       "nces_id": "510126000442",
@@ -1648,7 +1680,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 1899.0
+      "substations_ft": 1839.0
     },
     {
       "nces_id": "510126000449",
@@ -1656,7 +1688,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3096.0
+      "substations_ft": 3038.0
     },
     {
       "nces_id": "510126000450",
@@ -1664,7 +1696,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3902.0
+      "substations_ft": 3628.0
     },
     {
       "nces_id": "510126000452",
@@ -1672,7 +1704,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2744.0
+      "substations_ft": 2662.0
     },
     {
       "nces_id": "510126000453",
@@ -1680,7 +1712,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2237.0
+      "substations_ft": 2039.0
     },
     {
       "nces_id": "510126000466",
@@ -1688,7 +1720,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4699.0
+      "substations_ft": 4682.0
     },
     {
       "nces_id": "510126000468",
@@ -1696,7 +1728,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4599.0
+      "substations_ft": 4339.0
     },
     {
       "nces_id": "510126000474",
@@ -1712,7 +1744,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3853.0
+      "substations_ft": 3754.0
     },
     {
       "nces_id": "510126000476",
@@ -1728,7 +1760,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3693.0
+      "substations_ft": 3646.0
     },
     {
       "nces_id": "510126000482",
@@ -1736,7 +1768,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3606.0
+      "substations_ft": 3470.0
     },
     {
       "nces_id": "510126000483",
@@ -1744,7 +1776,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4978.0
+      "substations_ft": 4941.0
     },
     {
       "nces_id": "510126000489",
@@ -1752,7 +1784,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2699.0
+      "substations_ft": 2615.0
     },
     {
       "nces_id": "510126000491",
@@ -1760,7 +1792,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3816.0
+      "substations_ft": 3779.0
     },
     {
       "nces_id": "510126000492",
@@ -1768,7 +1800,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3302.0
+      "substations_ft": 3108.0
     },
     {
       "nces_id": "510126000493",
@@ -1776,7 +1808,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4301.0
+      "substations_ft": 4102.0
     },
     {
       "nces_id": "510126000495",
@@ -1784,7 +1816,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4597.0
+      "substations_ft": 4382.0
     },
     {
       "nces_id": "510126000499",
@@ -1792,7 +1824,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 5050.0
+      "substations_ft": 4992.0
     },
     {
       "nces_id": "510126000500",
@@ -1800,7 +1832,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3603.0
+      "substations_ft": 3287.0
     },
     {
       "nces_id": "510126000503",
@@ -1808,7 +1840,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3840.0
+      "substations_ft": 3594.0
     },
     {
       "nces_id": "510126000505",
@@ -1816,7 +1848,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3776.0
+      "substations_ft": 3710.0
     },
     {
       "nces_id": "510126000514",
@@ -1824,7 +1856,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3014.0
+      "substations_ft": 2841.0
     },
     {
       "nces_id": "510126000515",
@@ -1832,7 +1864,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4476.0
+      "substations_ft": 4326.0
     },
     {
       "nces_id": "510126000517",
@@ -1840,7 +1872,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 5225.0
+      "substations_ft": 5041.0
     },
     {
       "nces_id": "510126000519",
@@ -1848,7 +1880,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4480.0
+      "substations_ft": 4249.0
     },
     {
       "nces_id": "510126000522",
@@ -1856,7 +1888,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2475.0
+      "substations_ft": 2406.0
     },
     {
       "nces_id": "510126000526",
@@ -1864,7 +1896,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3985.0
+      "substations_ft": 3865.0
     },
     {
       "nces_id": "510126000527",
@@ -1872,7 +1904,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3859.0
+      "substations_ft": 3792.0
     },
     {
       "nces_id": "510126000529",
@@ -1880,7 +1912,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3697.0
+      "substations_ft": 3546.0
     },
     {
       "nces_id": "510126000532",
@@ -1888,7 +1920,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4491.0
+      "substations_ft": 4344.0
     },
     {
       "nces_id": "510126000536",
@@ -1896,7 +1928,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2382.0
+      "substations_ft": 2364.0
     },
     {
       "nces_id": "510126000540",
@@ -1912,7 +1944,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3789.0
+      "substations_ft": 3675.0
     },
     {
       "nces_id": "510126000548",
@@ -1920,7 +1952,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 1647.0
+      "substations_ft": 1337.0
     },
     {
       "nces_id": "510126000552",
@@ -1928,7 +1960,15 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3887.0
+      "substations_ft": 3486.0
+    },
+    {
+      "nces_id": "510126000556",
+      "name": "Pine Spring Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 5066.0
     },
     {
       "nces_id": "510126000557",
@@ -1936,7 +1976,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4926.0
+      "substations_ft": 4838.0
     },
     {
       "nces_id": "510126000558",
@@ -1944,7 +1984,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 1574.0
+      "substations_ft": 1516.0
     },
     {
       "nces_id": "510126000561",
@@ -1952,7 +1992,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2675.0
+      "substations_ft": 2402.0
     },
     {
       "nces_id": "510126000563",
@@ -1960,7 +2000,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2596.0
+      "substations_ft": 2486.0
     },
     {
       "nces_id": "510126000564",
@@ -1968,7 +2008,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 1772.0
+      "substations_ft": 1227.0
     },
     {
       "nces_id": "510126000567",
@@ -1976,7 +2016,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3750.0
+      "substations_ft": 3396.0
     },
     {
       "nces_id": "510126000570",
@@ -1984,7 +2024,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2179.0
+      "substations_ft": 2177.0
     },
     {
       "nces_id": "510126000572",
@@ -1992,7 +2032,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4725.0
+      "substations_ft": 4535.0
     },
     {
       "nces_id": "510126000575",
@@ -2000,7 +2040,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4213.0
+      "substations_ft": 3695.0
     },
     {
       "nces_id": "510126000576",
@@ -2008,7 +2048,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2617.0
+      "substations_ft": 2356.0
     },
     {
       "nces_id": "510126000577",
@@ -2016,7 +2056,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2928.0
+      "substations_ft": 2916.0
     },
     {
       "nces_id": "510126000579",
@@ -2024,7 +2064,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 5134.0
+      "substations_ft": 4942.0
     },
     {
       "nces_id": "510126000583",
@@ -2040,7 +2080,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3920.0
+      "substations_ft": 3824.0
     },
     {
       "nces_id": "510126000586",
@@ -2056,7 +2096,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4250.0
+      "substations_ft": 4248.0
     },
     {
       "nces_id": "510126000590",
@@ -2064,7 +2104,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 1832.0
+      "substations_ft": 1513.0
     },
     {
       "nces_id": "510126000594",
@@ -2072,7 +2112,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4182.0
+      "substations_ft": 3983.0
     },
     {
       "nces_id": "510126000597",
@@ -2080,7 +2120,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 1913.0
+      "substations_ft": 1739.0
     },
     {
       "nces_id": "510126000598",
@@ -2096,7 +2136,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 1466.0
+      "substations_ft": 1165.0
     },
     {
       "nces_id": "510126001091",
@@ -2104,7 +2144,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2028.0
+      "substations_ft": 1923.0
     },
     {
       "nces_id": "510126001093",
@@ -2112,7 +2152,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3091.0
+      "substations_ft": 2975.0
     },
     {
       "nces_id": "510126001840",
@@ -2120,7 +2160,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3625.0
+      "substations_ft": 3515.0
     },
     {
       "nces_id": "510126001842",
@@ -2128,7 +2168,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4535.0
+      "substations_ft": 4397.0
     },
     {
       "nces_id": "510126001843",
@@ -2144,7 +2184,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3082.0
+      "substations_ft": 2977.0
     },
     {
       "nces_id": "510126001991",
@@ -2152,7 +2192,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4177.0
+      "substations_ft": 4159.0
     },
     {
       "nces_id": "510126002033",
@@ -2160,7 +2200,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2699.0
+      "substations_ft": 2615.0
     },
     {
       "nces_id": "510126002034",
@@ -2168,7 +2208,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 1896.0
+      "substations_ft": 1628.0
     },
     {
       "nces_id": "510126002058",
@@ -2176,7 +2216,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 942.0
+      "substations_ft": 738.0
     },
     {
       "nces_id": "510126002061",
@@ -2184,7 +2224,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4820.0
+      "substations_ft": 4620.0
     },
     {
       "nces_id": "510126002063",
@@ -2192,7 +2232,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 1011.0
+      "substations_ft": 1001.0
     },
     {
       "nces_id": "510126002114",
@@ -2200,7 +2240,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4802.0
+      "substations_ft": 4736.0
     },
     {
       "nces_id": "510126002116",
@@ -2208,7 +2248,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4427.0
+      "substations_ft": 4222.0
     },
     {
       "nces_id": "510126002183",
@@ -2216,7 +2256,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2845.0
+      "substations_ft": 2648.0
     },
     {
       "nces_id": "510126002336",
@@ -2224,7 +2264,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4932.0
+      "substations_ft": 4722.0
     },
     {
       "nces_id": "510126002790",
@@ -2232,7 +2272,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3603.0
+      "substations_ft": 3287.0
     },
     {
       "nces_id": "510126002800",
@@ -2240,7 +2280,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4245.0
+      "substations_ft": 3869.0
     },
     {
       "nces_id": "510126002819",
@@ -2248,7 +2288,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4067.0
+      "substations_ft": 4050.0
     },
     {
       "nces_id": "510126002820",
@@ -2256,7 +2296,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3082.0
+      "substations_ft": 2977.0
     },
     {
       "nces_id": "510126002873",
@@ -2264,7 +2304,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 3849.0
+      "substations_ft": 3781.0
     },
     {
       "nces_id": "510126002939",
@@ -2272,7 +2312,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4921.0
+      "substations_ft": 4875.0
     },
     {
       "nces_id": "510126002945",
@@ -2280,7 +2320,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2699.0
+      "substations_ft": 2615.0
     },
     {
       "nces_id": "510126002946",
@@ -2288,7 +2328,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4599.0
+      "substations_ft": 4339.0
     },
     {
       "nces_id": "510126003000",
@@ -2296,7 +2336,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4599.0
+      "substations_ft": 4339.0
     },
     {
       "nces_id": "510126003008",
@@ -2304,7 +2344,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 4921.0
+      "substations_ft": 4875.0
     },
     {
       "nces_id": "510126003012",
@@ -2312,7 +2352,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 2699.0
+      "substations_ft": 2615.0
     },
     {
       "nces_id": "510126003033",
@@ -2320,7 +2360,7 @@
       "geoid": "51059",
       "county": "Fairfax County",
       "data_centers_ft": null,
-      "substations_ft": 1140.0
+      "substations_ft": 1129.0
     },
     {
       "nces_id": "510129000283",
@@ -2328,7 +2368,7 @@
       "geoid": "51610",
       "county": "Falls Church city",
       "data_centers_ft": null,
-      "substations_ft": 3596.0
+      "substations_ft": 3570.0
     },
     {
       "nces_id": "510129000284",
@@ -2336,7 +2376,7 @@
       "geoid": "51610",
       "county": "Falls Church city",
       "data_centers_ft": null,
-      "substations_ft": 3922.0
+      "substations_ft": 3893.0
     },
     {
       "nces_id": "510129001844",
@@ -2344,7 +2384,7 @@
       "geoid": "51610",
       "county": "Falls Church city",
       "data_centers_ft": null,
-      "substations_ft": 4913.0
+      "substations_ft": 4839.0
     },
     {
       "nces_id": "510129002204",
@@ -2360,7 +2400,7 @@
       "geoid": "51610",
       "county": "Falls Church city",
       "data_centers_ft": null,
-      "substations_ft": 2977.0
+      "substations_ft": 2870.0
     },
     {
       "nces_id": "510132001846",
@@ -2368,7 +2408,7 @@
       "geoid": "51061",
       "county": "Fauquier County",
       "data_centers_ft": null,
-      "substations_ft": 2094.0
+      "substations_ft": 1383.0
     },
     {
       "nces_id": "510147000659",
@@ -2376,7 +2416,7 @@
       "geoid": "51069",
       "county": "Frederick County",
       "data_centers_ft": null,
-      "substations_ft": 2829.0
+      "substations_ft": 2799.0
     },
     {
       "nces_id": "510147001381",
@@ -2384,7 +2424,7 @@
       "geoid": "51069",
       "county": "Frederick County",
       "data_centers_ft": null,
-      "substations_ft": 1685.0
+      "substations_ft": 1475.0
     },
     {
       "nces_id": "510147002337",
@@ -2392,7 +2432,7 @@
       "geoid": "51069",
       "county": "Frederick County",
       "data_centers_ft": null,
-      "substations_ft": 2270.0
+      "substations_ft": 2105.0
     },
     {
       "nces_id": "510225000917",
@@ -2416,7 +2456,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": null,
-      "substations_ft": 4585.0
+      "substations_ft": 4504.0
     },
     {
       "nces_id": "510225002413",
@@ -2424,7 +2464,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": null,
-      "substations_ft": 4354.0
+      "substations_ft": 4156.0
     },
     {
       "nces_id": "510225002448",
@@ -2432,7 +2472,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": null,
-      "substations_ft": 2769.0
+      "substations_ft": 2342.0
     },
     {
       "nces_id": "510225002449",
@@ -2440,7 +2480,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": null,
-      "substations_ft": 4683.0
+      "substations_ft": 4318.0
     },
     {
       "nces_id": "510225002538",
@@ -2448,7 +2488,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": null,
-      "substations_ft": 3109.0
+      "substations_ft": 2887.0
     },
     {
       "nces_id": "510225002809",
@@ -2456,7 +2496,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": null,
-      "substations_ft": 2219.0
+      "substations_ft": 1954.0
     },
     {
       "nces_id": "510225002831",
@@ -2464,7 +2504,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": null,
-      "substations_ft": 3502.0
+      "substations_ft": 3224.0
     },
     {
       "nces_id": "510225002965",
@@ -2472,7 +2512,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": null,
-      "substations_ft": 2151.0
+      "substations_ft": 1734.0
     },
     {
       "nces_id": "510225003026",
@@ -2480,7 +2520,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": null,
-      "substations_ft": 5198.0
+      "substations_ft": 4860.0
     },
     {
       "nces_id": "510225003061",
@@ -2488,7 +2528,7 @@
       "geoid": "51107",
       "county": "Loudoun County",
       "data_centers_ft": null,
-      "substations_ft": 4709.0
+      "substations_ft": 4223.0
     },
     {
       "nces_id": "510236000738",
@@ -2496,7 +2536,7 @@
       "geoid": "51683",
       "county": "Manassas city",
       "data_centers_ft": null,
-      "substations_ft": 2075.0
+      "substations_ft": 1991.0
     },
     {
       "nces_id": "510236000976",
@@ -2504,7 +2544,7 @@
       "geoid": "51683",
       "county": "Manassas city",
       "data_centers_ft": null,
-      "substations_ft": 1399.0
+      "substations_ft": 1346.0
     },
     {
       "nces_id": "510236000978",
@@ -2512,7 +2552,7 @@
       "geoid": "51683",
       "county": "Manassas city",
       "data_centers_ft": null,
-      "substations_ft": 2075.0
+      "substations_ft": 1991.0
     },
     {
       "nces_id": "510236000979",
@@ -2520,7 +2560,7 @@
       "geoid": "51683",
       "county": "Manassas city",
       "data_centers_ft": null,
-      "substations_ft": 3069.0
+      "substations_ft": 2998.0
     },
     {
       "nces_id": "510236002226",
@@ -2528,7 +2568,7 @@
       "geoid": "51683",
       "county": "Manassas city",
       "data_centers_ft": null,
-      "substations_ft": 3565.0
+      "substations_ft": 3477.0
     },
     {
       "nces_id": "510236002637",
@@ -2536,7 +2576,7 @@
       "geoid": "51683",
       "county": "Manassas city",
       "data_centers_ft": null,
-      "substations_ft": 440.0
+      "substations_ft": 369.0
     },
     {
       "nces_id": "510236003034",
@@ -2544,7 +2584,7 @@
       "geoid": "51683",
       "county": "Manassas city",
       "data_centers_ft": null,
-      "substations_ft": 1670.0
+      "substations_ft": 1627.0
     },
     {
       "nces_id": "510236003047",
@@ -2552,7 +2592,7 @@
       "geoid": "51683",
       "county": "Manassas city",
       "data_centers_ft": null,
-      "substations_ft": 2075.0
+      "substations_ft": 1991.0
     },
     {
       "nces_id": "510239000983",
@@ -2560,7 +2600,7 @@
       "geoid": "51685",
       "county": "Manassas Park city",
       "data_centers_ft": null,
-      "substations_ft": 4958.0
+      "substations_ft": 4772.0
     },
     {
       "nces_id": "510239002227",
@@ -2568,7 +2608,7 @@
       "geoid": "51685",
       "county": "Manassas Park city",
       "data_centers_ft": null,
-      "substations_ft": 4359.0
+      "substations_ft": 4175.0
     },
     {
       "nces_id": "510313000186",
@@ -2576,7 +2616,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 4450.0
+      "substations_ft": 4266.0
     },
     {
       "nces_id": "510313000190",
@@ -2584,7 +2624,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 2961.0
+      "substations_ft": 2905.0
     },
     {
       "nces_id": "510313000192",
@@ -2592,7 +2632,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 3820.0
+      "substations_ft": 3685.0
     },
     {
       "nces_id": "510313001170",
@@ -2600,7 +2640,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 4574.0
+      "substations_ft": 4454.0
     },
     {
       "nces_id": "510313001285",
@@ -2608,7 +2648,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 5166.0
+      "substations_ft": 5162.0
     },
     {
       "nces_id": "510313001289",
@@ -2616,7 +2656,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 1713.0
+      "substations_ft": 1694.0
     },
     {
       "nces_id": "510313001290",
@@ -2624,7 +2664,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 3814.0
+      "substations_ft": 3741.0
     },
     {
       "nces_id": "510313001291",
@@ -2632,7 +2672,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 3646.0
+      "substations_ft": 3543.0
     },
     {
       "nces_id": "510313001293",
@@ -2640,7 +2680,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 3803.0
+      "substations_ft": 3621.0
     },
     {
       "nces_id": "510313001294",
@@ -2648,7 +2688,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 1396.0
+      "substations_ft": 1308.0
     },
     {
       "nces_id": "510313001295",
@@ -2656,7 +2696,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 2833.0
+      "substations_ft": 2771.0
     },
     {
       "nces_id": "510313001299",
@@ -2664,7 +2704,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 1568.0
+      "substations_ft": 1483.0
     },
     {
       "nces_id": "510313001305",
@@ -2672,7 +2712,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 4068.0
+      "substations_ft": 3978.0
     },
     {
       "nces_id": "510313001306",
@@ -2680,7 +2720,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 3266.0
+      "substations_ft": 3223.0
     },
     {
       "nces_id": "510313001307",
@@ -2696,7 +2736,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 891.0
+      "substations_ft": 867.0
     },
     {
       "nces_id": "510313001309",
@@ -2704,7 +2744,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 4155.0
+      "substations_ft": 4035.0
     },
     {
       "nces_id": "510313001313",
@@ -2712,7 +2752,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 2266.0
+      "substations_ft": 2252.0
     },
     {
       "nces_id": "510313001315",
@@ -2720,7 +2760,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 1231.0
+      "substations_ft": 1114.0
     },
     {
       "nces_id": "510313001317",
@@ -2728,7 +2768,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 4130.0
+      "substations_ft": 3996.0
     },
     {
       "nces_id": "510313001322",
@@ -2736,7 +2776,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 1538.0
+      "substations_ft": 1475.0
     },
     {
       "nces_id": "510313001323",
@@ -2744,7 +2784,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 3693.0
+      "substations_ft": 3590.0
     },
     {
       "nces_id": "510313001324",
@@ -2752,7 +2792,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 3760.0
+      "substations_ft": 3715.0
     },
     {
       "nces_id": "510313001325",
@@ -2760,7 +2800,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 2285.0
+      "substations_ft": 2270.0
     },
     {
       "nces_id": "510313001326",
@@ -2768,7 +2808,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 1428.0
+      "substations_ft": 1366.0
     },
     {
       "nces_id": "510313001327",
@@ -2776,7 +2816,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 4192.0
+      "substations_ft": 4108.0
     },
     {
       "nces_id": "510313001328",
@@ -2784,7 +2824,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 4646.0
+      "substations_ft": 4547.0
     },
     {
       "nces_id": "510313001857",
@@ -2792,7 +2832,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 3855.0
+      "substations_ft": 3705.0
     },
     {
       "nces_id": "510313001955",
@@ -2800,7 +2840,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 3470.0
+      "substations_ft": 3288.0
     },
     {
       "nces_id": "510313001997",
@@ -2808,7 +2848,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 5249.0
+      "substations_ft": 4987.0
     },
     {
       "nces_id": "510313002039",
@@ -2816,7 +2856,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 2095.0
+      "substations_ft": 1874.0
     },
     {
       "nces_id": "510313002158",
@@ -2824,7 +2864,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 3642.0
+      "substations_ft": 3482.0
     },
     {
       "nces_id": "510313002159",
@@ -2832,7 +2872,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 2592.0
+      "substations_ft": 2404.0
     },
     {
       "nces_id": "510313002198",
@@ -2840,7 +2880,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 3356.0
+      "substations_ft": 3272.0
     },
     {
       "nces_id": "510313002199",
@@ -2848,7 +2888,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 1181.0
+      "substations_ft": 843.0
     },
     {
       "nces_id": "510313002455",
@@ -2856,7 +2896,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 1872.0
+      "substations_ft": 1715.0
     },
     {
       "nces_id": "510313002543",
@@ -2864,7 +2904,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 3403.0
+      "substations_ft": 3360.0
     },
     {
       "nces_id": "510313002584",
@@ -2872,7 +2912,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 2061.0
+      "substations_ft": 1904.0
     },
     {
       "nces_id": "510313002783",
@@ -2888,7 +2928,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 4366.0
+      "substations_ft": 4313.0
     },
     {
       "nces_id": "510313002850",
@@ -2896,7 +2936,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 3405.0
+      "substations_ft": 3307.0
     },
     {
       "nces_id": "510313002852",
@@ -2904,7 +2944,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 3917.0
+      "substations_ft": 3792.0
     },
     {
       "nces_id": "510313003025",
@@ -2912,7 +2952,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 1680.0
+      "substations_ft": 1667.0
     },
     {
       "nces_id": "510313003065",
@@ -2928,7 +2968,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 4829.0
+      "substations_ft": 4253.0
     },
     {
       "nces_id": "510313003125",
@@ -2936,7 +2976,7 @@
       "geoid": "51153",
       "county": "Prince William County",
       "data_centers_ft": null,
-      "substations_ft": 1799.0
+      "substations_ft": 1764.0
     },
     {
       "nces_id": "510366001595",
@@ -2944,7 +2984,7 @@
       "geoid": "51179",
       "county": "Stafford County",
       "data_centers_ft": null,
-      "substations_ft": 3083.0
+      "substations_ft": 2796.0
     },
     {
       "nces_id": "510366001596",
@@ -2952,7 +2992,7 @@
       "geoid": "51179",
       "county": "Stafford County",
       "data_centers_ft": null,
-      "substations_ft": 5052.0
+      "substations_ft": 4832.0
     },
     {
       "nces_id": "510366001602",
@@ -2960,7 +3000,7 @@
       "geoid": "51179",
       "county": "Stafford County",
       "data_centers_ft": null,
-      "substations_ft": 3205.0
+      "substations_ft": 3091.0
     },
     {
       "nces_id": "510366002463",
@@ -2968,7 +3008,7 @@
       "geoid": "51179",
       "county": "Stafford County",
       "data_centers_ft": null,
-      "substations_ft": 2094.0
+      "substations_ft": 1711.0
     },
     {
       "nces_id": "510366002464",
@@ -2976,7 +3016,7 @@
       "geoid": "51179",
       "county": "Stafford County",
       "data_centers_ft": null,
-      "substations_ft": 2555.0
+      "substations_ft": 2193.0
     },
     {
       "nces_id": "510405003024",
@@ -2984,7 +3024,7 @@
       "geoid": "51840",
       "county": "Winchester city",
       "data_centers_ft": null,
-      "substations_ft": 4251.0
+      "substations_ft": 4138.0
     }
   ]
 }

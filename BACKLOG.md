@@ -38,6 +38,21 @@ data centers, minimal map. Anything here needs a named data source before it mov
   view: strongest rule currently in force per county, once several counties have rows. Needed soon:
   Frederick's removal of data centers and Fairfax's zoning standards currently shade the same color.
 
+## Data center profiles (what each one is, how much power)
+Goal: click a data center and see who runs it, what kind it is, its status, and its power, each with a source.
+- Fields: operator, type (hyperscale, colocation, enterprise, crypto), status (operating, under construction,
+  approved, proposed), capacity in MW, serving utility, approval case number, year.
+- A hand-researched table like policy/ (e.g. facilities/<region>.csv), keyed to OSM ids, with source_url,
+  source_type (primary | reporting | none), and as_of on every row. Blank means not found, never estimated.
+- Candidate sources, none checked yet:
+  - OSM tags already in our extract: name, operator (uneven).
+  - Virginia DEQ air permits for backup generators: generator count and rated output per site. Public and
+    primary, but rated generator output is not the same as grid load; label it as such.
+  - County rezoning and special exception files: building area, sometimes MW, case numbers.
+  - Company announcements and news: reporting only, uneven.
+  - Commercial trackers: not usable (license).
+- Never estimate MW from building footprint. Overlaps "Circles sized by data center capacity" below.
+
 ## Map: zoning and land use layer
 Goal: see how residential, commercial, industrial, and other uses sit against the grid and data centers.
 Zoning (what the rules allow) and land use (what is on the ground) are different layers; both matter here.

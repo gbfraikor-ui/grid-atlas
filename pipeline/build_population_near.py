@@ -13,8 +13,8 @@ Method (area share): each layer's features are buffered by each distance and mer
 counted twice. A block cut by the buffer contributes POP20 and HOUSING20 times the share of its area
 inside. That assumes people are spread evenly across a block, which is roughest for large rural
 blocks and at short distances.
-Limits: data centers are measured from their OSM building outlines (a few are points); substations
-are single points, so distances run from a point inside the site, not from the fence line. Only
+Limits: data centers and substations are measured from their OSM outlines (a few are points only),
+not from lot lines or property boundaries. Only
 features and blocks inside the region are used. Census block counts carry deliberate privacy noise;
 the totals here sum many blocks.
 """

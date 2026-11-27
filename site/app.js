@@ -206,7 +206,7 @@ function renderLegend(region) {
       legendRow(NO_VOLTAGE.color, NO_VOLTAGE.label, "swatch-line"),
     );
     if (region.layers.substations.status === "built") {
-      legend.push(legendRow("#d8dee9", "Substation, colored by highest voltage", "swatch-dot"));
+      legend.push(legendRow("#d8dee9", "Substation site as mapped in OSM, colored by highest voltage"));
     }
     legend.push(el("p", { className: "hint", textContent: lines.note }));
   }
@@ -241,7 +241,7 @@ function renderLegend(region) {
           el("span", { className: "meta", textContent: ` (${p.basis.replaceAll(";", ", ")})` })]),
       ])),
       el("div", { className: "legend-row" }, [ringSwatch({ color: SUBSTATION_RING_COLOR, dash: [1, 3] }), "Same distances around substations, for comparison"]),
-      el("p", { className: "hint", textContent: `${region.layers.rings.note} Substations are single points, so their rings start at a point inside the site, not the fence.` }),
+      el("p", { className: "hint", textContent: `${region.layers.rings.note} Measured from OSM outlines of data centers and substations, not from lot lines.` }),
     );
   }
   document.getElementById("legend").replaceChildren(...legend);
@@ -395,7 +395,7 @@ const LAYER_TOGGLES = {
   counties: { label: "Boundaries", color: "#c9d6ea", ids: () => ["counties-glow", "counties-line"] },
   policy: { label: "Policy shading", color: "#e8a94a", ids: () => ["counties-fill"] },
   transmission: { label: "Transmission lines", color: "#4fd8ff", ids: () => ["transmission-glow", "transmission-line", "transmission-hit"] },
-  substations: { label: "Substations", color: "#d8dee9", ids: () => ["substations-circle"] },
+  substations: { label: "Substations", color: "#d8dee9", ids: () => ["substations-fill", "substations-line", "substations-circle"] },
   data_centers: { label: "Data centers", color: DATA_CENTER_COLOR, ids: () => ["data-centers-heat", "data-centers-fill", "data-centers-line"] },
   rings: { label: "Rule-distance rings", color: RING_KINDS.adopted.color, ids: () => ["rings-sub-line", ...Object.keys(RING_KINDS).map((k) => `rings-dc-${k}`), "rings-dc-label"] },
   buildings: { label: "Buildings near data centers", color: USE_COLORS.Residential, ids: () => ["buildings-fill", "buildings-line"] },
@@ -655,7 +655,7 @@ async function main() {
       addLayer({ id: "transmission-hit", type: "line", source: "transmission", paint: { "line-width": 12, "line-opacity": 0 } });
       map.on("click", "transmission-hit", (e) => {
         // A substation sits on top of its lines, so let its own popup win.
-        if (map.getLayer("substations-circle") && map.queryRenderedFeatures(e.point, { layers: ["substations-circle"] }).length) return;
+        if (map.getLayer("substations-fill") && map.queryRenderedFeatures(e.point, { layers: ["substations-fill", "substations-circle"] }).length) return;
         new maplibregl.Popup().setLngLat(e.lngLat).setDOMContent(linePopup(e.features[0].properties)).addTo(map);
       });
       map.on("mouseenter", "transmission-hit", () => { map.getCanvas().style.cursor = "pointer"; });
@@ -665,22 +665,24 @@ async function main() {
     const subs = region.layers.substations;
     if (subs.status === "built") {
       map.addSource("substations", { type: "geojson", data: `${DATA}/${subs.file}` });
+      // The fenced site as mapped in OSM, colored by highest voltage. A dot only where OSM has no outline.
+      const isShape = ["!=", ["geometry-type"], "Point"];  // Polygon or MultiPolygon
+      addLayer({ id: "substations-fill", type: "fill", source: "substations", filter: isShape, paint: { "fill-color": byVoltage("color"), "fill-opacity": 0.35 } });
       addLayer({
-        id: "substations-circle",
-        type: "circle",
-        source: "substations",
-        paint: {
-          "circle-color": byVoltage("color"),
-          "circle-radius": byVoltage("radius"),
-          "circle-stroke-color": "#0b0e14",
-          "circle-stroke-width": 1,
-        },
+        id: "substations-line", type: "line", source: "substations", filter: isShape,
+        paint: { "line-color": byVoltage("color"), "line-width": ["interpolate", ["linear"], ["zoom"], 7, 1.2, 14, 1.5] },
       });
-      map.on("click", "substations-circle", (e) => {
-        new maplibregl.Popup().setLngLat(e.lngLat).setDOMContent(substationPopup(e.features[0].properties)).addTo(map);
+      addLayer({
+        id: "substations-circle", type: "circle", source: "substations", filter: ["==", ["geometry-type"], "Point"],
+        paint: { "circle-color": byVoltage("color"), "circle-radius": byVoltage("radius"), "circle-stroke-color": "#0b0e14", "circle-stroke-width": 1 },
       });
-      map.on("mouseenter", "substations-circle", () => { map.getCanvas().style.cursor = "pointer"; });
-      map.on("mouseleave", "substations-circle", () => { map.getCanvas().style.cursor = ""; });
+      for (const id of ["substations-fill", "substations-circle"]) {
+        map.on("click", id, (e) => {
+          new maplibregl.Popup().setLngLat(e.lngLat).setDOMContent(substationPopup(e.features[0].properties)).addTo(map);
+        });
+        map.on("mouseenter", id, () => { map.getCanvas().style.cursor = "pointer"; });
+        map.on("mouseleave", id, () => { map.getCanvas().style.cursor = ""; });
+      }
     }
 
     // Glow: a soft heat map of mapped footprint, placed under the outlines so they stay readable on top.

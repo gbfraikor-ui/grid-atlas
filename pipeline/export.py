@@ -73,7 +73,7 @@ def export_near(region_id: str, out_dir: Path) -> dict:
             "residential_buildings": "FEMA residential building footprints whose nearest edge is within the distance. "
                                      "One building counts once however many homes it holds.",
             "public_schools": "NCES public school address points within the distance (the point, not the grounds).",
-            "distances": "Measured from OSM data center outlines and substation points, not from lot lines or fences. "
+            "distances": "Measured from OSM data center and substation outlines (a few are points only), not from lot lines. "
                          "Reference distances, not legal setbacks.",
         },
         "sources": {s: source_record(s) for s in ["census_blocks", "usa_structures", "nces_schools"]},
