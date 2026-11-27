@@ -32,13 +32,61 @@ from build_transmission import MIN_KV
 ROOT = Path(__file__).resolve().parent.parent
 
 # Layers the map will eventually have. Anything not built yet is shown as "pending".
-PLANNED_LAYERS = ["basemap", "counties", "policy", "transmission", "substations", "data_centers"]
+PLANNED_LAYERS = ["basemap", "counties", "policy", "transmission", "substations", "data_centers", "rings", "buildings", "near"]
 
 
 def latest_rows(policy: pd.DataFrame) -> pd.DataFrame:
     """Each jurisdiction's most recent policy row (by date; file order breaks ties)."""
     ordered = policy.reset_index().sort_values(["date", "index"])
     return ordered.groupby("geoid").tail(1).set_index("geoid")
+
+
+def source_record(source_id: str) -> dict:
+    """Title, URL, license, and retrieval date of a fetched source, for the site's credits."""
+    config = yaml.safe_load((ROOT / "sources" / f"{source_id}.yaml").read_text(encoding="utf-8"))
+    record = json.loads((ROOT / "data" / "raw" / source_id / "_fetch.json").read_text(encoding="utf-8"))
+    return {"title": config["title"], "url": record["url"], "license": record["license"],
+            "retrieved_at": record["retrieved_at"]}
+
+
+def export_near(region_id: str, out_dir: Path) -> dict:
+    """Rings and near-counts (build_rings, build_population_near, build_buildings_near), if all have run."""
+    processed = ROOT / "data" / "processed" / region_id
+    files = [processed / f for f in ["rings.geojson", "population_near.csv", "buildings_near.csv", "schools_near.csv"]]
+    if not all(f.exists() for f in files):
+        return {}
+    shutil.copyfile(files[0], out_dir / "rings.geojson")
+
+    keys = ["layer", "distance_ft", "geoid"]
+    population = pd.read_csv(files[1], dtype={"geoid": str})
+    buildings = pd.read_csv(files[2], dtype={"geoid": str})
+    counts = population[keys + ["people", "housing_units"]].merge(
+        buildings[keys + ["residential_buildings", "multi_family_buildings", "public_schools"]], on=keys, how="outer")
+    counts = counts.fillna(0).astype({c: int for c in counts.columns if c not in ("layer", "geoid")})
+    schools = pd.read_csv(files[3], dtype={"geoid": str, "NCESSCH": str}).rename(columns={"NCESSCH": "nces_id"})
+
+    near = {
+        "methods": {
+            "people": "Census 2020 population in blocks touched by the ring, times the share of each block's area "
+                      "inside it. Assumes people are spread evenly across a block, so it overcounts at short distances "
+                      "where data centers sit in large blocks; use building counts there.",
+            "residential_buildings": "FEMA residential building footprints whose nearest edge is within the distance. "
+                                     "One building counts once however many homes it holds.",
+            "public_schools": "NCES public school address points within the distance (the point, not the grounds).",
+            "distances": "Measured from OSM data center outlines and substation points, not from lot lines or fences. "
+                         "Reference distances, not legal setbacks.",
+        },
+        "sources": {s: source_record(s) for s in ["census_blocks", "usa_structures", "nces_schools"]},
+        "counts": counts.to_dict(orient="records"),
+        # Through pandas' own JSON writer, so a missing distance becomes null (plain NaN is not valid JSON).
+        "schools": json.loads(schools.to_json(orient="records")),
+    }
+    (out_dir / "near.json").write_text(json.dumps(near, indent=2), encoding="utf-8", newline="\n")
+    return {
+        "rings": {"status": "built", "file": "rings.geojson",
+                  "note": "Reference distances from mapped features, not legal setbacks."},
+        "near": {"status": "built", "file": "near.json", "rows": len(counts), "schools": len(schools)},
+    }
 
 
 def export(region_id: str) -> None:
@@ -124,6 +172,19 @@ def export(region_id: str) -> None:
         }
         if points_file.exists():
             built[layer]["points_file"] = points_file.name
+
+    built.update(export_near(region_id, out_dir))
+
+    # Buildings near data centers, colored by use on the map (build_flagged_buildings.py).
+    flagged = ROOT / "data" / "processed" / region_id / "buildings_flagged.geojson"
+    if flagged.exists():
+        shutil.copyfile(flagged, out_dir / "buildings.geojson")
+        built["buildings"] = {
+            "status": "built", "file": "buildings.geojson", "within_ft": region["flag_buildings_within_ft"],
+            **{f"source_{k}": v for k, v in source_record("usa_structures").items()},
+            "note": "FEMA USA Structures footprints over 450 sq ft, with FEMA's use class (partly derived from "
+                    "parcel data). Buildings touching a mapped data center are left out as likely the data center itself.",
+        }
 
     basemap_file = ROOT / "data" / "processed" / region_id / "basemap.pmtiles"
     if basemap_file.exists():

@@ -32,16 +32,25 @@ jurisdictions:
 # Distances used to count people near data centers and substations (build_population_near.py).
 # Each cites the policy rows it comes from. These are reference rings, not legal setbacks:
 # ordinances measure from lot lines or specific uses, and we measure from mapped OSM features.
+# kind: adopted (in an adopted rule) | proposed (never adopted) | siting (a siting distance, not a buffer).
 rule_distances:
   - feet: 200
     label: adopted setback
+    kind: adopted
     basis: [FAIRFAX-ZO-112.1-2024-9, STAFFORD-O23-24]
   - feet: 500
     label: proposed setback, not adopted
+    kind: proposed
     basis: [PWC-DPA2026-00006]
   - feet: 750
     label: adopted setback
+    kind: adopted
     basis: [STAFFORD-O25-29]
   - feet: 5280
-    label: siting distance (1 mile), not a setback from homes
+    label: siting distance, not a setback from homes
+    kind: siting
     basis: [FAUQUIER-DC-POLICY-2023, FAIRFAX-ZO-112.1-2024-9]
+
+# Buildings within this distance of a mapped data center are drawn on the map, colored by use
+# (build_flagged_buildings.py). 750 ft is the largest adopted setback above; 1 mile is too many to draw.
+flag_buildings_within_ft: 750

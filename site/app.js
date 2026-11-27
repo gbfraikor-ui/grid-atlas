@@ -81,12 +81,47 @@ const VOLTAGE_CLASSES = [
 ].reverse();
 const NO_VOLTAGE = { label: "No voltage tag in OSM", color: "#8a93a3", width: 1, radius: 3 };
 
-// Data center buildings: outlines from this zoom level in, a heat map of footprint below it.
+// Data center buildings: real outlines at every zoom. With Glow on, a soft heat map under them shows where
+// footprint concentrates when zoomed out, fading by DATA_CENTER_ZOOM.
 const DATA_CENTER_COLOR = "#ff5fa2";
 const DATA_CENTER_ZOOM = 12;
 // Heat map colors from low to high density: clear, through the data center pink, to near white.
 const HEAT_STOPS = [[0, "rgba(255,95,162,0)"], [0.2, "rgba(255,95,162,0.35)"], [0.5, "#ff5fa2"], [0.8, "#ffb3d6"], [1, "#fff4f9"]];
 const HEAT_COLORS = ["interpolate", ["linear"], ["heatmap-density"], ...HEAT_STOPS.flat()];
+
+// Rule-distance rings: drawn at every zoom, labeled from RING_LABEL_ZOOM. Nearer rings draw stronger.
+const RING_LABEL_ZOOM = 13;
+const SUBSTATION_RING_COLOR = "#9fb3d1";
+// One look per kind of rule distance (regions/<region>.yaml), so adopted, proposed, and siting read apart.
+const RING_KINDS = {
+  adopted: { label: "Adopted setback", color: "#ff5fa2", dash: [1, 0], width: 1.8 },
+  proposed: { label: "Proposed, not adopted", color: "#e8b04a", dash: [4, 3], width: 1.4 },
+  siting: { label: "Siting distance, not a buffer", color: "#c9d6ea", dash: [1, 3], width: 1.2 },
+};
+const RING_OPACITY = ["interpolate", ["linear"], ["get", "distance_ft"], 200, 0.95, 750, 0.75, 5280, 0.5];
+let ringsData = null;  // rings.geojson, loaded in main() when built; the legend lists its distances
+
+// Buildings near data centers (FEMA use classes), real outlines at every zoom. Homes and schools get the
+// warmest, most distinct colors since they are what setbacks protect.
+const USE_COLORS = {
+  Residential: "#ffd166",
+  Education: "#6ee7a7",
+  Commercial: "#b8a6ff",
+  Industrial: "#f4a261",
+  Government: "#a3c4f3",
+  Assembly: "#f28482",
+  Agriculture: "#a7c957",
+  "Utility and Misc": "#adb5bd",
+  Unclassified: "#6c757d",
+};
+// Closer buildings draw more solid; inside the innermost ring they also get a white outline.
+const BUILDING_OPACITY = ["match", ["get", "ring_ft"], 200, 0.9, 500, 0.65, 0.4];
+const useKey = (use) => `use_${use.toLowerCase().replace(/\W+/g, "_")}`;  // for off= in share links
+
+// "750 ft" or "1 mile": distances of a mile or more read better in miles.
+function distanceText(feet) {
+  return feet >= 5280 ? `${+(feet / 5280).toFixed(2)} mile${feet === 5280 ? "" : "s"}` : `${feet} ft`;
+}
 
 // --- small helpers ---------------------------------------------------------
 
@@ -124,6 +159,14 @@ function policyRow(row) {
 }
 
 // --- sidebar sections ------------------------------------------------------
+
+// A short line drawn like the ring on the map: solid, dashed, or dotted in the ring's color.
+function ringSwatch(kind) {
+  const swatch = el("span", { className: "swatch-ring" });
+  const style = kind.dash[1] === 0 ? "solid" : kind.dash[0] > 1 ? "dashed" : "dotted";
+  swatch.style.borderTop = `2px ${style} ${kind.color}`;
+  return swatch;
+}
 
 function legendRow(color, label, className = "swatch") {
   const swatch = el("span", { className });
@@ -172,9 +215,33 @@ function renderLegend(region) {
   if (dcs.status === "built") {
     legend.push(
       el("h2", { textContent: "Data centers" }),
-      legendRow(`linear-gradient(to right, ${HEAT_STOPS.slice(1).map(([, c]) => c).join(", ")})`, "Concentration of mapped footprint (zoomed out)", "swatch-heat"),
-      legendRow(DATA_CENTER_COLOR, "Data center building mapped in OSM (zoom in)"),
+      legendRow(`linear-gradient(to right, ${HEAT_STOPS.slice(1).map(([, c]) => c).join(", ")})`, "Soft glow where mapped footprint concentrates (Glow chip)", "swatch-heat"),
+      legendRow(DATA_CENTER_COLOR, "Data center building outline, as mapped in OSM"),
       el("p", { className: "hint", textContent: dcs.note }),
+    );
+  }
+
+  const buildings = region.layers.buildings;
+  if (buildings?.status === "built") {
+    legend.push(
+      el("h2", { textContent: `Buildings within ${buildings.within_ft} ft of data centers` }),
+      el("p", { className: "hint", textContent: "Colored by use (chips above). Brighter means closer: solid with a white outline inside 200 ft, fainter out to 750 ft. Click a building for its distance." }),
+      el("p", { className: "hint", textContent: buildings.note }),
+    );
+  }
+
+  // One row per distance around data centers, citing the policy rows it comes from.
+  if (ringsData) {
+    const dcRings = ringsData.features.map((f) => f.properties).filter((p) => p.layer === "data_centers");
+    legend.push(
+      el("h2", { textContent: "Rule-distance rings" }),
+      ...dcRings.map((p) => el("div", { className: "legend-row ring-row" }, [
+        ringSwatch(RING_KINDS[p.kind]),
+        el("span", {}, [el("strong", { textContent: distanceText(p.distance_ft) }), ` ${p.label}`,
+          el("span", { className: "meta", textContent: ` (${p.basis.replaceAll(";", ", ")})` })]),
+      ])),
+      el("div", { className: "legend-row" }, [ringSwatch({ color: SUBSTATION_RING_COLOR, dash: [1, 3] }), "Same distances around substations, for comparison"]),
+      el("p", { className: "hint", textContent: `${region.layers.rings.note} Substations are single points, so their rings start at a point inside the site, not the fence.` }),
     );
   }
   document.getElementById("legend").replaceChildren(...legend);
@@ -204,6 +271,15 @@ function substationPopup(sub) {
 }
 
 // Popup for a clicked data center building.
+function buildingPopup(b, source) {
+  return el("div", { className: "line-popup" }, [
+    el("strong", { textContent: b.primary_use && b.primary_use !== b.use ? `${b.primary_use} (${b.use})` : b.use }),
+    el("div", { textContent: `About ${b.distance_ft} ft from the nearest mapped data center` }),
+    el("div", { textContent: `Inside the ${b.ring_ft} ft ring` }),
+    el("a", { href: source, target: "_blank", rel: "noopener", textContent: "FEMA USA Structures" }),
+  ]);
+}
+
 function dataCenterPopup(dc) {
   return el("div", { className: "line-popup" }, [
     el("strong", { textContent: dc.name || "Unnamed data center" }),
@@ -234,6 +310,65 @@ function inForceBlock(entry) {
   ]);
 }
 
+// --- near data centers (near.json) -------------------------------------------
+
+let nearData = null;  // near.json, loaded in main() when built
+
+// Counts near mapped data centers for one jurisdiction (geoid) or the whole region (null), one row per distance.
+// People come from Census blocks by area share, which overcounts close in, so they show at 1 mile and up only.
+function nearTable(geoid) {
+  const rows = nearData.counts.filter((r) => r.layer === "data_centers" && (geoid === null || r.geoid === geoid));
+  const distances = [...new Set(nearData.counts.map((r) => r.distance_ft))].sort((a, b) => a - b);
+  const sum = (ft, key) => rows.filter((r) => r.distance_ft === ft).reduce((total, r) => total + r[key], 0);
+  const fmt = (n) => n.toLocaleString("en-US");
+  const head = el("tr", {}, ["Distance", "Homes", "Multi-family", "Public schools", "People*"].map((t) => el("th", { textContent: t })));
+  const body = distances.map((ft) => el("tr", {}, [
+    el("td", { textContent: distanceText(ft) }),
+    el("td", { textContent: fmt(sum(ft, "residential_buildings")) }),
+    el("td", { textContent: fmt(sum(ft, "multi_family_buildings")) }),
+    el("td", { textContent: fmt(sum(ft, "public_schools")) }),
+    el("td", { textContent: ft >= 5280 ? `~${fmt(Math.round(sum(ft, "people") / 100) * 100)}` : "—" }),
+  ]));
+  return el("table", { className: "near-table" }, [el("thead", {}, [head]), el("tbody", {}, body)]);
+}
+
+function nearNotes() {
+  const m = nearData.methods;
+  return el("details", { className: "near-notes" }, [
+    el("summary", { textContent: "How these are counted" }),
+    el("p", { textContent: `Homes: ${m.residential_buildings}` }),
+    el("p", { textContent: `Public schools: ${m.public_schools}` }),
+    el("p", { textContent: `*People: ${m.people} Shown at 1 mile only.` }),
+    el("p", { textContent: m.distances }),
+    el("p", {}, Object.values(nearData.sources).flatMap((s, i) => [i ? " · " : "", el("a", { href: s.url, target: "_blank", rel: "noopener", textContent: s.title })])),
+  ]);
+}
+
+// The public schools closest to a mapped data center in one jurisdiction, nearest first.
+function nearestSchools(geoid, limit = 5) {
+  const schools = nearData.schools.filter((s) => s.geoid === geoid && s.data_centers_ft !== null && s.data_centers_ft <= 5280)
+    .sort((a, b) => a.data_centers_ft - b.data_centers_ft).slice(0, limit);
+  if (!schools.length) return [];
+  return [el("p", { className: "meta", textContent: `Closest public schools: ${schools.map((s) => `${s.name} ${Math.round(s.data_centers_ft).toLocaleString("en-US")} ft`).join(" · ")}` })];
+}
+
+function renderNear() {
+  if (!nearData) return;
+  document.getElementById("near").replaceChildren(
+    el("h2", { textContent: "Near mapped data centers, whole region" }),
+    nearTable(null),
+    nearNotes(),
+  );
+}
+
+function nearBlock(geoid) {
+  if (!nearData) return [];
+  if (!nearData.counts.some((r) => r.layer === "data_centers" && r.geoid === geoid)) {
+    return [el("p", { className: "hint", textContent: "No mapped data centers within a mile." })];
+  }
+  return [el("h4", { textContent: "Near mapped data centers" }), nearTable(geoid), ...nearestSchools(geoid)];
+}
+
 function renderDetails(county, policy, inForce) {
   const rows = policy.filter((r) => r.geoid === county.geoid).sort((a, b) => b.date.localeCompare(a.date));
   const readings = inForce.filter((r) => r.geoid === county.geoid).sort((a, b) => a.town.localeCompare(b.town));
@@ -243,6 +378,7 @@ function renderDetails(county, policy, inForce) {
   document.getElementById("details").replaceChildren(
     el("h3", { textContent: county.name }),
     ...readings.map(inForceBlock),
+    ...nearBlock(county.geoid),
     el("p", { className: "meta", textContent: `${rows.length} policy rows, newest first` }),
     ...body,
   );
@@ -253,37 +389,99 @@ function renderStatewide(policy) {
   document.getElementById("statewide").replaceChildren(el("h2", { textContent: "Statewide" }), ...rows.map(policyRow));
 }
 
-// Which map layers each layer toggle controls. The basemap's own layers are found by their source.
+// Which map layers each layer chip controls, and the color dot it shows. The basemap's layers are found by source.
 const LAYER_TOGGLES = {
-  basemap: { label: "Background map", ids: (map) => map.getStyle().layers.filter((l) => l.source === "protomaps").map((l) => l.id) },
-  counties: { label: "County and city boundaries", ids: () => ["counties-glow", "counties-line"] },
-  policy: { label: "Policy status shading", ids: () => ["counties-fill"] },
-  transmission: { label: "Transmission lines", ids: () => ["transmission-glow", "transmission-line", "transmission-hit"] },
-  substations: { label: "Substations", ids: () => ["substations-circle"] },
-  data_centers: { label: "Data center buildings", ids: () => ["data-centers-heat", "data-centers-fill", "data-centers-line"] },
+  basemap: { label: "Background map", color: "#4a5263", ids: (map) => map.getStyle().layers.filter((l) => l.source === "protomaps").map((l) => l.id) },
+  counties: { label: "Boundaries", color: "#c9d6ea", ids: () => ["counties-glow", "counties-line"] },
+  policy: { label: "Policy shading", color: "#e8a94a", ids: () => ["counties-fill"] },
+  transmission: { label: "Transmission lines", color: "#4fd8ff", ids: () => ["transmission-glow", "transmission-line", "transmission-hit"] },
+  substations: { label: "Substations", color: "#d8dee9", ids: () => ["substations-circle"] },
+  data_centers: { label: "Data centers", color: DATA_CENTER_COLOR, ids: () => ["data-centers-heat", "data-centers-fill", "data-centers-line"] },
+  rings: { label: "Rule-distance rings", color: RING_KINDS.adopted.color, ids: () => ["rings-sub-line", ...Object.keys(RING_KINDS).map((k) => `rings-dc-${k}`), "rings-dc-label"] },
+  buildings: { label: "Buildings near data centers", color: USE_COLORS.Residential, ids: () => ["buildings-fill", "buildings-line"] },
+};
+// Data files with nothing to draw (they feed the sidebar), so they get no chip.
+const DATA_ONLY = new Set(["near"]);
+// The glow is a style, not a layer. Off: no blurred halo under boundaries and power lines, and zoomed-out
+// data centers show as outlines only, without the heat-map haze. Each entry is the paint to use with glow off.
+const GLOW_OFF = {
+  "counties-glow": { "line-opacity": 0 },
+  "transmission-glow": { "line-opacity": 0 },
+  "data-centers-heat": { "heatmap-opacity": 0 },
 };
 
-// One checkbox per layer. Unbuilt layers stay listed as "pending" so readers can see what's coming.
+// A pill button that switches on and off. Its pressed state is what screen readers announce.
+function chip(label, color, on, onChange, disabled = false) {
+  const dot = el("span", { className: "chip-dot" });
+  dot.style.background = color;
+  const button = el("button", { type: "button", className: "chip", disabled }, [dot, label]);
+  const set = (value) => { button.setAttribute("aria-pressed", String(value)); };
+  set(on);
+  button.addEventListener("click", () => {
+    const value = button.getAttribute("aria-pressed") !== "true";
+    set(value);
+    onChange(value);
+  });
+  return button;
+}
+
+// One chip per layer, plus a Glow chip. Unbuilt layers stay listed, greyed, so readers can see what's coming.
 function renderLayers(region, map) {
   const off = new Set((hashParams().get("off") || "").split(",").filter(Boolean));
-  const rows = Object.entries(region.layers).map(([name, layer]) => {
-    const toggle = LAYER_TOGGLES[name];
-    const ids = toggle ? toggle.ids(map).filter((id) => map.getLayer(id)) : [];
-    const box = el("input", { type: "checkbox", checked: ids.length > 0 && !off.has(name), disabled: ids.length === 0 });
-    const apply = () => {
-      for (const id of ids) map.setLayoutProperty(id, "visibility", box.checked ? "visible" : "none");
-    };
-    apply();  // honors off= from a share link
-    box.addEventListener("change", () => {
-      apply();
-      if (box.checked) off.delete(name);
-      else off.add(name);
-      setHashParam("off", [...off].join(","));
-    });
-    const status = layer.status === "built" ? "" : el("span", { className: "pending", textContent: layer.status });
-    return el("label", { className: "layer-row" }, [box, el("span", { textContent: toggle ? toggle.label : name }), status]);
+  const remember = (name, on) => {
+    if (on) off.delete(name);
+    else off.add(name);
+    setHashParam("off", [...off].join(","));
+  };
+  const chips = Object.entries(region.layers).filter(([name]) => !DATA_ONLY.has(name)).map(([name, layer]) => {
+    const toggle = LAYER_TOGGLES[name] || { label: name, color: "#7d8696", ids: () => [] };
+    const ids = toggle.ids(map).filter((id) => map.getLayer(id));
+    const apply = (on) => { for (const id of ids) map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); };
+    const on = ids.length > 0 && !off.has(name);
+    apply(on);  // honors off= from a share link
+    const label = layer.status === "built" ? toggle.label : `${toggle.label} (${layer.status})`;
+    return chip(label, toggle.color, on, (value) => { apply(value); remember(name, value); }, ids.length === 0);
   });
-  document.getElementById("layers").replaceChildren(el("h2", { textContent: "Layers" }), ...rows);
+
+  const glowOn = !off.has("glow");
+  // Remember each layer's own paint so glow-on can put it back exactly.
+  const glowOnPaint = Object.fromEntries(Object.entries(GLOW_OFF).filter(([id]) => map.getLayer(id)).map(([id, props]) => [
+    id, Object.fromEntries(Object.keys(props).map((prop) => [prop, map.getPaintProperty(id, prop)])),
+  ]));
+  const applyGlow = (on) => {
+    for (const [id, props] of Object.entries(glowOnPaint)) {
+      for (const [prop, value] of Object.entries(on ? props : GLOW_OFF[id])) map.setPaintProperty(id, prop, value);
+    }
+  };
+  applyGlow(glowOn);
+  const glow = chip("Glow", "#8ab4f8", glowOn, (value) => { applyGlow(value); remember("glow", value); });
+
+  // Building use chips: each filters the buildings layer to the uses that are switched on.
+  const useChips = [];
+  if (map.getLayer("buildings-fill")) {
+    const shown = new Set(Object.keys(USE_COLORS).filter((use) => !off.has(useKey(use))));
+    const applyUses = () => {
+      const filter = ["in", ["get", "use"], ["literal", [...shown]]];
+      for (const id of ["buildings-fill", "buildings-line"]) map.setFilter(id, filter);
+    };
+    applyUses();
+    for (const [use, color] of Object.entries(USE_COLORS)) {
+      useChips.push(chip(use, color, shown.has(use), (value) => {
+        if (value) shown.add(use);
+        else shown.delete(use);
+        applyUses();
+        remember(useKey(use), value);
+      }));
+    }
+  }
+
+  document.getElementById("layers").replaceChildren(
+    el("h2", { textContent: "Layers" }),
+    el("div", { className: "chips" }, chips),
+    ...(useChips.length ? [el("h2", { textContent: `Building use (within ${region.layers.buildings.within_ft} ft)` }), el("div", { className: "chips" }, useChips)] : []),
+    el("h2", { textContent: "Display" }),
+    el("div", { className: "chips" }, [glow]),
+  );
 }
 
 // --- map -------------------------------------------------------------------
@@ -328,6 +526,9 @@ async function main() {
     loadJSON(`${DATA}/region.json`), loadJSON(`${DATA}/policy.json`), loadJSON(`${DATA}/in_force.json`),
   ]);
 
+  if (region.layers.rings?.status === "built") ringsData = await loadJSON(`${DATA}/${region.layers.rings.file}`);
+  if (region.layers.near?.status === "built") nearData = await loadJSON(`${DATA}/${region.layers.near.file}`);
+
   document.getElementById("region-name").textContent = region.name;
   const copyButton = document.getElementById("copy-link");
   copyButton.addEventListener("click", async () => {
@@ -336,11 +537,13 @@ async function main() {
     setTimeout(() => { copyButton.textContent = "Copy link to this view"; }, 2000);
   });
   renderLegend(region);
+  renderNear();
   renderStatewide(policy);
 
   const credits = [`Boundaries: <a href="${region.layers.counties.source_url}">U.S. Census Bureau</a>`];
   const lines = region.layers.transmission;
   if (lines.status === "built") credits.push(`Power lines, substations, data centers: &copy; <a href="${lines.license_url}">OpenStreetMap contributors</a>`);
+  if (region.layers.buildings?.status === "built") credits.push(`Buildings: <a href="https://gis-fema.hub.arcgis.com/pages/usa-structures-data">FEMA / ORNL USA Structures</a> (CC BY 4.0)`);
 
   const map = new maplibregl.Map({
     container: "map",
@@ -378,12 +581,64 @@ async function main() {
     });
     map.on("click", "counties-fill", (e) => renderDetails(e.features[0].properties, policy, inForce));
 
+    // Rings sit under the data center buildings and grid layers, dashed so they read as reference lines.
+    if (ringsData) {
+      map.addSource("rings", { type: "geojson", data: ringsData });
+      addLayer({
+        id: "rings-sub-line", type: "line", source: "rings", filter: ["==", ["get", "layer"], "substations"],
+        paint: { "line-color": SUBSTATION_RING_COLOR, "line-width": 1, "line-dasharray": [1, 3], "line-opacity": 0.45 },
+      });
+      // One layer per kind, since a dash pattern can't vary by feature within one layer.
+      for (const [kind, k] of Object.entries(RING_KINDS)) {
+        addLayer({
+          id: `rings-dc-${kind}`, type: "line", source: "rings",
+          filter: ["all", ["==", ["get", "layer"], "data_centers"], ["==", ["get", "kind"], kind]],
+          paint: { "line-color": k.color, "line-width": k.width, "line-dasharray": k.dash, "line-opacity": RING_OPACITY },
+        });
+      }
+      if (region.layers.basemap.status === "built") {  // labels need the basemap's fonts
+        addLayer({
+          id: "rings-dc-label", type: "symbol", source: "rings", minzoom: RING_LABEL_ZOOM,
+          filter: ["==", ["get", "layer"], "data_centers"],
+          layout: {
+            "symbol-placement": "line", "symbol-spacing": 400, "text-font": ["Noto Sans Regular"], "text-size": 11,
+            "text-field": ["concat", ["case", [">=", ["get", "distance_ft"], 5280], "1 mile", ["concat", ["to-string", ["get", "distance_ft"]], " ft"]], " · ", ["get", "label"]],
+          },
+          paint: {
+            "text-color": ["match", ["get", "kind"], ...Object.entries(RING_KINDS).flatMap(([kind, k]) => [kind, k.color]), DATA_CENTER_COLOR],
+            "text-halo-color": "#0b0e14", "text-halo-width": 1.5,
+          },
+        });
+      }
+    }
+
+    // Buildings near data centers: over the rings, under the data center outlines.
+    const bldgs = region.layers.buildings;
+    if (bldgs?.status === "built") {
+      map.addSource("buildings", { type: "geojson", data: `${DATA}/${bldgs.file}` });
+      const useColor = ["match", ["get", "use"], ...Object.entries(USE_COLORS).flat(), USE_COLORS.Unclassified];
+      addLayer({ id: "buildings-fill", type: "fill", source: "buildings", paint: { "fill-color": useColor, "fill-opacity": BUILDING_OPACITY } });
+      addLayer({
+        id: "buildings-line", type: "line", source: "buildings",
+        paint: {
+          "line-color": ["case", ["==", ["get", "ring_ft"], 200], "#ffffff", useColor],
+          "line-width": ["case", ["==", ["get", "ring_ft"], 200], 1.4, 0.6],
+          "line-opacity": BUILDING_OPACITY,
+        },
+      });
+      map.on("click", "buildings-fill", (e) => {
+        new maplibregl.Popup().setLngLat(e.lngLat).setDOMContent(buildingPopup(e.features[0].properties, "https://gis-fema.hub.arcgis.com/pages/usa-structures-data")).addTo(map);
+      });
+      map.on("mouseenter", "buildings-fill", () => { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", "buildings-fill", () => { map.getCanvas().style.cursor = ""; });
+    }
+
     const dcs = region.layers.data_centers;
     if (dcs.status === "built") {
-      map.addSource("data-centers", { type: "geojson", data: `${DATA}/${dcs.file}` });
+      map.addSource("data-centers",{ type: "geojson", data: `${DATA}/${dcs.file}` });
       map.addSource("data-centers-points", { type: "geojson", data: `${DATA}/${dcs.points_file}` });
-      addLayer({ id: "data-centers-fill", type: "fill", source: "data-centers", minzoom: DATA_CENTER_ZOOM, paint: { "fill-color": DATA_CENTER_COLOR, "fill-opacity": 0.55 } });
-      addLayer({ id: "data-centers-line", type: "line", source: "data-centers", minzoom: DATA_CENTER_ZOOM, paint: { "line-color": DATA_CENTER_COLOR, "line-width": 1 } });
+      addLayer({ id: "data-centers-fill", type: "fill", source: "data-centers", paint: { "fill-color": DATA_CENTER_COLOR, "fill-opacity": 0.55 } });
+      addLayer({ id: "data-centers-line", type: "line", source: "data-centers", paint: { "line-color": DATA_CENTER_COLOR, "line-width": ["interpolate", ["linear"], ["zoom"], 7, 1.2, 12, 1] } });
       map.on("click", "data-centers-fill", (e) => {
         new maplibregl.Popup().setLngLat(e.lngLat).setDOMContent(dataCenterPopup(e.features[0].properties)).addTo(map);
       });
@@ -428,11 +683,10 @@ async function main() {
       map.on("mouseleave", "substations-circle", () => { map.getCanvas().style.cursor = ""; });
     }
 
-    // Zoomed out: a heat map of mapped data center footprint, on top so the concentration reads at a
-    // glance (it's translucent, so lines and substations show through). It fades out as the building
-    // outlines fade in at DATA_CENTER_ZOOM.
+    // Glow: a soft heat map of mapped footprint, placed under the outlines so they stay readable on top.
+    // It fades out by DATA_CENTER_ZOOM, where single buildings are easy to see.
     if (dcs.status === "built") {
-      addLayer({
+      map.addLayer({
         id: "data-centers-heat",
         type: "heatmap",
         source: "data-centers-points",
@@ -443,10 +697,9 @@ async function main() {
           "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 7, 0.8, 12, 1],
           "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 7, 14, 10, 22, 12, 26],
           "heatmap-color": HEAT_COLORS,
-          // Starts fading a zoom level and a half before the outlines appear, so the two don't fight.
-          "heatmap-opacity": ["interpolate", ["linear"], ["zoom"], DATA_CENTER_ZOOM - 1.5, 0.75, DATA_CENTER_ZOOM + 0.5, 0],
+          "heatmap-opacity": ["interpolate", ["linear"], ["zoom"], DATA_CENTER_ZOOM - 1.5, 0.6, DATA_CENTER_ZOOM + 0.5, 0],
         },
-      });
+      }, "data-centers-fill");
     }
 
 

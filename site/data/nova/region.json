@@ -7,7 +7,7 @@
     -77.0317,
     39.466
   ],
-  "generated_at": "2026-11-14T18:22:40+00:00",
+  "generated_at": "2026-11-27T15:37:10+00:00",
   "layers": {
     "basemap": {
       "status": "built",
@@ -75,6 +75,27 @@
       "min_kv": 69,
       "note": "Data center buildings mapped in OpenStreetMap: mostly built ones, rarely approved or planned projects, and one campus can be several buildings. Not a facility count; no capacity.",
       "points_file": "data_centers_points.geojson"
+    },
+    "rings": {
+      "status": "built",
+      "file": "rings.geojson",
+      "note": "Reference distances from mapped features, not legal setbacks."
+    },
+    "buildings": {
+      "status": "built",
+      "file": "buildings.geojson",
+      "within_ft": 750,
+      "source_title": "USA Structures, Virginia (Deliverable 2025-06-06)",
+      "source_url": "https://fema-femadata.s3.us-east-1.amazonaws.com/Partners/ORNL/USA_Structures/Virginia/Deliverable20250606VA.zip",
+      "source_license": "CC BY 4.0 (attribute FEMA and ORNL)",
+      "source_retrieved_at": "2026-11-14T18:57:00+00:00",
+      "note": "FEMA USA Structures footprints over 450 sq ft, with FEMA's use class (partly derived from parcel data). Buildings touching a mapped data center are left out as likely the data center itself."
+    },
+    "near": {
+      "status": "built",
+      "file": "near.json",
+      "rows": 75,
+      "schools": 276
     }
   }
 }

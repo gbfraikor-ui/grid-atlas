@@ -46,6 +46,9 @@ a { color: var(--link); }
 .swatch-line { width: 14px; height: 3px; border-radius: 2px; }
 .swatch-heat { width: 28px; height: 10px; border-radius: 5px; flex-shrink: 0; }
 .swatch-dot { width: 10px; height: 10px; margin: 0 2px; border-radius: 50%; }
+.swatch-ring { width: 14px; height: 0; flex-shrink: 0; }
+.ring-row { align-items: baseline; }
+.ring-row .meta { font-size: 11px; }
 
 .line-popup { color: #0b0e14; display: grid; gap: 2px; }
 .line-popup a { color: #1a56c4; }
@@ -65,11 +68,23 @@ a { color: var(--link); }
 
 .stage {font-size: 11px; font-weight: 600; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; color: #0b0e14; }
 
-.layer-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; cursor: pointer; }
-.layer-row input { accent-color: var(--link); margin: 0; }
-.layer-row input:disabled + span { color: var(--muted); }
-.layer-row .pending { margin-left: auto; }
-.pending { color: var(--muted); font-style: italic; }
+/* Near-data-center tables: numbers right-aligned so columns compare at a glance. */
+h4 { font-size: 13px; margin: 14px 0 6px; }
+.near-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.near-table th { color: var(--muted); font-weight: 600; text-align: right; padding: 2px 4px; border-bottom: 1px solid var(--border); }
+.near-table td { text-align: right; padding: 3px 4px; border-bottom: 1px solid var(--border); }
+.near-table th:first-child, .near-table td:first-child { text-align: left; }
+.near-notes { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.near-notes p { margin: 4px 0; }
+
+/* Layer chips: filled when on, outlined and dim when off. */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; font: inherit; font-size: 12px; color: var(--muted); background: transparent; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+.chip[aria-pressed="true"] { color: var(--text); background: #1d2430; border-color: #3a4558; }
+.chip[aria-pressed="false"] .chip-dot { opacity: 0.3; }
+.chip:hover:not(:disabled) { border-color: var(--link); }
+.chip:disabled { cursor: default; opacity: 0.5; }
+.chip-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
 /* Phones: stack the sidebar under the map. */
 @media (max-width: 700px) {

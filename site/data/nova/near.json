@@ -1,0 +1,2990 @@
+{
+  "methods": {
+    "people": "Census 2020 population in blocks touched by the ring, times the share of each block's area inside it. Assumes people are spread evenly across a block, so it overcounts at short distances where data centers sit in large blocks; use building counts there.",
+    "residential_buildings": "FEMA residential building footprints whose nearest edge is within the distance. One building counts once however many homes it holds.",
+    "public_schools": "NCES public school address points within the distance (the point, not the grounds).",
+    "distances": "Measured from OSM data center outlines and substation points, not from lot lines or fences. Reference distances, not legal setbacks."
+  },
+  "sources": {
+    "census_blocks": {
+      "title": "TIGER/Line Shapefile, 2020, Virginia, 2020 Census Tabulation Blocks",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2020/TABBLOCK20/tl_2020_51_tabblock20.zip",
+      "license": "Public domain (U.S. federal government work)",
+      "retrieved_at": "2026-11-14T18:31:01+00:00"
+    },
+    "usa_structures": {
+      "title": "USA Structures, Virginia (Deliverable 2025-06-06)",
+      "url": "https://fema-femadata.s3.us-east-1.amazonaws.com/Partners/ORNL/USA_Structures/Virginia/Deliverable20250606VA.zip",
+      "license": "CC BY 4.0 (attribute FEMA and ORNL)",
+      "retrieved_at": "2026-11-14T18:57:00+00:00"
+    },
+    "nces_schools": {
+      "title": "EDGE Geocode, Public School Locations 2024-25",
+      "url": "https://nces.ed.gov/programs/edge/data/EDGE_GEOCODE_PUBLICSCH_2425.zip",
+      "license": "Public domain (U.S. federal government work)",
+      "retrieved_at": "2026-11-14T18:57:37+00:00"
+    }
+  },
+  "counts": [
+    {
+      "layer": "data_centers",
+      "distance_ft": 200,
+      "geoid": "51047",
+      "people": 0,
+      "housing_units": 0,
+      "residential_buildings": 0,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 200,
+      "geoid": "51059",
+      "people": 715,
+      "housing_units": 303,
+      "residential_buildings": 57,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 200,
+      "geoid": "51061",
+      "people": 1,
+      "housing_units": 0,
+      "residential_buildings": 0,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 200,
+      "geoid": "51069",
+      "people": 4,
+      "housing_units": 2,
+      "residential_buildings": 0,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 200,
+      "geoid": "51107",
+      "people": 927,
+      "housing_units": 455,
+      "residential_buildings": 34,
+      "multi_family_buildings": 1,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 200,
+      "geoid": "51153",
+      "people": 497,
+      "housing_units": 179,
+      "residential_buildings": 5,
+      "multi_family_buildings": 4,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 200,
+      "geoid": "51683",
+      "people": 10,
+      "housing_units": 1,
+      "residential_buildings": 3,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 500,
+      "geoid": "51047",
+      "people": 0,
+      "housing_units": 0,
+      "residential_buildings": 0,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 500,
+      "geoid": "51059",
+      "people": 2291,
+      "housing_units": 1004,
+      "residential_buildings": 293,
+      "multi_family_buildings": 12,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 500,
+      "geoid": "51061",
+      "people": 21,
+      "housing_units": 7,
+      "residential_buildings": 1,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 500,
+      "geoid": "51069",
+      "people": 8,
+      "housing_units": 4,
+      "residential_buildings": 0,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 500,
+      "geoid": "51107",
+      "people": 2766,
+      "housing_units": 1426,
+      "residential_buildings": 209,
+      "multi_family_buildings": 9,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 500,
+      "geoid": "51153",
+      "people": 1268,
+      "housing_units": 475,
+      "residential_buildings": 56,
+      "multi_family_buildings": 29,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 500,
+      "geoid": "51683",
+      "people": 84,
+      "housing_units": 36,
+      "residential_buildings": 7,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 750,
+      "geoid": "51047",
+      "people": 0,
+      "housing_units": 0,
+      "residential_buildings": 2,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 750,
+      "geoid": "51059",
+      "people": 4034,
+      "housing_units": 1768,
+      "residential_buildings": 499,
+      "multi_family_buildings": 24,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 750,
+      "geoid": "51061",
+      "people": 52,
+      "housing_units": 18,
+      "residential_buildings": 2,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 750,
+      "geoid": "51069",
+      "people": 11,
+      "housing_units": 6,
+      "residential_buildings": 2,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 750,
+      "geoid": "51107",
+      "people": 5112,
+      "housing_units": 2478,
+      "residential_buildings": 466,
+      "multi_family_buildings": 17,
+      "public_schools": 1
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 750,
+      "geoid": "51153",
+      "people": 2382,
+      "housing_units": 925,
+      "residential_buildings": 140,
+      "multi_family_buildings": 52,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 750,
+      "geoid": "51683",
+      "people": 314,
+      "housing_units": 144,
+      "residential_buildings": 17,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 5280,
+      "geoid": "51047",
+      "people": 1244,
+      "housing_units": 391,
+      "residential_buildings": 335,
+      "multi_family_buildings": 2,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 5280,
+      "geoid": "51059",
+      "people": 113215,
+      "housing_units": 48973,
+      "residential_buildings": 14789,
+      "multi_family_buildings": 836,
+      "public_schools": 21
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 5280,
+      "geoid": "51061",
+      "people": 2443,
+      "housing_units": 838,
+      "residential_buildings": 1049,
+      "multi_family_buildings": 1,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 5280,
+      "geoid": "51069",
+      "people": 944,
+      "housing_units": 378,
+      "residential_buildings": 520,
+      "multi_family_buildings": 5,
+      "public_schools": 0
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 5280,
+      "geoid": "51107",
+      "people": 124746,
+      "housing_units": 44041,
+      "residential_buildings": 17573,
+      "multi_family_buildings": 442,
+      "public_schools": 24
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 5280,
+      "geoid": "51153",
+      "people": 74602,
+      "housing_units": 25218,
+      "residential_buildings": 11089,
+      "multi_family_buildings": 604,
+      "public_schools": 14
+    },
+    {
+      "layer": "data_centers",
+      "distance_ft": 5280,
+      "geoid": "51683",
+      "people": 13876,
+      "housing_units": 4413,
+      "residential_buildings": 2355,
+      "multi_family_buildings": 27,
+      "public_schools": 4
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 200,
+      "geoid": "51013",
+      "people": 356,
+      "housing_units": 199,
+      "residential_buildings": 19,
+      "multi_family_buildings": 3,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 200,
+      "geoid": "51047",
+      "people": 18,
+      "housing_units": 7,
+      "residential_buildings": 0,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 200,
+      "geoid": "51059",
+      "people": 528,
+      "housing_units": 194,
+      "residential_buildings": 66,
+      "multi_family_buildings": 3,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 200,
+      "geoid": "51061",
+      "people": 4,
+      "housing_units": 1,
+      "residential_buildings": 6,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 200,
+      "geoid": "51069",
+      "people": 23,
+      "housing_units": 8,
+      "residential_buildings": 3,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 200,
+      "geoid": "51107",
+      "people": 111,
+      "housing_units": 43,
+      "residential_buildings": 11,
+      "multi_family_buildings": 1,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 200,
+      "geoid": "51153",
+      "people": 340,
+      "housing_units": 126,
+      "residential_buildings": 28,
+      "multi_family_buildings": 8,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 200,
+      "geoid": "51179",
+      "people": 33,
+      "housing_units": 10,
+      "residential_buildings": 1,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 200,
+      "geoid": "51510",
+      "people": 146,
+      "housing_units": 95,
+      "residential_buildings": 0,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 200,
+      "geoid": "51683",
+      "people": 74,
+      "housing_units": 35,
+      "residential_buildings": 5,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 200,
+      "geoid": "51685",
+      "people": 21,
+      "housing_units": 6,
+      "residential_buildings": 0,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 500,
+      "geoid": "51013",
+      "people": 2615,
+      "housing_units": 1551,
+      "residential_buildings": 141,
+      "multi_family_buildings": 23,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 500,
+      "geoid": "51047",
+      "people": 89,
+      "housing_units": 34,
+      "residential_buildings": 19,
+      "multi_family_buildings": 3,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 500,
+      "geoid": "51059",
+      "people": 3878,
+      "housing_units": 1439,
+      "residential_buildings": 624,
+      "multi_family_buildings": 18,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 500,
+      "geoid": "51061",
+      "people": 29,
+      "housing_units": 9,
+      "residential_buildings": 24,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 500,
+      "geoid": "51069",
+      "people": 141,
+      "housing_units": 49,
+      "residential_buildings": 25,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 500,
+      "geoid": "51107",
+      "people": 755,
+      "housing_units": 285,
+      "residential_buildings": 73,
+      "multi_family_buildings": 4,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 500,
+      "geoid": "51153",
+      "people": 2403,
+      "housing_units": 879,
+      "residential_buildings": 200,
+      "multi_family_buildings": 34,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 500,
+      "geoid": "51179",
+      "people": 187,
+      "housing_units": 64,
+      "residential_buildings": 30,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 500,
+      "geoid": "51510",
+      "people": 917,
+      "housing_units": 583,
+      "residential_buildings": 18,
+      "multi_family_buildings": 5,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 500,
+      "geoid": "51683",
+      "people": 546,
+      "housing_units": 249,
+      "residential_buildings": 39,
+      "multi_family_buildings": 5,
+      "public_schools": 1
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 500,
+      "geoid": "51685",
+      "people": 100,
+      "housing_units": 28,
+      "residential_buildings": 6,
+      "multi_family_buildings": 2,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 750,
+      "geoid": "51013",
+      "people": 7057,
+      "housing_units": 4195,
+      "residential_buildings": 399,
+      "multi_family_buildings": 93,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 750,
+      "geoid": "51047",
+      "people": 190,
+      "housing_units": 77,
+      "residential_buildings": 45,
+      "multi_family_buildings": 4,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 750,
+      "geoid": "51059",
+      "people": 9544,
+      "housing_units": 3563,
+      "residential_buildings": 1640,
+      "multi_family_buildings": 75,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 750,
+      "geoid": "51061",
+      "people": 66,
+      "housing_units": 22,
+      "residential_buildings": 54,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 750,
+      "geoid": "51069",
+      "people": 311,
+      "housing_units": 110,
+      "residential_buildings": 94,
+      "multi_family_buildings": 0,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 750,
+      "geoid": "51107",
+      "people": 1746,
+      "housing_units": 648,
+      "residential_buildings": 213,
+      "multi_family_buildings": 7,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 750,
+      "geoid": "51153",
+      "people": 5697,
+      "housing_units": 2016,
+      "residential_buildings": 573,
+      "multi_family_buildings": 67,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 750,
+      "geoid": "51179",
+      "people": 398,
+      "housing_units": 137,
+      "residential_buildings": 91,
+      "multi_family_buildings": 4,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 750,
+      "geoid": "51510",
+      "people": 2458,
+      "housing_units": 1563,
+      "residential_buildings": 46,
+      "multi_family_buildings": 12,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 750,
+      "geoid": "51683",
+      "people": 1165,
+      "housing_units": 517,
+      "residential_buildings": 117,
+      "multi_family_buildings": 12,
+      "public_schools": 1
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 750,
+      "geoid": "51685",
+      "people": 268,
+      "housing_units": 78,
+      "residential_buildings": 13,
+      "multi_family_buildings": 3,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 5280,
+      "geoid": "51013",
+      "people": 182120,
+      "housing_units": 94930,
+      "residential_buildings": 22101,
+      "multi_family_buildings": 1692,
+      "public_schools": 27
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 5280,
+      "geoid": "51047",
+      "people": 7085,
+      "housing_units": 2670,
+      "residential_buildings": 1966,
+      "multi_family_buildings": 86,
+      "public_schools": 1
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 5280,
+      "geoid": "51059",
+      "people": 545810,
+      "housing_units": 206504,
+      "residential_buildings": 94926,
+      "multi_family_buildings": 4177,
+      "public_schools": 103
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 5280,
+      "geoid": "51061",
+      "people": 4965,
+      "housing_units": 1800,
+      "residential_buildings": 2580,
+      "multi_family_buildings": 0,
+      "public_schools": 1
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 5280,
+      "geoid": "51069",
+      "people": 15590,
+      "housing_units": 5765,
+      "residential_buildings": 4880,
+      "multi_family_buildings": 25,
+      "public_schools": 4
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 5280,
+      "geoid": "51107",
+      "people": 116040,
+      "housing_units": 40515,
+      "residential_buildings": 20792,
+      "multi_family_buildings": 394,
+      "public_schools": 26
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 5280,
+      "geoid": "51153",
+      "people": 224883,
+      "housing_units": 73408,
+      "residential_buildings": 41776,
+      "multi_family_buildings": 2070,
+      "public_schools": 57
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 5280,
+      "geoid": "51179",
+      "people": 19433,
+      "housing_units": 6531,
+      "residential_buildings": 6032,
+      "multi_family_buildings": 29,
+      "public_schools": 5
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 5280,
+      "geoid": "51510",
+      "people": 71392,
+      "housing_units": 37938,
+      "residential_buildings": 6706,
+      "multi_family_buildings": 579,
+      "public_schools": 6
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 5280,
+      "geoid": "51600",
+      "people": 292,
+      "housing_units": 102,
+      "residential_buildings": 89,
+      "multi_family_buildings": 1,
+      "public_schools": 0
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 5280,
+      "geoid": "51610",
+      "people": 10700,
+      "housing_units": 4797,
+      "residential_buildings": 1761,
+      "multi_family_buildings": 103,
+      "public_schools": 4
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 5280,
+      "geoid": "51683",
+      "people": 38378,
+      "housing_units": 12641,
+      "residential_buildings": 5855,
+      "multi_family_buildings": 164,
+      "public_schools": 12
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 5280,
+      "geoid": "51685",
+      "people": 11313,
+      "housing_units": 3663,
+      "residential_buildings": 1809,
+      "multi_family_buildings": 89,
+      "public_schools": 2
+    },
+    {
+      "layer": "substations",
+      "distance_ft": 5280,
+      "geoid": "51840",
+      "people": 562,
+      "housing_units": 219,
+      "residential_buildings": 216,
+      "multi_family_buildings": 20,
+      "public_schools": 1
+    }
+  ],
+  "schools": [
+    {
+      "nces_id": "510225002955",
+      "name": "Discovery Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 525.0,
+      "substations_ft": 1176.0
+    },
+    {
+      "nces_id": "510313001300",
+      "name": "George G. Tyler Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": 840.0,
+      "substations_ft": 5065.0
+    },
+    {
+      "nces_id": "510313002851",
+      "name": "Piney Branch Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": 930.0,
+      "substations_ft": 1475.0
+    },
+    {
+      "nces_id": "510025202848",
+      "name": "The Governor's School @ Innovation Park",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": 944.0,
+      "substations_ft": 2354.0
+    },
+    {
+      "nces_id": "510225003091",
+      "name": "Elaine E. Thompson Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 993.0,
+      "substations_ft": 1353.0
+    },
+    {
+      "nces_id": "510225002285",
+      "name": "Heritage High",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 1177.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510126001756",
+      "name": "Carson Middle",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 1271.0,
+      "substations_ft": 2799.0
+    },
+    {
+      "nces_id": "510126000478",
+      "name": "Freedom Hill Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 1282.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510313000940",
+      "name": "Pace West",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": 1293.0,
+      "substations_ft": 3984.0
+    },
+    {
+      "nces_id": "510236000977",
+      "name": "Jennie Dean Elementary",
+      "geoid": "51683",
+      "county": "Manassas city",
+      "data_centers_ft": 1564.0,
+      "substations_ft": 3910.0
+    },
+    {
+      "nces_id": "510313002753",
+      "name": "Gainesville Middle",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": 1578.0,
+      "substations_ft": 1320.0
+    },
+    {
+      "nces_id": "510236002067",
+      "name": "George Carr Round Elementary",
+      "geoid": "51683",
+      "county": "Manassas city",
+      "data_centers_ft": 1637.0,
+      "substations_ft": 2905.0
+    },
+    {
+      "nces_id": "510313001321",
+      "name": "Unity Reed High",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": 1655.0,
+      "substations_ft": 2882.0
+    },
+    {
+      "nces_id": "510126000458",
+      "name": "Dogwood Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 1757.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510225002969",
+      "name": "Rock Ridge High",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 1819.0,
+      "substations_ft": 2830.0
+    },
+    {
+      "nces_id": "510126000587",
+      "name": "Westgate Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 1838.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510126000512",
+      "name": "Kilmer Center",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 1864.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510313003083",
+      "name": "Gainesville High",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": 1983.0,
+      "substations_ft": 1295.0
+    },
+    {
+      "nces_id": "510126000513",
+      "name": "Kilmer Middle",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 2057.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510126002874",
+      "name": "Pimmit Early Childhood Resource Center",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 2141.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510313002456",
+      "name": "Suella G. Ellis Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": 2182.0,
+      "substations_ft": 3403.0
+    },
+    {
+      "nces_id": "510225002776",
+      "name": "Steuart W. Weller Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 2244.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510225002289",
+      "name": "Seldens Landing Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 2435.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510225003075",
+      "name": "Academies of Loudoun",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 2450.0,
+      "substations_ft": 3125.0
+    },
+    {
+      "nces_id": "510225002989",
+      "name": "The Loudoun Governor's Career & Technical Academy",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 2450.0,
+      "substations_ft": 3125.0
+    },
+    {
+      "nces_id": "510126002008",
+      "name": "Davis Career Center",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 2488.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510126002947",
+      "name": "Marshall High School Academy",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 2488.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510126002993",
+      "name": "Marshall Governor's STEM Academy",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 2488.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510126000535",
+      "name": "Marshall High",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 2488.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510225002283",
+      "name": "Forest Grove Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 2498.0,
+      "substations_ft": 3043.0
+    },
+    {
+      "nces_id": "510313002200",
+      "name": "George P. Mullen Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": 2582.0,
+      "substations_ft": 2097.0
+    },
+    {
+      "nces_id": "510225002751",
+      "name": "Rosa Lee Carter Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 2602.0,
+      "substations_ft": 3612.0
+    },
+    {
+      "nces_id": "510126000470",
+      "name": "Floris Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 2627.0,
+      "substations_ft": 3420.0
+    },
+    {
+      "nces_id": "510313003021",
+      "name": "Chris Yung Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": 2706.0,
+      "substations_ft": 2270.0
+    },
+    {
+      "nces_id": "510313002968",
+      "name": "Haymarket Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": 2774.0,
+      "substations_ft": 4295.0
+    },
+    {
+      "nces_id": "510225000921",
+      "name": "J. Lupton Simpson Middle",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 2822.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510313002418",
+      "name": "Pennington Traditional",
+      "geoid": "51683",
+      "county": "Manassas city",
+      "data_centers_ft": 2983.0,
+      "substations_ft": 2908.0
+    },
+    {
+      "nces_id": "510225000913",
+      "name": "Broad Run High",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 3015.0,
+      "substations_ft": 3764.0
+    },
+    {
+      "nces_id": "510225002762",
+      "name": "Arcola Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 3238.0,
+      "substations_ft": 4202.0
+    },
+    {
+      "nces_id": "510126000571",
+      "name": "Sunrise Valley Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 3401.0,
+      "substations_ft": 3527.0
+    },
+    {
+      "nces_id": "510225001845",
+      "name": "Evergreen Mill Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 3431.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510004202388",
+      "name": "Loudoun Co. Juvenile Detention Home",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 3839.0,
+      "substations_ft": 4473.0
+    },
+    {
+      "nces_id": "510225000918",
+      "name": "Guilford Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 3991.0,
+      "substations_ft": 2559.0
+    },
+    {
+      "nces_id": "510225002764",
+      "name": "Stone Hill Middle",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 4008.0,
+      "substations_ft": 4846.0
+    },
+    {
+      "nces_id": "510313002588",
+      "name": "Buckland Mills Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": 4056.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510225000928",
+      "name": "Park View High",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 4095.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510225001131",
+      "name": "Farmwell Station Middle",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 4164.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510225000935",
+      "name": "Sully Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 4342.0,
+      "substations_ft": 4647.0
+    },
+    {
+      "nces_id": "510313001867",
+      "name": "Bristow Run Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": 4414.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510225000933",
+      "name": "Sterling Middle",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 4427.0,
+      "substations_ft": 4566.0
+    },
+    {
+      "nces_id": "510126000496",
+      "name": "Herndon Middle",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 4446.0,
+      "substations_ft": 3525.0
+    },
+    {
+      "nces_id": "510236001854",
+      "name": "Richard C. Haydon Elementary",
+      "geoid": "51683",
+      "county": "Manassas city",
+      "data_centers_ft": 4639.0,
+      "substations_ft": 3831.0
+    },
+    {
+      "nces_id": "510313002586",
+      "name": "Victory Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": 4729.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510126002406",
+      "name": "Dunn Loring Early Childhood Resource Center",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 4913.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510225002954",
+      "name": "Moorefield Station Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 5067.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510126002334",
+      "name": "Island Creek Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 5104.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510126000494",
+      "name": "Herndon Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 5116.0,
+      "substations_ft": 3718.0
+    },
+    {
+      "nces_id": "510225000932",
+      "name": "Sterling Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 5135.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510126002529",
+      "name": "Westfield High",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 5156.0,
+      "substations_ft": 2090.0
+    },
+    {
+      "nces_id": "510126002007",
+      "name": "Franklin Middle",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 5168.0,
+      "substations_ft": 5192.0
+    },
+    {
+      "nces_id": "510225002154",
+      "name": "Cool Spring Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": 5180.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510126001767",
+      "name": "Fort Belvoir Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 5217.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510126003032",
+      "name": "Fort Belvoir Upper Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": 5230.0,
+      "substations_ft": null
+    },
+    {
+      "nces_id": "510004202890",
+      "name": "N.W.  (Northwestern) Regional Juvenile Detention Home",
+      "geoid": "51069",
+      "county": "Frederick County",
+      "data_centers_ft": null,
+      "substations_ft": 5091.0
+    },
+    {
+      "nces_id": "510012000044",
+      "name": "Jefferson-Houston PK-8 School",
+      "geoid": "51510",
+      "county": "Alexandria city",
+      "data_centers_ft": null,
+      "substations_ft": 3683.0
+    },
+    {
+      "nces_id": "510012000047",
+      "name": "Lyles-Crouch Elementary",
+      "geoid": "51510",
+      "county": "Alexandria city",
+      "data_centers_ft": null,
+      "substations_ft": 2565.0
+    },
+    {
+      "nces_id": "510012000048",
+      "name": "Naomi L. Brooks Elementary",
+      "geoid": "51510",
+      "county": "Alexandria city",
+      "data_centers_ft": null,
+      "substations_ft": 4644.0
+    },
+    {
+      "nces_id": "510012000050",
+      "name": "Mount Vernon Elementary",
+      "geoid": "51510",
+      "county": "Alexandria city",
+      "data_centers_ft": null,
+      "substations_ft": 3445.0
+    },
+    {
+      "nces_id": "510012001826",
+      "name": "Cora Kelly School for Math Science and Technology",
+      "geoid": "51510",
+      "county": "Alexandria city",
+      "data_centers_ft": null,
+      "substations_ft": 1656.0
+    },
+    {
+      "nces_id": "510012002999",
+      "name": "George Washington Middle",
+      "geoid": "51510",
+      "county": "Alexandria city",
+      "data_centers_ft": null,
+      "substations_ft": 1990.0
+    },
+    {
+      "nces_id": "510027000013",
+      "name": "Randolph Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 3156.0
+    },
+    {
+      "nces_id": "510027000081",
+      "name": "Abingdon Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 3066.0
+    },
+    {
+      "nces_id": "510027000082",
+      "name": "Ashlawn Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 2388.0
+    },
+    {
+      "nces_id": "510027000084",
+      "name": "Barrett Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 4832.0
+    },
+    {
+      "nces_id": "510027000087",
+      "name": "Dr. Charles R. Drew Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 3168.0
+    },
+    {
+      "nces_id": "510027000090",
+      "name": "Escuela Key Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 4441.0
+    },
+    {
+      "nces_id": "510027000093",
+      "name": "Carlin Springs Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 2404.0
+    },
+    {
+      "nces_id": "510027000099",
+      "name": "Kenmore Middle",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 1286.0
+    },
+    {
+      "nces_id": "510027000100",
+      "name": "Long Branch Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 4341.0
+    },
+    {
+      "nces_id": "510027000101",
+      "name": "Cardinal Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 4458.0
+    },
+    {
+      "nces_id": "510027000102",
+      "name": "Nottingham Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 2945.0
+    },
+    {
+      "nces_id": "510027000103",
+      "name": "Oakridge Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 4632.0
+    },
+    {
+      "nces_id": "510027000104",
+      "name": "Arlington Traditional",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 3964.0
+    },
+    {
+      "nces_id": "510027000110",
+      "name": "Tuckahoe Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 2562.0
+    },
+    {
+      "nces_id": "510027000111",
+      "name": "Wakefield High",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 3884.0
+    },
+    {
+      "nces_id": "510027000112",
+      "name": "Washington-Liberty High",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 1829.0
+    },
+    {
+      "nces_id": "510027000113",
+      "name": "Williamsburg Middle",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 4139.0
+    },
+    {
+      "nces_id": "510027000752",
+      "name": "Gunston Middle",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 4831.0
+    },
+    {
+      "nces_id": "510027001067",
+      "name": "Innovation Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 2648.0
+    },
+    {
+      "nces_id": "510027001900",
+      "name": "Hoffman-Boston Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 4487.0
+    },
+    {
+      "nces_id": "510027001940",
+      "name": "Campbell Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 4176.0
+    },
+    {
+      "nces_id": "510027002331",
+      "name": "Eunice Kennedy Shriver Program",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 1692.0
+    },
+    {
+      "nces_id": "510027002404",
+      "name": "Claremont Immersion",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 2194.0
+    },
+    {
+      "nces_id": "510027002659",
+      "name": "HB Woodlawn Secondary Program",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 1692.0
+    },
+    {
+      "nces_id": "510027002875",
+      "name": "Arlington Community High",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 2947.0
+    },
+    {
+      "nces_id": "510027003006",
+      "name": "Discovery Elementary",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 4018.0
+    },
+    {
+      "nces_id": "510027003093",
+      "name": "Arlington Science Focus School",
+      "geoid": "51013",
+      "county": "Arlington County",
+      "data_centers_ft": null,
+      "substations_ft": 2015.0
+    },
+    {
+      "nces_id": "510105001959",
+      "name": "Galbreath-Marshall Building",
+      "geoid": "51047",
+      "county": "Culpeper County",
+      "data_centers_ft": null,
+      "substations_ft": 2269.0
+    },
+    {
+      "nces_id": "510126000059",
+      "name": "Chantilly High",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4921.0
+    },
+    {
+      "nces_id": "510126000073",
+      "name": "Bren Mar Park Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3612.0
+    },
+    {
+      "nces_id": "510126000423",
+      "name": "Annandale High",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4439.0
+    },
+    {
+      "nces_id": "510126000424",
+      "name": "Annandale Terrace Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4876.0
+    },
+    {
+      "nces_id": "510126000426",
+      "name": "Bailey's Elementary School for the Arts and Sciences",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3407.0
+    },
+    {
+      "nces_id": "510126000428",
+      "name": "Beech Tree Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2076.0
+    },
+    {
+      "nces_id": "510126000431",
+      "name": "Braddock Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2284.0
+    },
+    {
+      "nces_id": "510126000433",
+      "name": "Brookfield Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4318.0
+    },
+    {
+      "nces_id": "510126000438",
+      "name": "Bush Hill Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4847.0
+    },
+    {
+      "nces_id": "510126000439",
+      "name": "Camelot Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2709.0
+    },
+    {
+      "nces_id": "510126000442",
+      "name": "Cardinal Forest Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 1899.0
+    },
+    {
+      "nces_id": "510126000449",
+      "name": "Churchill Road Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3096.0
+    },
+    {
+      "nces_id": "510126000450",
+      "name": "Clermont Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3902.0
+    },
+    {
+      "nces_id": "510126000452",
+      "name": "Columbia Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2744.0
+    },
+    {
+      "nces_id": "510126000453",
+      "name": "Cooper Middle",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2237.0
+    },
+    {
+      "nces_id": "510126000466",
+      "name": "Fairhill Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4699.0
+    },
+    {
+      "nces_id": "510126000468",
+      "name": "Falls Church High",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4599.0
+    },
+    {
+      "nces_id": "510126000474",
+      "name": "Sandburg Middle",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2199.0
+    },
+    {
+      "nces_id": "510126000475",
+      "name": "Whitman Middle",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3853.0
+    },
+    {
+      "nces_id": "510126000476",
+      "name": "Franconia Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4972.0
+    },
+    {
+      "nces_id": "510126000481",
+      "name": "Glasgow Middle",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3693.0
+    },
+    {
+      "nces_id": "510126000482",
+      "name": "Glen Forest Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3606.0
+    },
+    {
+      "nces_id": "510126000483",
+      "name": "Graham Road Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4978.0
+    },
+    {
+      "nces_id": "510126000489",
+      "name": "West Potomac High",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2699.0
+    },
+    {
+      "nces_id": "510126000491",
+      "name": "Haycock Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3816.0
+    },
+    {
+      "nces_id": "510126000492",
+      "name": "Hayfield Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3302.0
+    },
+    {
+      "nces_id": "510126000493",
+      "name": "Hayfield Secondary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4301.0
+    },
+    {
+      "nces_id": "510126000495",
+      "name": "Herndon High",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4597.0
+    },
+    {
+      "nces_id": "510126000499",
+      "name": "Hollin Meadows Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 5050.0
+    },
+    {
+      "nces_id": "510126000500",
+      "name": "Holmes Middle",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3603.0
+    },
+    {
+      "nces_id": "510126000503",
+      "name": "Hybla Valley Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3840.0
+    },
+    {
+      "nces_id": "510126000505",
+      "name": "Justice High",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3776.0
+    },
+    {
+      "nces_id": "510126000514",
+      "name": "Kings Park Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3014.0
+    },
+    {
+      "nces_id": "510126000515",
+      "name": "Lake Anne Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4476.0
+    },
+    {
+      "nces_id": "510126000517",
+      "name": "Langley High",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 5225.0
+    },
+    {
+      "nces_id": "510126000519",
+      "name": "Laurel Ridge Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4480.0
+    },
+    {
+      "nces_id": "510126000522",
+      "name": "Lemon Road Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2475.0
+    },
+    {
+      "nces_id": "510126000526",
+      "name": "London Towne Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3985.0
+    },
+    {
+      "nces_id": "510126000527",
+      "name": "Longfellow Middle",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3859.0
+    },
+    {
+      "nces_id": "510126000529",
+      "name": "Archer Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3697.0
+    },
+    {
+      "nces_id": "510126000532",
+      "name": "Madison High",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4491.0
+    },
+    {
+      "nces_id": "510126000536",
+      "name": "Marshall Road Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2382.0
+    },
+    {
+      "nces_id": "510126000540",
+      "name": "Mount Eagle Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 1554.0
+    },
+    {
+      "nces_id": "510126000543",
+      "name": "Mount Vernon Woods Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3789.0
+    },
+    {
+      "nces_id": "510126000548",
+      "name": "Oak View Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 1647.0
+    },
+    {
+      "nces_id": "510126000552",
+      "name": "Orange Hunt Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3887.0
+    },
+    {
+      "nces_id": "510126000557",
+      "name": "Poe Middle",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4926.0
+    },
+    {
+      "nces_id": "510126000558",
+      "name": "Quander Road School",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 1574.0
+    },
+    {
+      "nces_id": "510126000561",
+      "name": "Robinson Secondary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2675.0
+    },
+    {
+      "nces_id": "510126000563",
+      "name": "Rose Hill Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2596.0
+    },
+    {
+      "nces_id": "510126000564",
+      "name": "Shrevewood Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 1772.0
+    },
+    {
+      "nces_id": "510126000567",
+      "name": "Spring Hill Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3750.0
+    },
+    {
+      "nces_id": "510126000570",
+      "name": "Stratford Landing Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2179.0
+    },
+    {
+      "nces_id": "510126000572",
+      "name": "Interagency Alternative Secondary Center",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4725.0
+    },
+    {
+      "nces_id": "510126000575",
+      "name": "Timber Lane Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4213.0
+    },
+    {
+      "nces_id": "510126000576",
+      "name": "Twain Middle",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2617.0
+    },
+    {
+      "nces_id": "510126000577",
+      "name": "Vienna Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2928.0
+    },
+    {
+      "nces_id": "510126000579",
+      "name": "Community Based Education",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 5134.0
+    },
+    {
+      "nces_id": "510126000583",
+      "name": "Waynewood Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4335.0
+    },
+    {
+      "nces_id": "510126000585",
+      "name": "West Springfield High",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3920.0
+    },
+    {
+      "nces_id": "510126000586",
+      "name": "Westbriar Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4468.0
+    },
+    {
+      "nces_id": "510126000588",
+      "name": "Westlawn Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4250.0
+    },
+    {
+      "nces_id": "510126000590",
+      "name": "Weyanoke Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 1832.0
+    },
+    {
+      "nces_id": "510126000594",
+      "name": "Wolftrap Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4182.0
+    },
+    {
+      "nces_id": "510126000597",
+      "name": "Woodburn Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 1913.0
+    },
+    {
+      "nces_id": "510126000598",
+      "name": "Woodlawn Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 824.0
+    },
+    {
+      "nces_id": "510126000775",
+      "name": "Centreville Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 1466.0
+    },
+    {
+      "nces_id": "510126001091",
+      "name": "Lane Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2028.0
+    },
+    {
+      "nces_id": "510126001093",
+      "name": "Halley Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3091.0
+    },
+    {
+      "nces_id": "510126001840",
+      "name": "Kings Glen Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3625.0
+    },
+    {
+      "nces_id": "510126001842",
+      "name": "Terra Centre Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4535.0
+    },
+    {
+      "nces_id": "510126001843",
+      "name": "White Oaks Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3690.0
+    },
+    {
+      "nces_id": "510126001904",
+      "name": "Bull Run Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3082.0
+    },
+    {
+      "nces_id": "510126001991",
+      "name": "Cedar Lane School",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4177.0
+    },
+    {
+      "nces_id": "510126002033",
+      "name": "Pulley Career Center",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2699.0
+    },
+    {
+      "nces_id": "510126002034",
+      "name": "Thomas Jefferson High for Science and Technology",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 1896.0
+    },
+    {
+      "nces_id": "510126002058",
+      "name": "Armstrong Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 942.0
+    },
+    {
+      "nces_id": "510126002061",
+      "name": "Cub Run Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4820.0
+    },
+    {
+      "nces_id": "510126002063",
+      "name": "Lees Corner Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 1011.0
+    },
+    {
+      "nces_id": "510126002114",
+      "name": "Centreville High",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4802.0
+    },
+    {
+      "nces_id": "510126002116",
+      "name": "Bonnie Brae Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4427.0
+    },
+    {
+      "nces_id": "510126002183",
+      "name": "Centre Ridge Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2845.0
+    },
+    {
+      "nces_id": "510126002336",
+      "name": "Powell Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4932.0
+    },
+    {
+      "nces_id": "510126002790",
+      "name": "ALC at Montrose",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3603.0
+    },
+    {
+      "nces_id": "510126002800",
+      "name": "Coates Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4245.0
+    },
+    {
+      "nces_id": "510126002819",
+      "name": "Virginia Hills Early Childhood Resource Center",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4067.0
+    },
+    {
+      "nces_id": "510126002820",
+      "name": "Bull Run Early Childhood Resource Center",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3082.0
+    },
+    {
+      "nces_id": "510126002873",
+      "name": "Mason Crest Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 3849.0
+    },
+    {
+      "nces_id": "510126002939",
+      "name": "Chantilly High School Academy",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4921.0
+    },
+    {
+      "nces_id": "510126002945",
+      "name": "West Potomac High School Academy",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2699.0
+    },
+    {
+      "nces_id": "510126002946",
+      "name": "Falls Church High School Academy",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4599.0
+    },
+    {
+      "nces_id": "510126003000",
+      "name": "Falls Church Governor's Health Sciences Academy",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4599.0
+    },
+    {
+      "nces_id": "510126003008",
+      "name": "Chantilly Governor's STEM Academy",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4921.0
+    },
+    {
+      "nces_id": "510126003012",
+      "name": "Clifford S. Hardison Governor's Health Sciences Academy",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 2699.0
+    },
+    {
+      "nces_id": "510126003033",
+      "name": "Bailey's Upper Elementary School for the Arts and Sciences",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 1140.0
+    },
+    {
+      "nces_id": "510129000283",
+      "name": "Meridian High",
+      "geoid": "51610",
+      "county": "Falls Church city",
+      "data_centers_ft": null,
+      "substations_ft": 3596.0
+    },
+    {
+      "nces_id": "510129000284",
+      "name": "Mary Ellen Henderson Middle",
+      "geoid": "51610",
+      "county": "Falls Church city",
+      "data_centers_ft": null,
+      "substations_ft": 3922.0
+    },
+    {
+      "nces_id": "510129001844",
+      "name": "Oak Street Elementary",
+      "geoid": "51610",
+      "county": "Falls Church city",
+      "data_centers_ft": null,
+      "substations_ft": 4913.0
+    },
+    {
+      "nces_id": "510129002204",
+      "name": "Mount Daniel Elementary",
+      "geoid": "51059",
+      "county": "Fairfax County",
+      "data_centers_ft": null,
+      "substations_ft": 4148.0
+    },
+    {
+      "nces_id": "510129002971",
+      "name": "Jessie Thackrey  Preschool",
+      "geoid": "51610",
+      "county": "Falls Church city",
+      "data_centers_ft": null,
+      "substations_ft": 2977.0
+    },
+    {
+      "nces_id": "510132001846",
+      "name": "Mary Walter Elementary",
+      "geoid": "51061",
+      "county": "Fauquier County",
+      "data_centers_ft": null,
+      "substations_ft": 2094.0
+    },
+    {
+      "nces_id": "510147000659",
+      "name": "Stonewall Elementary",
+      "geoid": "51069",
+      "county": "Frederick County",
+      "data_centers_ft": null,
+      "substations_ft": 2829.0
+    },
+    {
+      "nces_id": "510147001381",
+      "name": "Redbud Run Elementary",
+      "geoid": "51069",
+      "county": "Frederick County",
+      "data_centers_ft": null,
+      "substations_ft": 1685.0
+    },
+    {
+      "nces_id": "510147002337",
+      "name": "Millbrook High",
+      "geoid": "51069",
+      "county": "Frederick County",
+      "data_centers_ft": null,
+      "substations_ft": 2270.0
+    },
+    {
+      "nces_id": "510225000917",
+      "name": "Emerick Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": null,
+      "substations_ft": 3313.0
+    },
+    {
+      "nces_id": "510225001915",
+      "name": "Cedar Lane Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": null,
+      "substations_ft": 4906.0
+    },
+    {
+      "nces_id": "510225002281",
+      "name": "The North Star School",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": null,
+      "substations_ft": 4585.0
+    },
+    {
+      "nces_id": "510225002413",
+      "name": "Countryside Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": null,
+      "substations_ft": 4354.0
+    },
+    {
+      "nces_id": "510225002448",
+      "name": "Newton-Lee Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": null,
+      "substations_ft": 2769.0
+    },
+    {
+      "nces_id": "510225002449",
+      "name": "Belmont Station Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": null,
+      "substations_ft": 4683.0
+    },
+    {
+      "nces_id": "510225002538",
+      "name": "Stone Bridge High",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": null,
+      "substations_ft": 3109.0
+    },
+    {
+      "nces_id": "510225002809",
+      "name": "Kenneth W.Culbert Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": null,
+      "substations_ft": 2219.0
+    },
+    {
+      "nces_id": "510225002831",
+      "name": "Harmony Middle",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": null,
+      "substations_ft": 3502.0
+    },
+    {
+      "nces_id": "510225002965",
+      "name": "Trailside Middle",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": null,
+      "substations_ft": 2151.0
+    },
+    {
+      "nces_id": "510225003026",
+      "name": "Madison's Trust Elementary",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": null,
+      "substations_ft": 5198.0
+    },
+    {
+      "nces_id": "510225003061",
+      "name": "Independence High",
+      "geoid": "51107",
+      "county": "Loudoun County",
+      "data_centers_ft": null,
+      "substations_ft": 4709.0
+    },
+    {
+      "nces_id": "510236000738",
+      "name": "Joseph B. Johnson Learning Center",
+      "geoid": "51683",
+      "county": "Manassas city",
+      "data_centers_ft": null,
+      "substations_ft": 2075.0
+    },
+    {
+      "nces_id": "510236000976",
+      "name": "Baldwin Elementary",
+      "geoid": "51683",
+      "county": "Manassas city",
+      "data_centers_ft": null,
+      "substations_ft": 1399.0
+    },
+    {
+      "nces_id": "510236000978",
+      "name": "Osbourn High",
+      "geoid": "51683",
+      "county": "Manassas city",
+      "data_centers_ft": null,
+      "substations_ft": 2075.0
+    },
+    {
+      "nces_id": "510236000979",
+      "name": "Weems Elementary",
+      "geoid": "51683",
+      "county": "Manassas city",
+      "data_centers_ft": null,
+      "substations_ft": 3069.0
+    },
+    {
+      "nces_id": "510236002226",
+      "name": "Grace E. Metz Middle",
+      "geoid": "51683",
+      "county": "Manassas city",
+      "data_centers_ft": null,
+      "substations_ft": 3565.0
+    },
+    {
+      "nces_id": "510236002637",
+      "name": "Mayfield Intermediate",
+      "geoid": "51683",
+      "county": "Manassas city",
+      "data_centers_ft": null,
+      "substations_ft": 440.0
+    },
+    {
+      "nces_id": "510236003034",
+      "name": "Baldwin Intermediate",
+      "geoid": "51683",
+      "county": "Manassas city",
+      "data_centers_ft": null,
+      "substations_ft": 1670.0
+    },
+    {
+      "nces_id": "510236003047",
+      "name": "Governor's STEM Academy at Osbourn High School",
+      "geoid": "51683",
+      "county": "Manassas city",
+      "data_centers_ft": null,
+      "substations_ft": 2075.0
+    },
+    {
+      "nces_id": "510239000983",
+      "name": "Manassas Park High",
+      "geoid": "51685",
+      "county": "Manassas Park city",
+      "data_centers_ft": null,
+      "substations_ft": 4958.0
+    },
+    {
+      "nces_id": "510239002227",
+      "name": "Manassas Park Middle",
+      "geoid": "51685",
+      "county": "Manassas Park city",
+      "data_centers_ft": null,
+      "substations_ft": 4359.0
+    },
+    {
+      "nces_id": "510313000186",
+      "name": "C.D. Hylton High",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 4450.0
+    },
+    {
+      "nces_id": "510313000190",
+      "name": "Stuart M. Beville Middle",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 2961.0
+    },
+    {
+      "nces_id": "510313000192",
+      "name": "Montclair Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3820.0
+    },
+    {
+      "nces_id": "510313001170",
+      "name": "Old Bridge Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 4574.0
+    },
+    {
+      "nces_id": "510313001285",
+      "name": "Bel Air Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 5166.0
+    },
+    {
+      "nces_id": "510313001289",
+      "name": "C.A. Sinclair Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 1713.0
+    },
+    {
+      "nces_id": "510313001290",
+      "name": "Coles Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3814.0
+    },
+    {
+      "nces_id": "510313001291",
+      "name": "Dale City Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3646.0
+    },
+    {
+      "nces_id": "510313001293",
+      "name": "E.H. Marsteller Middle",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3803.0
+    },
+    {
+      "nces_id": "510313001294",
+      "name": "Elizabeth Vaughan Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 1396.0
+    },
+    {
+      "nces_id": "510313001295",
+      "name": "Enterprise Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 2833.0
+    },
+    {
+      "nces_id": "510313001299",
+      "name": "Gar-Field High",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 1568.0
+    },
+    {
+      "nces_id": "510313001305",
+      "name": "Loch Lomond Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 4068.0
+    },
+    {
+      "nces_id": "510313001306",
+      "name": "Marumsco Hills Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3266.0
+    },
+    {
+      "nces_id": "510313001307",
+      "name": "George M. Hampton Middle",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 2849.0
+    },
+    {
+      "nces_id": "510313001308",
+      "name": "Minnieville Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 891.0
+    },
+    {
+      "nces_id": "510313001309",
+      "name": "Neabsco Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 4155.0
+    },
+    {
+      "nces_id": "510313001313",
+      "name": "Osbourn Park High",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 2266.0
+    },
+    {
+      "nces_id": "510313001315",
+      "name": "Parkside Middle",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 1231.0
+    },
+    {
+      "nces_id": "510313001317",
+      "name": "R. Dean Kilby Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 4130.0
+    },
+    {
+      "nces_id": "510313001322",
+      "name": "Unity Braxton Middle",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 1538.0
+    },
+    {
+      "nces_id": "510313001323",
+      "name": "Sudley Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3693.0
+    },
+    {
+      "nces_id": "510313001324",
+      "name": "Triangle Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3760.0
+    },
+    {
+      "nces_id": "510313001325",
+      "name": "West Gate Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 2285.0
+    },
+    {
+      "nces_id": "510313001326",
+      "name": "Woodbridge Middle",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 1428.0
+    },
+    {
+      "nces_id": "510313001327",
+      "name": "Woodbridge High",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 4192.0
+    },
+    {
+      "nces_id": "510313001328",
+      "name": "Yorkshire Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 4646.0
+    },
+    {
+      "nces_id": "510313001857",
+      "name": "Potomac High",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3855.0
+    },
+    {
+      "nces_id": "510313001955",
+      "name": "Woodbine Pre-School Center",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3470.0
+    },
+    {
+      "nces_id": "510313001997",
+      "name": "Lake Ridge Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 5249.0
+    },
+    {
+      "nces_id": "510313002039",
+      "name": "A. Henderson Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 2095.0
+    },
+    {
+      "nces_id": "510313002158",
+      "name": "Lake Ridge Middle",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3642.0
+    },
+    {
+      "nces_id": "510313002159",
+      "name": "Sharon C. McAuliffe Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 2592.0
+    },
+    {
+      "nces_id": "510313002198",
+      "name": "River Oaks Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3356.0
+    },
+    {
+      "nces_id": "510313002199",
+      "name": "Antietam Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 1181.0
+    },
+    {
+      "nces_id": "510313002455",
+      "name": "Mary Williams Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 1872.0
+    },
+    {
+      "nces_id": "510313002543",
+      "name": "Louise A. Benton Middle",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3403.0
+    },
+    {
+      "nces_id": "510313002584",
+      "name": "Potomac Middle",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 2061.0
+    },
+    {
+      "nces_id": "510313002783",
+      "name": "Fannie W. Fitzgerald Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3442.0
+    },
+    {
+      "nces_id": "510313002787",
+      "name": "Samuel L. Gravely Jr. Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 4366.0
+    },
+    {
+      "nces_id": "510313002850",
+      "name": "Patriot High",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3405.0
+    },
+    {
+      "nces_id": "510313002852",
+      "name": "T. Clay Wood Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 3917.0
+    },
+    {
+      "nces_id": "510313003025",
+      "name": "Charles J. Colgan Sr. High",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 1680.0
+    },
+    {
+      "nces_id": "510313003065",
+      "name": "John D. Jenkins Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 2711.0
+    },
+    {
+      "nces_id": "510313003077",
+      "name": "Potomac Shores Middle",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 4829.0
+    },
+    {
+      "nces_id": "510313003125",
+      "name": "Innovation Elementary",
+      "geoid": "51153",
+      "county": "Prince William County",
+      "data_centers_ft": null,
+      "substations_ft": 1799.0
+    },
+    {
+      "nces_id": "510366001595",
+      "name": "Edward E. Drew Jr. Middle",
+      "geoid": "51179",
+      "county": "Stafford County",
+      "data_centers_ft": null,
+      "substations_ft": 3083.0
+    },
+    {
+      "nces_id": "510366001596",
+      "name": "Falmouth Elementary",
+      "geoid": "51179",
+      "county": "Stafford County",
+      "data_centers_ft": null,
+      "substations_ft": 5052.0
+    },
+    {
+      "nces_id": "510366001602",
+      "name": "Stafford Senior High",
+      "geoid": "51179",
+      "county": "Stafford County",
+      "data_centers_ft": null,
+      "substations_ft": 3205.0
+    },
+    {
+      "nces_id": "510366002463",
+      "name": "Margaret Brent Elementary",
+      "geoid": "51179",
+      "county": "Stafford County",
+      "data_centers_ft": null,
+      "substations_ft": 2094.0
+    },
+    {
+      "nces_id": "510366002464",
+      "name": "Mountain View High",
+      "geoid": "51179",
+      "county": "Stafford County",
+      "data_centers_ft": null,
+      "substations_ft": 2555.0
+    },
+    {
+      "nces_id": "510405003024",
+      "name": "John Kerr Elementary",
+      "geoid": "51840",
+      "county": "Winchester city",
+      "data_centers_ft": null,
+      "substations_ft": 4251.0
+    }
+  ]
+}

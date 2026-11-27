@@ -15,8 +15,9 @@ license: CC BY 4.0 (attribute FEMA and ORNL)
 
 # Fields used: OCC_CLS (top-level occupancy class, FEMA Building Occupancy Classification standard
 # of 2018-07-31), PRIM_OCC (primary use within that class), and the footprint geometry.
-# Never read or publish PROP_ADDR, PROP_CITY, PROP_ZIP (street addresses) or individual footprints;
-# the site gets counts only.
+# Never read or publish PROP_ADDR, PROP_CITY, PROP_ZIP (street addresses). The site gets counts, plus
+# outlines of buildings within flag_buildings_within_ft of a data center (regions/<region>.yaml) with
+# only their use class, primary use, and distance. Approved by the user 2026-11-14.
 # Occupancy class comes partly from a spatial join with LightBox SmartParcels (commercial parcel
 # data, 2021-06-01) per the metadata lineage. Buildings under 450 sq ft are not included.
 
