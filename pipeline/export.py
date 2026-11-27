@@ -155,7 +155,15 @@ def export(region_id: str) -> None:
             continue
         source = yaml.safe_load((ROOT / "sources" / f"{region['osm_source']}.yaml").read_text(encoding="utf-8"))
         osm_record = json.loads((ROOT / "data" / "raw" / source["id"] / "_fetch.json").read_text(encoding="utf-8"))
-        shutil.copyfile(layer_file, out_dir / layer_file.name)
+        per_feature = ROOT / "data" / "processed" / region_id / f"{layer}_near.csv"
+        if per_feature.exists():
+            # Attach per-feature counts (build_buildings_near.py) so a click can show them without a second file.
+            shapes = gpd.read_file(layer_file)
+            counts = pd.read_csv(per_feature, dtype={"osm_id": str})
+            shapes["osm_id"] = shapes["osm_id"].astype(str)
+            shapes.merge(counts, on=["osm_type", "osm_id"], how="left").to_file(out_dir / layer_file.name, driver="GeoJSON")
+        else:
+            shutil.copyfile(layer_file, out_dir / layer_file.name)
         points_file = layer_file.with_name(f"{layer}_points.geojson")  # zoomed-out companion, if the builder made one
         if points_file.exists():
             shutil.copyfile(points_file, out_dir / points_file.name)

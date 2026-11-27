@@ -359,21 +359,116 @@ function nearestSchools(geoid, limit = 5) {
   return [el("p", { className: "meta", textContent: `Closest public schools: ${schools.map((s) => `${s.name} ${Math.round(s.data_centers_ft).toLocaleString("en-US")} ft`).join(" · ")}` })];
 }
 
-function renderNear() {
-  if (!nearData) return;
-  document.getElementById("near").replaceChildren(
-    el("h2", { textContent: "Near mapped data centers, whole region" }),
-    nearTable(null),
-    nearNotes(),
-  );
+// --- place card: the numbers for whatever was clicked (region, county, or data center) ---------
+
+// Rule distances around data centers from rings.geojson: [{ft, kind, label}], nearest first.
+function ruleDistances() {
+  return ringsData.features.map((f) => f.properties).filter((p) => p.layer === "data_centers")
+    .map((p) => ({ ft: p.distance_ft, kind: p.kind, label: p.label })).sort((a, b) => a.ft - b.ft);
 }
 
-function nearBlock(geoid) {
-  if (!nearData) return [];
-  if (!nearData.counts.some((r) => r.layer === "data_centers" && r.geoid === geoid)) {
-    return [el("p", { className: "hint", textContent: "No mapped data centers within a mile." })];
+// Distance ladder: one bar per setback distance (siting distances are too far to compare), colored like its ring.
+function ladder(counts) {
+  const rows = ruleDistances().filter((d) => d.kind !== "siting");
+  const max = Math.max(1, ...rows.map((d) => counts[d.ft] || 0));
+  const rowH = 26, labelW = 48, barMax = 150;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", `0 0 300 ${rows.length * rowH}`);
+  svg.setAttribute("class", "ladder");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", `Homes by distance: ${rows.map((d) => `${counts[d.ft] || 0} within ${d.ft} ft`).join(", ")}`);
+  const add = (tag, attrs, text) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    if (text !== undefined) node.textContent = text;
+    svg.append(node);
+  };
+  rows.forEach((d, i) => {
+    const n = counts[d.ft] || 0, y = i * rowH, w = n ? Math.max(3, (n / max) * barMax) : 0;
+    add("text", { x: 0, y: y + 15, class: "ladder-label" }, distanceText(d.ft));
+    add("rect", { x: labelW, y: y + 5, width: w, height: 13, rx: 2, fill: RING_KINDS[d.kind].color });
+    add("text", { x: labelW + w + 6, y: y + 15, class: "ladder-value" }, n.toLocaleString("en-US"));
+  });
+  // A one-line key for the bar colors, listing only the kinds shown.
+  const kinds = [...new Set(rows.map((d) => d.kind))];
+  const key = el("p", { className: "ladder-key" }, kinds.map((k) => {
+    const swatch = el("span", { className: "ladder-swatch" });
+    swatch.style.background = RING_KINDS[k].color;
+    return el("span", {}, [swatch, RING_KINDS[k].label]);
+  }));
+  return el("div", {}, [svg, key]);
+}
+
+function stat(value, label, wide = false) {
+  return el("div", { className: `stat${wide ? " stat-wide" : ""}` }, [el("b", { textContent: value }), el("span", { textContent: label })]);
+}
+
+// The card's shared frame. `badge` is an optional [text, color] pair.
+function placeCard({ title, subtitle, badge, stats, ladderCounts, school, note, more }) {
+  const head = [el("span", { className: "place-title", textContent: title })];
+  if (badge) {
+    const b = el("span", { className: "place-badge", textContent: badge[0] });
+    b.style.background = badge[1];
+    head.push(b);
   }
-  return [el("h4", { textContent: "Near mapped data centers" }), nearTable(geoid), ...nearestSchools(geoid)];
+  document.getElementById("place").replaceChildren(el("div", { className: "place-card" }, [
+    el("div", { className: "place-head" }, head),
+    subtitle ? el("p", { className: "meta", textContent: subtitle }) : "",
+    el("div", { className: "stats" }, stats),
+    el("p", { className: "meta", textContent: "Homes (residential buildings) by distance to a mapped data center" }),
+    ladder(ladderCounts),
+    school ? el("p", { className: "place-school" }, [el("span", { className: "meta", textContent: "Closest public school " }), school]) : "",
+    note ? el("p", { className: "hint", textContent: note }) : "",
+    ...(more || []),
+  ]));
+}
+
+const fmt = (n) => Math.round(n).toLocaleString("en-US");
+
+// Region or county card from near.json. geoid null = whole region.
+function areaCard(geoid, title, inForceEntry) {
+  const dists = ruleDistances();
+  const adopted = Math.max(...dists.filter((d) => d.kind === "adopted").map((d) => d.ft));
+  const far = Math.max(...dists.map((d) => d.ft));
+  const rows = nearData.counts.filter((r) => r.layer === "data_centers" && (geoid === null || r.geoid === geoid));
+  const sum = (ft, key) => rows.filter((r) => r.distance_ft === ft).reduce((total, r) => total + r[key], 0);
+  const homes = Object.fromEntries(dists.map((d) => [d.ft, sum(d.ft, "residential_buildings")]));
+  const schools = nearData.schools.filter((s) => (geoid === null || s.geoid === geoid) && s.data_centers_ft !== null)
+    .sort((a, b) => a.data_centers_ft - b.data_centers_ft);
+  const category = inForceEntry ? IN_FORCE[inForceEntry.category] || IN_FORCE.unclear : null;
+  placeCard({
+    title,
+    badge: category ? [category.label, category.color] : null,
+    subtitle: geoid === null ? "Click a county or a data center to see its numbers." : "",
+    stats: [
+      stat(fmt(homes[adopted]), `homes within ${distanceText(adopted)}`),
+      stat(fmt(sum(far, "public_schools")), `public schools within ${distanceText(far)}`),
+      stat(`~${fmt(Math.round(sum(far, "people") / 100) * 100)}`, `people within ${distanceText(far)} (Census 2020)`, true),
+    ],
+    ladderCounts: homes,
+    school: schools.length ? `${schools[0].name} · ${fmt(schools[0].data_centers_ft)} ft` : null,
+    note: rows.length ? "" : "No mapped data centers within a mile.",
+    more: [el("details", { className: "near-notes" }, [el("summary", { textContent: "All numbers" }), nearTable(geoid), ...(geoid ? nearestSchools(geoid) : [])]), nearNotes()],
+  });
+}
+
+function dataCenterCard(dc) {
+  const dists = ruleDistances();
+  const homes = Object.fromEntries(dists.map((d) => [d.ft, dc[`homes_${d.ft}`] || 0]));
+  const adopted = Math.max(...dists.filter((d) => d.kind === "adopted").map((d) => d.ft));
+  const far = Math.max(...dists.map((d) => d.ft));
+  placeCard({
+    title: dc.name || "Unnamed data center",
+    subtitle: dc.operator || "No operator tag in OSM",
+    stats: [
+      stat(fmt(homes[adopted]), `homes within ${distanceText(adopted)} of this building`),
+      stat(fmt(homes[far]), `homes within ${distanceText(far)}`),
+    ],
+    ladderCounts: homes,
+    school: dc.nearest_school ? `${dc.nearest_school} · ${fmt(dc.nearest_school_ft)} ft` : null,
+    note: "Counts homes near this one building. A campus is often several buildings, and a home near two of them counts for each.",
+    more: [el("a", { href: `https://www.openstreetmap.org/${dc.osm_type}/${dc.osm_id}`, target: "_blank", rel: "noopener", textContent: "View in OpenStreetMap" })],
+  });
 }
 
 function renderDetails(county, policy, inForce) {
@@ -385,7 +480,6 @@ function renderDetails(county, policy, inForce) {
   document.getElementById("details").replaceChildren(
     el("h3", { textContent: county.name }),
     ...readings.map(inForceBlock),
-    ...nearBlock(county.geoid),
     el("p", { className: "meta", textContent: `${rows.length} policy rows, newest first` }),
     ...body,
   );
@@ -545,7 +639,7 @@ async function main() {
     setTimeout(() => { copyButton.textContent = "Copy link to this view"; }, 2000);
   });
   renderLegend(region);
-  renderNear();
+  if (nearData && ringsData) areaCard(null, "Whole region", null);
   renderStatewide(policy);
 
   const credits = [`Boundaries: <a href="${region.layers.counties.source_url}">U.S. Census Bureau</a>`];
@@ -587,7 +681,15 @@ async function main() {
       hovered = null;
       map.getCanvas().style.cursor = "";
     });
-    map.on("click", "counties-fill", (e) => renderDetails(e.features[0].properties, policy, inForce));
+    map.on("click", "counties-fill", (e) => {
+      const county = e.features[0].properties;
+      renderDetails(county, policy, inForce);
+      // A click on a data center also lands on its county; the data center's own card wins.
+      const onDataCenter = map.getLayer("data-centers-fill") && map.queryRenderedFeatures(e.point, { layers: ["data-centers-fill"] }).length;
+      if (nearData && ringsData && !onDataCenter) {
+        areaCard(county.geoid, county.name, inForce.find((r) => r.geoid === county.geoid && r.town === ""));
+      }
+    });
 
     // Rings sit under the data center buildings and grid layers, dashed so they read as reference lines.
     if (ringsData) {
@@ -649,6 +751,7 @@ async function main() {
       addLayer({ id: "data-centers-line", type: "line", source: "data-centers", paint: { "line-color": DATA_CENTER_COLOR, "line-width": ["interpolate", ["linear"], ["zoom"], 7, 1.2, 12, 1] } });
       map.on("click", "data-centers-fill", (e) => {
         new maplibregl.Popup().setLngLat(e.lngLat).setDOMContent(dataCenterPopup(e.features[0].properties)).addTo(map);
+        if (ringsData) dataCenterCard(e.features[0].properties);
       });
       map.on("mouseenter", "data-centers-fill", () => { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", "data-centers-fill", () => { map.getCanvas().style.cursor = ""; });

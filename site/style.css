@@ -68,6 +68,23 @@ a { color: var(--link); }
 
 .stage {font-size: 11px; font-weight: 600; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; color: #0b0e14; }
 
+/* Place card: big numbers and the distance ladder for whatever was clicked. */
+.place-card { margin-top: 16px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: #161b25; }
+.place-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.place-title { font-size: 16px; font-weight: 600; }
+.place-badge { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; color: #0b0e14; white-space: nowrap; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0 12px; }
+.stat { background: #1d2430; border-radius: 6px; padding: 8px 10px; }
+.stat-wide { grid-column: span 2; }
+.stat b { display: block; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 11px; color: var(--muted); }
+.ladder { width: 100%; height: auto; margin: 4px 0 8px; }
+.ladder-label { font-size: 11px; fill: var(--muted); }
+.ladder-value { font-size: 11px; fill: var(--text); }
+.place-school { margin: 4px 0 8px; }
+.ladder-key { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 8px; font-size: 11px; color: var(--muted); }
+.ladder-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+
 /* Near-data-center tables: numbers right-aligned so columns compare at a glance. */
 h4 { font-size: 13px; margin: 14px 0 6px; }
 .near-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }

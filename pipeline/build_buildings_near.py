@@ -10,6 +10,7 @@ Reads:  data/raw/usa_structures/<file>.zip                 FEMA USA Structures (
         regions/<region>.yaml                              (jurisdictions and rule_distances)
 Writes: data/processed/<region>/buildings_near.csv   counts per layer, distance, and county
         data/processed/<region>/schools_near.csv     each school within the largest distance, by name
+        data/processed/<region>/data_centers_near.csv  per data center: homes within each distance, nearest school
 
 Method: for every residential building and school, the distance to the nearest data center
 (or substation) is measured edge to edge in a local projection in meters, then compared with each
@@ -66,6 +67,21 @@ def nearest_ft(things: gpd.GeoDataFrame, features: gpd.GeoDataFrame, max_m: floa
     return (meters / FEET_TO_METERS).reindex(things.index)
 
 
+def per_data_center(homes: gpd.GeoDataFrame, schools: gpd.GeoDataFrame, dcs: gpd.GeoDataFrame, distances: list) -> pd.DataFrame:
+    """For each mapped data center: residential buildings within each distance of it, and its nearest public school.
+    A home near two data centers counts for both, since each row answers "how many homes are near this one"."""
+    out = dcs[["osm_type", "osm_id"]].copy()
+    for ft in distances:
+        rings = gpd.GeoDataFrame(geometry=dcs.buffer(ft * FEET_TO_METERS), crs=dcs.crs)
+        hits = gpd.sjoin(homes[["geometry"]], rings, predicate="intersects")
+        out[f"homes_{ft}"] = hits.groupby("index_right").size().reindex(dcs.index, fill_value=0).astype(int)
+    nearest = gpd.sjoin_nearest(dcs[["geometry"]], schools[["name", "geometry"]], distance_col="m")
+    nearest = nearest[~nearest.index.duplicated()]  # ties: keep one school
+    out["nearest_school"] = nearest["name"]
+    out["nearest_school_ft"] = (nearest["m"] / FEET_TO_METERS).round(-1).astype(int)
+    return out
+
+
 def build(region_id: str) -> None:
     region = yaml.safe_load((ROOT / "regions" / f"{region_id}.yaml").read_text(encoding="utf-8"))
     processed = ROOT / "data" / "processed" / region_id
@@ -111,12 +127,18 @@ def build(region_id: str) -> None:
     near = near[["NCESSCH", "name", "geoid", "county"] + [f"{l}_ft" for l in LAYERS]]
     near.sort_values("data_centers_ft").to_csv(processed / "schools_near.csv", index=False)
 
+    per_dc = per_data_center(homes, schools, features["data_centers"], distances)
+    per_dc.to_csv(processed / "data_centers_near.csv", index=False)
+
     totals = out.groupby(["layer", "distance_ft"])[["residential_buildings", "multi_family_buildings", "public_schools"]].sum()
     print("Region totals within each distance:")
     print(totals.to_string())
     print("Public schools closest to a mapped data center:")
     print(near.sort_values("data_centers_ft").head(10)[["name", "county", "data_centers_ft"]].to_string(index=False))
-    print(f"Saved buildings_near.csv ({len(out)} rows) and schools_near.csv ({len(near)} schools) in {processed.relative_to(ROOT)}")
+    print("Data centers with the most homes within 750 ft:")
+    print(per_dc.sort_values("homes_750", ascending=False).head(5).drop(columns="osm_type").to_string(index=False))
+    print(f"Saved buildings_near.csv ({len(out)} rows), schools_near.csv ({len(near)} schools), and "
+          f"data_centers_near.csv ({len(per_dc)} data centers) in {processed.relative_to(ROOT)}")
 
 
 def main() -> None:
