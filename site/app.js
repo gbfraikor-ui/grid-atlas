@@ -125,8 +125,15 @@ function distanceText(feet) {
 
 // --- small helpers ---------------------------------------------------------
 
-async function loadJSON(path) {
-  const response = await fetch(path);
+// Data file addresses carry the build time from region.json (?v=...), so a new deploy changes every
+// address and browsers fetch fresh data instead of a cached copy (GitHub Pages lets them cache 10 minutes).
+let dataVersion = "";
+function dataUrl(file) {
+  return `${DATA}/${file}?v=${dataVersion}`;
+}
+
+async function loadJSON(path, options = {}) {
+  const response = await fetch(path, options);
   if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
   return response.json();
 }
@@ -522,12 +529,13 @@ function baseStyle(region) {
 }
 
 async function main() {
-  const [region, policy, inForce] = await Promise.all([
-    loadJSON(`${DATA}/region.json`), loadJSON(`${DATA}/policy.json`), loadJSON(`${DATA}/in_force.json`),
-  ]);
+  // region.json is always re-checked with the server; its build time then versions every other data file.
+  const region = await loadJSON(`${DATA}/region.json`, { cache: "no-cache" });
+  dataVersion = encodeURIComponent(region.generated_at);
+  const [policy, inForce] = await Promise.all([loadJSON(dataUrl("policy.json")), loadJSON(dataUrl("in_force.json"))]);
 
-  if (region.layers.rings?.status === "built") ringsData = await loadJSON(`${DATA}/${region.layers.rings.file}`);
-  if (region.layers.near?.status === "built") nearData = await loadJSON(`${DATA}/${region.layers.near.file}`);
+  if (region.layers.rings?.status === "built") ringsData = await loadJSON(dataUrl(region.layers.rings.file));
+  if (region.layers.near?.status === "built") nearData = await loadJSON(dataUrl(region.layers.near.file));
 
   document.getElementById("region-name").textContent = region.name;
   const copyButton = document.getElementById("copy-link");
@@ -560,7 +568,7 @@ async function main() {
     const firstLabel = region.layers.basemap.status === "built" ? basemapLabels()[0].id : undefined;
     const addLayer = (layer) => map.addLayer(layer, firstLabel);
 
-    map.addSource("counties", { type: "geojson", data: `${DATA}/counties.geojson`, promoteId: "geoid" });
+    map.addSource("counties", { type: "geojson", data: dataUrl("counties.geojson"), promoteId: "geoid" });
 
     addLayer({ id: "counties-fill", type: "fill", source: "counties", paint: { "fill-color": fillColor(), "fill-opacity": fillOpacity() } });
     // Two outline layers: a wide blurred one for glow, a thin sharp one on top.
@@ -615,7 +623,7 @@ async function main() {
     // Buildings near data centers: over the rings, under the data center outlines.
     const bldgs = region.layers.buildings;
     if (bldgs?.status === "built") {
-      map.addSource("buildings", { type: "geojson", data: `${DATA}/${bldgs.file}` });
+      map.addSource("buildings", { type: "geojson", data: dataUrl(bldgs.file) });
       const useColor = ["match", ["get", "use"], ...Object.entries(USE_COLORS).flat(), USE_COLORS.Unclassified];
       addLayer({ id: "buildings-fill", type: "fill", source: "buildings", paint: { "fill-color": useColor, "fill-opacity": BUILDING_OPACITY } });
       addLayer({
@@ -635,8 +643,8 @@ async function main() {
 
     const dcs = region.layers.data_centers;
     if (dcs.status === "built") {
-      map.addSource("data-centers",{ type: "geojson", data: `${DATA}/${dcs.file}` });
-      map.addSource("data-centers-points", { type: "geojson", data: `${DATA}/${dcs.points_file}` });
+      map.addSource("data-centers",{ type: "geojson", data: dataUrl(dcs.file) });
+      map.addSource("data-centers-points", { type: "geojson", data: dataUrl(dcs.points_file) });
       addLayer({ id: "data-centers-fill", type: "fill", source: "data-centers", paint: { "fill-color": DATA_CENTER_COLOR, "fill-opacity": 0.55 } });
       addLayer({ id: "data-centers-line", type: "line", source: "data-centers", paint: { "line-color": DATA_CENTER_COLOR, "line-width": ["interpolate", ["linear"], ["zoom"], 7, 1.2, 12, 1] } });
       map.on("click", "data-centers-fill", (e) => {
@@ -647,7 +655,7 @@ async function main() {
     }
 
     if (lines.status === "built") {
-      map.addSource("transmission", { type: "geojson", data: `${DATA}/${lines.file}` });
+      map.addSource("transmission", { type: "geojson", data: dataUrl(lines.file) });
       // Same two-layer idea as the county outlines: blurred glow underneath, sharp line on top.
       addLayer({ id: "transmission-glow", type: "line", source: "transmission", paint: { "line-color": byVoltage("color"), "line-width": 7, "line-blur": 6, "line-opacity": 0.35 } });
       addLayer({ id: "transmission-line", type: "line", source: "transmission", paint: { "line-color": byVoltage("color"), "line-width": byVoltage("width") } });
@@ -664,7 +672,7 @@ async function main() {
 
     const subs = region.layers.substations;
     if (subs.status === "built") {
-      map.addSource("substations", { type: "geojson", data: `${DATA}/${subs.file}` });
+      map.addSource("substations", { type: "geojson", data: dataUrl(subs.file) });
       // The fenced site as mapped in OSM, colored by highest voltage. A dot only where OSM has no outline.
       const isShape = ["!=", ["geometry-type"], "Point"];  // Polygon or MultiPolygon
       addLayer({ id: "substations-fill", type: "fill", source: "substations", filter: isShape, paint: { "fill-color": byVoltage("color"), "fill-opacity": 0.35 } });
