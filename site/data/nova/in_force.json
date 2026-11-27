@@ -14,10 +14,10 @@
     "jurisdiction": "Loudoun County",
     "town": "",
     "category": "approval_only",
-    "basis": "LOUDOUN-ZOAM-2024-0001;LOUDOUN-CPAM-2024-0001",
+    "basis": "LOUDOUN-ZOAM-2024-0001;LOUDOUN-CPAM-2024-0001;LOUDOUN-BOS-PAUSE-2026",
     "summary": "New data centers need a Special Exception where they were previously allowed by right.",
-    "as_of": "2026-11-08",
-    "notes": "Applications accepted before 2025-02-12 may proceed by right under the grandfathering resolution. The disputed 2026 pause on Board votes does not change the category."
+    "as_of": "2026-11-27",
+    "notes": "Applications accepted before 2025-02-12 may proceed by right under the grandfathering resolution. Since 2026-11-17 (effective 2026-09-15) the Board has paused its hearings and votes on legislative data center applications until the Phase 2 amendments, expected summer 2027; the category stays approval only, since the pause delays approvals rather than changing the rules."
   },
   {
     "geoid": "51061",

@@ -763,5 +763,39 @@
     "source_type": "primary",
     "as_of": "2026-11-14",
     "notes": "Ordinance No. O-2025-002 states it is effective upon adoption and gives 2025-10-14 as both adoption and effective date (pp. 38, 40); the vote block on the packet copy is blank."
+  },
+  {
+    "policy_id": "LOUDOUN-BOS-PAUSE-2026",
+    "geoid": "51107",
+    "jurisdiction": "Loudoun County",
+    "town": "",
+    "date": "2026-11-17",
+    "stage": "adopted",
+    "action": "application_pause",
+    "threshold_mw": "",
+    "topics": "siting;grid",
+    "summary": "Board adopted a resolution pausing Board public hearings and final votes on legislative data center and substation applications until it adopts the Phase 2 Data Center Standards and Locations amendments (expected summer 2027), for up to 12 months.",
+    "source_title": "Loudoun Board Pauses Legislative Data Center & Substation Applications",
+    "source_url": "https://www.loudoun.gov/m/newsflash/Home/Detail/10993",
+    "source_type": "primary",
+    "as_of": "2026-11-27",
+    "notes": "County news post 2026-11-18. Applications may still be filed and reviewed by staff and the Planning Commission. Exceptions: grid reliability substations, and applications whose statutory deadline for action is about to expire; Route 28 Tax District properties are excluded; administrative (by-right, including grandfathered) applications are not affected. 33 active legislative applications potentially affected. Vote 7-1-1 per Supervisor Briskman's release of 2026-11-18 hosted on loudoun.gov (https://www.loudoun.gov/DocumentCenter/View/223074/Release---Loudoun-Board-Formally-Adopts-Data-Center-Pause); the county post gives no tally. Names of the no vote and abstention seen only in search results, not recorded. Board's 2026-11-17 staff report not read."
+  },
+  {
+    "policy_id": "LOUDOUN-BOS-PAUSE-2026",
+    "geoid": "51107",
+    "jurisdiction": "Loudoun County",
+    "town": "",
+    "date": "2026-09-15",
+    "stage": "effective",
+    "action": "application_pause",
+    "threshold_mw": "",
+    "topics": "siting;grid",
+    "summary": "The pause adopted 2026-11-17 applies retroactively from 2026-09-15.",
+    "source_title": "Loudoun Board Pauses Legislative Data Center & Substation Applications",
+    "source_url": "https://www.loudoun.gov/m/newsflash/Home/Detail/10993",
+    "source_type": "primary",
+    "as_of": "2026-11-27",
+    "notes": "Per the county news post of 2026-11-18 ('retroactively effective as of September 15') and the Briskman release ('effective as of September 15, 2026'). Ends when the Board adopts the Phase 2 amendments."
   }
 ]

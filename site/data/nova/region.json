@@ -7,7 +7,7 @@
     -77.0317,
     39.466
   ],
-  "generated_at": "2026-11-27T16:30:47+00:00",
+  "generated_at": "2026-11-27T16:56:43+00:00",
   "layers": {
     "basemap": {
       "status": "built",
@@ -39,7 +39,7 @@
     "policy": {
       "status": "built",
       "file": "policy.json",
-      "rows": 45,
+      "rows": 47,
       "note": "Hand-researched; each row carries its own source_url, source_type and as_of."
     },
     "transmission": {
