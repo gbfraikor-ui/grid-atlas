@@ -3,16 +3,66 @@
 const REGION = "nova";
 const DATA = `data/${REGION}`;
 
+// --- themes ------------------------------------------------------------------
+// Three looks for the same data. Each sets the basemap (a Protomaps style plus color overrides), its icon set,
+// and every data color on the map; style.css sets the page colors per theme. Chosen with theme= in the address.
+const THEMES = {
+  paper: {
+    label: "Paper", flavor: "light", sprite: "light",
+    basemap: { background: "#EFE9DC", earth: "#EFE9DC", water: "#C9D6DA", buildings: "#DCD3C1", park_a: "#E3E0CC", park_b: "#D6D7BC",
+      wood_a: "#E3E0CC", wood_b: "#D6D7BC", scrub_a: "#E6E2D0", scrub_b: "#D9D8C2", school: "#E8E1D2", hospital: "#E8E1D2", industrial: "#E5DECF" },
+    accent: "#B5452B", heat: [[0, "rgba(181,69,43,0)"], [0.2, "rgba(181,69,43,0.25)"], [0.5, "rgba(181,69,43,0.55)"], [0.8, "#B5452B"], [1, "#7A2A18"]],
+    proposed: "#C99A3B", siting: "#8C8070", substationRing: "#5B8DB8",
+    voltage: ["#1F3A5F", "#2F6690", "#5B8DB8", "#8FB3D1"], noVoltage: "#A89A82", substation: "#2F6690",
+    inForce: { not_allowed: "#9E3B3B", approval_only: "#D4A24C", by_right_limited: "#6E9A5B", unclear: "#8A8E99", not_researched: "#EFE9DC" },
+    stage: { adopted: "#A8553F", proposed: "#D4A24C", withdrawn: "#8A8E99", not_researched: "#EFE9DC" },
+    use: { Residential: "#D4A017", Education: "#3F8F6B", Commercial: "#7B6FA8", Industrial: "#B7793F", Government: "#5E7FA3",
+      Assembly: "#A65E6E", Agriculture: "#8A9A4B", "Utility and Misc": "#A89A82", Unclassified: "#BDB3A1" },
+    countyFill: [0.13, 0.24],  // county shading opacity [resting, hover]; light paper shows tints strongly
+    county: "#7A6B52", glow: "#C9B99A", halo: "#FBF8F1", close: "#2B2418", stroke: "#FBF8F1",
+  },
+  clear: {
+    label: "Clear", flavor: "light", sprite: "light",
+    basemap: { background: "#F2F3F4", earth: "#F2F3F4", water: "#D6E2EA", buildings: "#E1E3E6", park_a: "#E7EBE6", park_b: "#DCE3DA",
+      wood_a: "#E7EBE6", wood_b: "#DCE3DA", scrub_a: "#EAEDE8", scrub_b: "#DFE5DD", school: "#ECEDEE", hospital: "#ECEDEE", industrial: "#E8E9EB" },
+    accent: "#C2185B", heat: [[0, "rgba(194,24,91,0)"], [0.2, "rgba(194,24,91,0.22)"], [0.5, "rgba(194,24,91,0.5)"], [0.8, "#C2185B"], [1, "#7D0F3A"]],
+    proposed: "#E08E0B", siting: "#9AA0A8", substationRing: "#5AA0D8",
+    voltage: ["#0D3B66", "#1F6FB2", "#5AA0D8", "#9CC5E8"], noVoltage: "#9AA0A8", substation: "#1F6FB2",
+    inForce: { not_allowed: "#D64545", approval_only: "#F0B23E", by_right_limited: "#5DAA68", unclear: "#9AA0A8", not_researched: "#F2F3F4" },
+    stage: { adopted: "#D9634F", proposed: "#F0B23E", withdrawn: "#9AA0A8", not_researched: "#F2F3F4" },
+    use: { Residential: "#F2A900", Education: "#2E9E6A", Commercial: "#7C6BD6", Industrial: "#D9822B", Government: "#4C84C4",
+      Assembly: "#D45D79", Agriculture: "#7FA33A", "Utility and Misc": "#9AA0A8", Unclassified: "#C3C7CC" },
+    countyFill: [0.11, 0.22],
+    county: "#5F6670", glow: "#B9C3CF", halo: "#FFFFFF", close: "#1B1F24", stroke: "#FFFFFF",
+  },
+  night: {
+    label: "Night grid", flavor: "dark", sprite: "dark", basemap: {},
+    accent: "#FF7A59", heat: [[0, "rgba(255,122,89,0)"], [0.2, "rgba(255,122,89,0.35)"], [0.5, "#FF7A59"], [0.8, "#FFB8A3"], [1, "#FFF3EF"]],
+    proposed: "#E8B04A", siting: "#C9D6EA", substationRing: "#9FB3D1",
+    voltage: ["#FFFFFF", "#4FD8FF", "#3D8BFF", "#8F7BFF"], noVoltage: "#8A93A3", substation: "#D8DEE9",
+    inForce: { not_allowed: "#D9534F", approval_only: "#E8A94A", by_right_limited: "#6DBB7A", unclear: "#5B6B88", not_researched: "#1C222D" },
+    stage: { adopted: "#E8735A", proposed: "#E8B04A", withdrawn: "#5B6B88", not_researched: "#1C222D" },
+    use: { Residential: "#FFD166", Education: "#6EE7A7", Commercial: "#B8A6FF", Industrial: "#F4A261", Government: "#A3C4F3",
+      Assembly: "#F28482", Agriculture: "#A7C957", "Utility and Misc": "#ADB5BD", Unclassified: "#6C757D" },
+    countyFill: [0.28, 0.45],
+    county: "#C9D6EA", glow: "#8AB4F8", halo: "#0B0E14", close: "#FFFFFF", stroke: "#0B0E14",
+  },
+};
+const DEFAULT_THEME = "paper";
+const THEME_NAME = THEMES[new URLSearchParams(location.hash.slice(1)).get("theme")] ? new URLSearchParams(location.hash.slice(1)).get("theme") : DEFAULT_THEME;
+const THEME = THEMES[THEME_NAME];
+document.documentElement.dataset.theme = THEME_NAME;  // style.css reads this for the page colors
+
 // Fill color for each county, by the stage of its most recent policy row.
 const STAGE_COLORS = {
-  adopted: "#e8735a",
-  effective: "#e8735a",
-  proposed: "#e8b04a",
-  withdrawn: "#5b6b88",
-  failed: "#5b6b88",
-  rescinded: "#5b6b88",
-  voided: "#5b6b88",
-  not_researched: "#1c222d",
+  adopted: THEME.stage.adopted,
+  effective: THEME.stage.adopted,
+  proposed: THEME.stage.proposed,
+  withdrawn: THEME.stage.withdrawn,
+  failed: THEME.stage.withdrawn,
+  rescinded: THEME.stage.withdrawn,
+  voided: THEME.stage.withdrawn,
+  not_researched: THEME.stage.not_researched,
 };
 const STAGE_LABELS = {
   adopted: "Latest action adopted / in effect",
@@ -23,11 +73,11 @@ const STAGE_LABELS = {
 
 // Fill color by the rules a new data center applicant faces today (policy/<region>_in_force.csv).
 const IN_FORCE = {
-  not_allowed: { label: "Not allowed in any zoning district", color: "#d9534f" },
-  approval_only: { label: "Board approval required for every new one", color: "#e8a94a" },
-  by_right_limited: { label: "By right in limited areas", color: "#6dbb7a" },
-  unclear: { label: "Rules adopted, category unclear", color: "#5b6b88" },
-  not_researched: { label: "Not yet researched", color: "#1c222d" },
+  not_allowed: { label: "Not allowed in any zoning district", color: THEME.inForce.not_allowed },
+  approval_only: { label: "Board approval required for every new one", color: THEME.inForce.approval_only },
+  by_right_limited: { label: "By right in limited areas", color: THEME.inForce.by_right_limited },
+  unclear: { label: "Rules adopted, category unclear", color: THEME.inForce.unclear },
+  not_researched: { label: "Not yet researched", color: THEME.inForce.not_researched },
 };
 
 // The two ways to shade counties. Each names the county property it reads and its legend entries.
@@ -63,58 +113,49 @@ let mapRef = null;  // set once the map exists, so the view switch can recolor i
 
 function fillColor() {
   const v = VIEWS[view];
-  return ["match", ["get", v.property], ...Object.entries(v.colors).flat(), "#5b6b88"];
+  return ["match", ["get", v.property], ...Object.entries(v.colors).flat(), THEME.inForce.unclear];
 }
 
 // Light enough to see the basemap through. Counties with no research get no fill at all.
 function fillOpacity() {
   const hover = ["boolean", ["feature-state", "hover"], false];
-  return ["case", ["==", ["get", VIEWS[view].property], "not_researched"], ["case", hover, 0.12, 0], hover, 0.45, 0.28];
+  const [rest, hovered] = THEME.countyFill;
+  return ["case", ["==", ["get", VIEWS[view].property], "not_researched"], ["case", hover, 0.12, 0], hover, hovered, rest];
 }
 
 // Color, line width, and circle size by highest voltage, lowest class first. "from" is the bottom of each class in kV.
 const VOLTAGE_CLASSES = [
-  { from: 500, label: "500 kV", color: "#ffffff", width: 2.6, radius: 6 },
-  { from: 230, label: "230 kV up to 500 kV", color: "#4fd8ff", width: 1.9, radius: 4.5 },
-  { from: 115, label: "115 kV up to 230 kV", color: "#3d8bff", width: 1.4, radius: 3.5 },
-  { from: 0, label: "Under 115 kV", color: "#8f7bff", width: 1.1, radius: 3 },
+  { from: 500, label: "500 kV", color: THEME.voltage[0], width: 2.6, radius: 6 },
+  { from: 230, label: "230 kV up to 500 kV", color: THEME.voltage[1], width: 1.9, radius: 4.5 },
+  { from: 115, label: "115 kV up to 230 kV", color: THEME.voltage[2], width: 1.4, radius: 3.5 },
+  { from: 0, label: "Under 115 kV", color: THEME.voltage[3], width: 1.1, radius: 3 },
 ].reverse();
-const NO_VOLTAGE = { label: "No voltage tag in OSM", color: "#8a93a3", width: 1, radius: 3 };
+const NO_VOLTAGE = { label: "No voltage tag in OSM", color: THEME.noVoltage, width: 1, radius: 3 };
 
 // Data center buildings: real outlines at every zoom. With Glow on, a soft heat map under them shows where
 // footprint concentrates when zoomed out, fading by DATA_CENTER_ZOOM.
-const DATA_CENTER_COLOR = "#ff5fa2";
+const DATA_CENTER_COLOR = THEME.accent;
 const DATA_CENTER_ZOOM = 12;
-// Heat map colors from low to high density: clear, through the data center pink, to near white.
-const HEAT_STOPS = [[0, "rgba(255,95,162,0)"], [0.2, "rgba(255,95,162,0.35)"], [0.5, "#ff5fa2"], [0.8, "#ffb3d6"], [1, "#fff4f9"]];
+// Heat map colors from low to high density: clear, through the theme's data center color, to its extreme.
+const HEAT_STOPS = THEME.heat;
 const HEAT_COLORS = ["interpolate", ["linear"], ["heatmap-density"], ...HEAT_STOPS.flat()];
 
 // Rule-distance rings: drawn at every zoom, labeled from RING_LABEL_ZOOM. Nearer rings draw stronger.
 const RING_LABEL_ZOOM = 13;
-const SUBSTATION_RING_COLOR = "#9fb3d1";
+const SUBSTATION_RING_COLOR = THEME.substationRing;
 // One look per kind of rule distance (regions/<region>.yaml), so adopted, proposed, and siting read apart.
 const RING_KINDS = {
-  adopted: { label: "Adopted setback", color: "#ff5fa2", dash: [1, 0], width: 1.8 },
-  proposed: { label: "Proposed, not adopted", color: "#e8b04a", dash: [4, 3], width: 1.4 },
-  siting: { label: "Siting distance, not a buffer", color: "#c9d6ea", dash: [1, 3], width: 1.2 },
+  adopted: { label: "Adopted setback", color: THEME.accent, dash: [1, 0], width: 1.8 },
+  proposed: { label: "Proposed, not adopted", color: THEME.proposed, dash: [4, 3], width: 1.4 },
+  siting: { label: "Siting distance, not a buffer", color: THEME.siting, dash: [1, 3], width: 1.2 },
 };
 const RING_OPACITY = ["interpolate", ["linear"], ["get", "distance_ft"], 200, 0.95, 750, 0.75, 5280, 0.5];
 let ringsData = null;  // rings.geojson, loaded in main() when built; the legend lists its distances
 
 // Buildings near data centers (FEMA use classes), real outlines at every zoom. Homes and schools get the
 // warmest, most distinct colors since they are what setbacks protect.
-const USE_COLORS = {
-  Residential: "#ffd166",
-  Education: "#6ee7a7",
-  Commercial: "#b8a6ff",
-  Industrial: "#f4a261",
-  Government: "#a3c4f3",
-  Assembly: "#f28482",
-  Agriculture: "#a7c957",
-  "Utility and Misc": "#adb5bd",
-  Unclassified: "#6c757d",
-};
-// Closer buildings draw more solid; inside the innermost ring they also get a white outline.
+const USE_COLORS = THEME.use;
+// Closer buildings draw more solid; inside the innermost ring they also get a strong outline (THEME.close).
 const BUILDING_OPACITY = ["match", ["get", "ring_ft"], 200, 0.9, 500, 0.65, 0.4];
 const useKey = (use) => `use_${use.toLowerCase().replace(/\W+/g, "_")}`;  // for off= in share links
 
@@ -148,7 +189,7 @@ function el(tag, props = {}, children = []) {
 
 function stageBadge(stage) {
   const badge = el("span", { className: "stage", textContent: stage });
-  badge.style.background = STAGE_COLORS[stage] || STAGE_COLORS.withdrawn;
+  badge.style.setProperty("--badge", STAGE_COLORS[stage] || STAGE_COLORS.withdrawn);
   return badge;
 }
 
@@ -212,7 +253,7 @@ function renderLegend(region) {
       ...[...VOLTAGE_CLASSES].reverse().map((c) => legendRow(c.color, c.label, "swatch-line")),
       legendRow(NO_VOLTAGE.color, NO_VOLTAGE.label, "swatch-line"),
     );
-    if (region.layers.substations.status === "built") key.push(legendRow("#d8dee9", "Substation site, by highest voltage"));
+    if (region.layers.substations.status === "built") key.push(legendRow(THEME.substation, "Substation site, by highest voltage"));
     notes.push(el("h2", { textContent: "Transmission lines and substations" }), el("p", { textContent: lines.note }));
   }
 
@@ -304,7 +345,7 @@ function byVoltage(property) {
 function inForceBlock(entry) {
   const category = IN_FORCE[entry.category] || IN_FORCE.unclear;
   const badge = el("span", { className: "stage", textContent: category.label });
-  badge.style.background = category.color;
+  badge.style.setProperty("--badge", category.color);
   return el("div", { className: "in-force" }, [
     entry.town ? el("div", { className: "town", textContent: `Town of ${entry.town}` }) : "",
     badge,
@@ -452,7 +493,7 @@ function placeCard({ title, subtitle, badge, stats, ladderCounts, school, note, 
   const head = [el("span", { className: "place-title", textContent: title })];
   if (badge) {
     const b = el("span", { className: "place-badge", textContent: badge[0] });
-    b.style.background = badge[1];
+    b.style.setProperty("--badge", badge[1]);
     head.push(b);
   }
   document.getElementById("place").replaceChildren(el("div", { className: "place-card" }, [
@@ -537,10 +578,10 @@ function renderStatewide(policy) {
 // Which map layers each layer chip controls, and the color dot it shows. The basemap's layers are found by source.
 const LAYER_TOGGLES = {
   basemap: { label: "Background map", color: "#4a5263", ids: (map) => map.getStyle().layers.filter((l) => l.source === "protomaps").map((l) => l.id) },
-  counties: { label: "Boundaries", color: "#c9d6ea", ids: () => ["counties-glow", "counties-line"] },
-  policy: { label: "Policy shading", color: "#e8a94a", ids: () => ["counties-fill"] },
-  transmission: { label: "Transmission lines", color: "#4fd8ff", ids: () => ["transmission-glow", "transmission-line", "transmission-hit"] },
-  substations: { label: "Substations", color: "#d8dee9", ids: () => ["substations-fill", "substations-line", "substations-circle"] },
+  counties: { label: "Boundaries", color: THEME.county, ids: () => ["counties-glow", "counties-line"] },
+  policy: { label: "Policy shading", color: THEME.inForce.approval_only, ids: () => ["counties-fill"] },
+  transmission: { label: "Transmission lines", color: THEME.voltage[1], ids: () => ["transmission-glow", "transmission-line", "transmission-hit"] },
+  substations: { label: "Substations", color: THEME.substation, ids: () => ["substations-fill", "substations-line", "substations-circle"] },
   data_centers: { label: "Data centers", color: DATA_CENTER_COLOR, ids: () => ["data-centers-heat", "data-centers-fill", "data-centers-line"] },
   rings: { label: "Rule-distance rings", color: RING_KINDS.adopted.color, ids: () => ["rings-sub-line", ...Object.keys(RING_KINDS).map((k) => `rings-dc-${k}`), "rings-dc-label"] },
   buildings: { label: "Buildings near data centers", color: USE_COLORS.Residential, ids: () => ["buildings-fill", "buildings-line"] },
@@ -568,6 +609,17 @@ function chip(label, color, on, onChange, disabled = false) {
     onChange(value);
   });
   return button;
+}
+
+// One button per theme. Choosing one stores theme= in the address and reloads, so every color starts fresh.
+function themeSwitch() {
+  return el("div", { className: "chips" }, Object.entries(THEMES).map(([key, theme]) => {
+    const button = chip(theme.label, theme.accent, key === THEME_NAME, () => {
+      setHashParam("theme", key === DEFAULT_THEME ? "" : key);
+      location.reload();
+    });
+    return button;
+  }));
 }
 
 // One chip per layer, plus a Glow chip. Unbuilt layers stay listed, greyed, so readers can see what's coming.
@@ -599,7 +651,7 @@ function renderLayers(region, map) {
     }
   };
   applyGlow(glowOn);
-  const glow = chip("Glow", "#8ab4f8", glowOn, (value) => { applyGlow(value); remember("glow", value); });
+  const glow = chip("Glow", THEME.glow, glowOn, (value) => { applyGlow(value); remember("glow", value); });
 
   // Building use chips: each filters the buildings layer to the uses that are switched on.
   const useChips = [];
@@ -626,26 +678,33 @@ function renderLayers(region, map) {
     ...(useChips.length ? [el("h2", { textContent: `Building use (within ${region.layers.buildings.within_ft} ft)` }), el("div", { className: "chips" }, useChips)] : []),
     el("h2", { textContent: "Display" }),
     el("div", { className: "chips" }, [glow]),
+    el("h2", { textContent: "Theme" }),
+    themeSwitch(),
   );
 }
 
 // --- map -------------------------------------------------------------------
 
-// The basemap's label layers, on their own, so we can draw our data underneath them.
-function basemapLabels() {
-  return basemaps.layers("protomaps", basemaps.namedFlavor("dark"), { lang: "en", labelsOnly: true });
+// The theme's Protomaps style with its color overrides (see THEMES).
+function themeFlavor() {
+  return { ...basemaps.namedFlavor(THEME.flavor), ...THEME.basemap };
 }
 
-// The map's starting style: the Protomaps dark basemap, or a plain background if it is not built.
+// The basemap's label layers, on their own, so we can draw our data underneath them.
+function basemapLabels() {
+  return basemaps.layers("protomaps", themeFlavor(), { lang: "en", labelsOnly: true });
+}
+
+// The map's starting style: the theme's Protomaps basemap, or a plain background if it is not built.
 function baseStyle(region) {
   const basemap = region.layers.basemap;
   if (basemap.status !== "built") {
-    return { version: 8, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#0b0e14" } }] };
+    return { version: 8, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": THEME.basemap.earth || "#0b0e14" } }] };
   }
   // PMTiles reads tiles out of one file using range requests. This teaches MapLibre the pmtiles:// address.
   maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile);
   // Paint the background the same color as land, so the edge of our basemap extract doesn't show as a strip.
-  const flavor = basemaps.namedFlavor("dark");
+  const flavor = themeFlavor();
   const layers = basemaps.layers("protomaps", flavor, { lang: "en" });
   for (const layer of layers.filter((l) => l.type === "background")) {
     layer.paint = { ...layer.paint, "background-color": flavor.earth };
@@ -654,7 +713,7 @@ function baseStyle(region) {
   return {
     version: 8,
     glyphs: `${root}vendor/protomaps/fonts/{fontstack}/{range}.pbf`,
-    sprite: `${root}vendor/protomaps/sprites/v4/dark`,
+    sprite: `${root}vendor/protomaps/sprites/v4/${THEME.sprite}`,
     sources: {
       protomaps: {
         type: "vector",
@@ -715,8 +774,8 @@ async function main() {
 
     addLayer({ id: "counties-fill", type: "fill", source: "counties", paint: { "fill-color": fillColor(), "fill-opacity": fillOpacity() } });
     // Two outline layers: a wide blurred one for glow, a thin sharp one on top.
-    addLayer({ id: "counties-glow", type: "line", source: "counties", paint: { "line-color": "#8ab4f8", "line-width": 6, "line-blur": 6, "line-opacity": 0.25 } });
-    addLayer({ id: "counties-line", type: "line", source: "counties", paint: { "line-color": "#c9d6ea", "line-width": 0.8 } });
+    addLayer({ id: "counties-glow", type: "line", source: "counties", paint: { "line-color": THEME.glow, "line-width": 6, "line-blur": 6, "line-opacity": 0.25 } });
+    addLayer({ id: "counties-line", type: "line", source: "counties", paint: { "line-color": THEME.county, "line-width": 0.8 } });
 
     let hovered = null;
     map.on("mousemove", "counties-fill", (e) => {
@@ -766,7 +825,7 @@ async function main() {
           },
           paint: {
             "text-color": ["match", ["get", "kind"], ...Object.entries(RING_KINDS).flatMap(([kind, k]) => [kind, k.color]), DATA_CENTER_COLOR],
-            "text-halo-color": "#0b0e14", "text-halo-width": 1.5,
+            "text-halo-color": THEME.halo, "text-halo-width": 1.5,
           },
         });
       }
@@ -781,7 +840,7 @@ async function main() {
       addLayer({
         id: "buildings-line", type: "line", source: "buildings",
         paint: {
-          "line-color": ["case", ["==", ["get", "ring_ft"], 200], "#ffffff", useColor],
+          "line-color": ["case", ["==", ["get", "ring_ft"], 200], THEME.close, useColor],
           "line-width": ["case", ["==", ["get", "ring_ft"], 200], 1.4, 0.6],
           "line-opacity": BUILDING_OPACITY,
         },
@@ -838,7 +897,7 @@ async function main() {
       });
       addLayer({
         id: "substations-circle", type: "circle", source: "substations", filter: ["==", ["geometry-type"], "Point"],
-        paint: { "circle-color": byVoltage("color"), "circle-radius": byVoltage("radius"), "circle-stroke-color": "#0b0e14", "circle-stroke-width": 1 },
+        paint: { "circle-color": byVoltage("color"), "circle-radius": byVoltage("radius"), "circle-stroke-color": THEME.stroke, "circle-stroke-width": 1 },
       });
       for (const id of ["substations-fill", "substations-circle"]) {
         map.on("click", id, (e) => {

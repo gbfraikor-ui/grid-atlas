@@ -23,7 +23,8 @@ TOOLS = ROOT / "tools"
 
 ASSETS_COMMIT = "028c18f713baecad011301ff7a69acc39bcc2ae7"  # protomaps/basemaps-assets, 2025-10-31
 FONTS = ["Noto Sans Regular", "Noto Sans Medium", "Noto Sans Italic"]
-SPRITES = ["dark.json", "dark.png", "dark@2x.json", "dark@2x.png"]
+# Icon sets for the map themes: dark for Night grid, light for Paper and Clear.
+SPRITES = [f"{name}{suffix}" for name in ("dark", "light") for suffix in (".json", ".png", "@2x.json", "@2x.png")]
 
 FILES = {
     "pmtiles/pmtiles.js": "https://unpkg.com/pmtiles@4.4.1/dist/pmtiles.js",
@@ -52,7 +53,7 @@ def vendor_files() -> None:
 
 
 def vendor_assets() -> None:
-    """Copy only the fonts and icons the dark style uses out of the assets repo's ZIP."""
+    """Copy only the fonts and icon sets the map themes use out of the assets repo's ZIP."""
     url = f"https://github.com/protomaps/basemaps-assets/archive/{ASSETS_COMMIT}.zip"
     prefix = f"basemaps-assets-{ASSETS_COMMIT}/"
     wanted = [f"fonts/{font}/" for font in FONTS] + ["fonts/OFL.txt"] + [f"sprites/v4/{name}" for name in SPRITES]
