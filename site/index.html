@@ -14,15 +14,30 @@
       <p id="region-name"></p>
       <button id="copy-link" type="button">Copy link to this view</button>
     </header>
-    <section id="place"></section>
-    <section id="layers"></section>
-    <section id="legend"></section>
-    <section id="details">
-      <p class="hint">Click a jurisdiction to see its policy history.</p>
+    <nav id="tabs" role="tablist" aria-label="Sidebar"></nav>
+    <section id="tab-place" role="tabpanel">
+      <div id="place"></div>
     </section>
-    <section id="statewide"></section>
+    <section id="tab-rules" role="tabpanel" hidden>
+      <div id="details">
+        <p class="hint">Click a county to see its policy history.</p>
+      </div>
+      <div id="statewide"></div>
+    </section>
+    <section id="tab-layers" role="tabpanel" hidden>
+      <div id="layers"></div>
+    </section>
+    <section id="tab-method" role="tabpanel" hidden>
+      <div id="method"></div>
+    </section>
   </aside>
-  <main id="map"></main>
+  <main id="map-wrap">
+    <div id="map"></div>
+    <div id="map-key">
+      <button id="key-toggle" type="button" aria-expanded="true" aria-controls="legend">Map key</button>
+      <div id="legend"></div>
+    </div>
+  </main>
 
   <script src="vendor/maplibre-gl/maplibre-gl.js"></script>
   <script src="vendor/pmtiles/pmtiles.js"></script>

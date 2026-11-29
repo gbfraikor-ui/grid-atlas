@@ -198,60 +198,57 @@ function viewSwitch(region) {
   }));
 }
 
+// The map key (floating on the map) holds colors only; what they mean and where they come from goes to the
+// Method tab. Both are rebuilt here, since the key changes with the county shading view.
 function renderLegend(region) {
-  const rows = VIEWS[view].legend.map(([color, label]) => legendRow(color, label));
-  const legend = [el("h2", { textContent: "County shading" }), viewSwitch(region), ...rows];
-  if (view === "in_force") {
-    legend.push(el("p", { className: "hint", textContent: "Our reading of what a new data center applicant faces today. Click a county for the basis." }));
-  }
+  const key = [el("h2", { textContent: "County shading" }), viewSwitch(region), ...VIEWS[view].legend.map(([color, label]) => legendRow(color, label))];
+  const notes = [el("h2", { textContent: "County shading" }),
+    el("p", { textContent: "Rules in force: our reading of what a new data center applicant faces today, citing the policy rows it rests on. Latest action: the stage of each county's most recent policy row." })];
 
   const lines = region.layers.transmission;
   if (lines.status === "built") {
-    legend.push(
-      el("h2", { textContent: `Transmission lines, ${lines.min_kv} kV and up` }),
+    key.push(
+      el("h2", { textContent: `Transmission, ${lines.min_kv} kV and up` }),
       ...[...VOLTAGE_CLASSES].reverse().map((c) => legendRow(c.color, c.label, "swatch-line")),
       legendRow(NO_VOLTAGE.color, NO_VOLTAGE.label, "swatch-line"),
     );
-    if (region.layers.substations.status === "built") {
-      legend.push(legendRow("#d8dee9", "Substation site as mapped in OSM, colored by highest voltage"));
-    }
-    legend.push(el("p", { className: "hint", textContent: lines.note }));
+    if (region.layers.substations.status === "built") key.push(legendRow("#d8dee9", "Substation site, by highest voltage"));
+    notes.push(el("h2", { textContent: "Transmission lines and substations" }), el("p", { textContent: lines.note }));
   }
 
   const dcs = region.layers.data_centers;
   if (dcs.status === "built") {
-    legend.push(
+    key.push(
       el("h2", { textContent: "Data centers" }),
-      legendRow(`linear-gradient(to right, ${HEAT_STOPS.slice(1).map(([, c]) => c).join(", ")})`, "Soft glow where mapped footprint concentrates (Glow chip)", "swatch-heat"),
-      legendRow(DATA_CENTER_COLOR, "Data center building outline, as mapped in OSM"),
-      el("p", { className: "hint", textContent: dcs.note }),
+      legendRow(DATA_CENTER_COLOR, "Data center building (OSM)"),
+      legendRow(`linear-gradient(to right, ${HEAT_STOPS.slice(1).map(([, c]) => c).join(", ")})`, "Glow: where footprint concentrates", "swatch-heat"),
     );
+    notes.push(el("h2", { textContent: "Data centers" }), el("p", { textContent: dcs.note }));
   }
 
   const buildings = region.layers.buildings;
   if (buildings?.status === "built") {
-    legend.push(
-      el("h2", { textContent: `Buildings within ${buildings.within_ft} ft of data centers` }),
-      el("p", { className: "hint", textContent: "Colored by use (chips above). Brighter means closer: solid with a white outline inside 200 ft, fainter out to 750 ft. Click a building for its distance." }),
-      el("p", { className: "hint", textContent: buildings.note }),
-    );
+    key.push(el("p", { className: "hint", textContent: `Nearby buildings: colored by use (Layers tab), brighter when closer; white outline inside 200 ft.` }));
+    notes.push(el("h2", { textContent: `Buildings within ${buildings.within_ft} ft of data centers` }),
+      el("p", { textContent: "Colored by FEMA use class. Brighter means closer: solid with a white outline inside 200 ft, fainter out to 750 ft. Click a building for its distance." }),
+      el("p", { textContent: buildings.note }));
   }
 
-  // One row per distance around data centers, citing the policy rows it comes from.
   if (ringsData) {
     const dcRings = ringsData.features.map((f) => f.properties).filter((p) => p.layer === "data_centers");
-    legend.push(
+    key.push(
       el("h2", { textContent: "Rule-distance rings" }),
-      ...dcRings.map((p) => el("div", { className: "legend-row ring-row" }, [
-        ringSwatch(RING_KINDS[p.kind]),
-        el("span", {}, [el("strong", { textContent: distanceText(p.distance_ft) }), ` ${p.label}`,
-          el("span", { className: "meta", textContent: ` (${p.basis.replaceAll(";", ", ")})` })]),
-      ])),
-      el("div", { className: "legend-row" }, [ringSwatch({ color: SUBSTATION_RING_COLOR, dash: [1, 3] }), "Same distances around substations, for comparison"]),
-      el("p", { className: "hint", textContent: `${region.layers.rings.note} Measured from OSM outlines of data centers and substations, not from lot lines.` }),
+      ...dcRings.map((p) => el("div", { className: "legend-row" }, [ringSwatch(RING_KINDS[p.kind]), `${distanceText(p.distance_ft)} · ${p.label}`])),
+      el("div", { className: "legend-row" }, [ringSwatch({ color: SUBSTATION_RING_COLOR, dash: [1, 3] }), "Same distances around substations"]),
     );
+    notes.push(el("h2", { textContent: "Rule-distance rings" }),
+      el("p", { textContent: `${region.layers.rings.note} Measured from OSM outlines of data centers and substations, not from lot lines.` }),
+      ...dcRings.map((p) => el("p", { className: "meta", textContent: `${distanceText(p.distance_ft)}, ${p.label}: ${p.basis.replaceAll(";", ", ")}` })));
   }
-  document.getElementById("legend").replaceChildren(...legend);
+
+  if (nearData) notes.push(el("h2", { textContent: "Counts near data centers" }), ...methodNotes());
+  document.getElementById("legend").replaceChildren(...key);
+  document.getElementById("method").replaceChildren(...notes);
 }
 
 // Popup for a clicked power line, with a link to its OSM record so anyone can check it.
@@ -339,16 +336,15 @@ function nearTable(geoid) {
   return el("table", { className: "near-table" }, [el("thead", {}, [head]), el("tbody", {}, body)]);
 }
 
-function nearNotes() {
+function methodNotes() {
   const m = nearData.methods;
-  return el("details", { className: "near-notes" }, [
-    el("summary", { textContent: "How these are counted" }),
+  return [
     el("p", { textContent: `Homes: ${m.residential_buildings}` }),
     el("p", { textContent: `Public schools: ${m.public_schools}` }),
-    el("p", { textContent: `*People: ${m.people} Shown at 1 mile only.` }),
+    el("p", { textContent: `People: ${m.people} Shown at 1 mile only.` }),
     el("p", { textContent: m.distances }),
-    el("p", {}, Object.values(nearData.sources).flatMap((s, i) => [i ? " · " : "", el("a", { href: s.url, target: "_blank", rel: "noopener", textContent: s.title })])),
-  ]);
+    el("p", { className: "meta" }, ["Sources: ", ...Object.values(nearData.sources).flatMap((s, i) => [i ? " · " : "", el("a", { href: s.url, target: "_blank", rel: "noopener", textContent: s.title })])]),
+  ];
 }
 
 // The public schools closest to a mapped data center in one jurisdiction, nearest first.
@@ -357,6 +353,54 @@ function nearestSchools(geoid, limit = 5) {
     .sort((a, b) => a.data_centers_ft - b.data_centers_ft).slice(0, limit);
   if (!schools.length) return [];
   return [el("p", { className: "meta", textContent: `Closest public schools: ${schools.map((s) => `${s.name} ${Math.round(s.data_centers_ft).toLocaleString("en-US")} ft`).join(" · ")}` })];
+}
+
+// --- sidebar tabs ------------------------------------------------------------
+
+// Each tab shows one panel (#tab-<name> in index.html). The open tab is kept in share links as tab=.
+const TABS = { place: "Place", rules: "Rules", layers: "Layers", method: "Method" };
+
+function showTab(name) {
+  if (!TABS[name]) name = "place";
+  for (const key of Object.keys(TABS)) {
+    document.getElementById(`tab-${key}`).hidden = key !== name;
+    document.getElementById(`tabbtn-${key}`).setAttribute("aria-selected", String(key === name));
+  }
+  setHashParam("tab", name === "place" ? "" : name);
+  document.getElementById("sidebar").scrollTop = 0;
+}
+
+function renderTabs() {
+  document.getElementById("tabs").replaceChildren(...Object.entries(TABS).map(([key, label]) => {
+    const button = el("button", { type: "button", id: `tabbtn-${key}`, className: "tab", textContent: label });
+    button.setAttribute("role", "tab");
+    button.setAttribute("aria-controls", `tab-${key}`);
+    button.addEventListener("click", () => showTab(key));
+    return button;
+  }));
+  showTab(hashParams().get("tab") || "place");
+}
+
+// The floating map key opens and closes with its button; it starts closed on phones, where it would cover the map.
+function setupMapKey() {
+  const key = document.getElementById("map-key");
+  const button = document.getElementById("key-toggle");
+  const set = (open) => {
+    key.classList.toggle("closed", !open);
+    button.setAttribute("aria-expanded", String(open));
+  };
+  set(!matchMedia("(max-width: 700px)").matches);
+  button.addEventListener("click", () => set(key.classList.contains("closed")));
+}
+
+// Small links at the foot of a place card into the other tabs.
+function tabLinks(geoid) {
+  const link = (label, tab) => {
+    const button = el("button", { type: "button", className: "link-button", textContent: label });
+    button.addEventListener("click", () => showTab(tab));
+    return button;
+  };
+  return [el("p", { className: "tab-links" }, [geoid ? link("Policy history", "rules") : "", link("How these are counted", "method")])];
 }
 
 // --- place card: the numbers for whatever was clicked (region, county, or data center) ---------
@@ -448,7 +492,7 @@ function areaCard(geoid, title, inForceEntry) {
     ladderCounts: homes,
     school: schools.length ? `${schools[0].name} · ${fmt(schools[0].data_centers_ft)} ft` : null,
     note: rows.length ? "" : "No mapped data centers within a mile.",
-    more: [el("details", { className: "near-notes" }, [el("summary", { textContent: "All numbers" }), nearTable(geoid), ...(geoid ? nearestSchools(geoid) : [])]), nearNotes()],
+    more: [el("details", { className: "near-notes" }, [el("summary", { textContent: "All numbers" }), nearTable(geoid), ...(geoid ? nearestSchools(geoid) : [])]), ...tabLinks(geoid)],
   });
 }
 
@@ -467,7 +511,7 @@ function dataCenterCard(dc) {
     ladderCounts: homes,
     school: dc.nearest_school ? `${dc.nearest_school} · ${fmt(dc.nearest_school_ft)} ft` : null,
     note: "Counts homes near this one building. A campus is often several buildings, and a home near two of them counts for each.",
-    more: [el("a", { href: `https://www.openstreetmap.org/${dc.osm_type}/${dc.osm_id}`, target: "_blank", rel: "noopener", textContent: "View in OpenStreetMap" })],
+    more: [el("a", { href: `https://www.openstreetmap.org/${dc.osm_type}/${dc.osm_id}`, target: "_blank", rel: "noopener", textContent: "View in OpenStreetMap" }), ...tabLinks(null)],
   });
 }
 
@@ -631,6 +675,8 @@ async function main() {
   if (region.layers.rings?.status === "built") ringsData = await loadJSON(dataUrl(region.layers.rings.file));
   if (region.layers.near?.status === "built") nearData = await loadJSON(dataUrl(region.layers.near.file));
 
+  renderTabs();
+  setupMapKey();
   document.getElementById("region-name").textContent = region.name;
   const copyButton = document.getElementById("copy-link");
   copyButton.addEventListener("click", async () => {
@@ -653,11 +699,14 @@ async function main() {
     bounds: region.bounds,
     fitBoundsOptions: { padding: 40 },
     hash: "map",  // keeps map=zoom/lat/lng in the address; a share link's position wins over bounds
-    attributionControl: { compact: false, customAttribution: credits },
+    // Full credits on wide screens; on phones a tap-to-open (i) button, so the credits do not cover the map.
+    attributionControl: { compact: matchMedia("(max-width: 700px)").matches, customAttribution: credits },
   });
   mapRef = map;
 
   map.on("load", () => {
+    // MapLibre opens compact credits once at load; fold them on phones so the map is visible (the (i) reopens them).
+    document.querySelector(".maplibregl-compact-show")?.classList.remove("maplibregl-compact-show");
     // Our layers go under the basemap's labels, so place names stay readable on top.
     const firstLabel = region.layers.basemap.status === "built" ? basemapLabels()[0].id : undefined;
     const addLayer = (layer) => map.addLayer(layer, firstLabel);
@@ -688,6 +737,7 @@ async function main() {
       const onDataCenter = map.getLayer("data-centers-fill") && map.queryRenderedFeatures(e.point, { layers: ["data-centers-fill"] }).length;
       if (nearData && ringsData && !onDataCenter) {
         areaCard(county.geoid, county.name, inForce.find((r) => r.geoid === county.geoid && r.town === ""));
+        showTab("place");
       }
     });
 
@@ -751,7 +801,10 @@ async function main() {
       addLayer({ id: "data-centers-line", type: "line", source: "data-centers", paint: { "line-color": DATA_CENTER_COLOR, "line-width": ["interpolate", ["linear"], ["zoom"], 7, 1.2, 12, 1] } });
       map.on("click", "data-centers-fill", (e) => {
         new maplibregl.Popup().setLngLat(e.lngLat).setDOMContent(dataCenterPopup(e.features[0].properties)).addTo(map);
-        if (ringsData) dataCenterCard(e.features[0].properties);
+        if (ringsData) {
+          dataCenterCard(e.features[0].properties);
+          showTab("place");
+        }
       });
       map.on("mouseenter", "data-centers-fill", () => { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", "data-centers-fill", () => { map.getCanvas().style.cursor = ""; });
@@ -822,6 +875,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  document.getElementById("details").replaceChildren(el("p", { textContent: `Error: ${err.message}` }));
+  document.getElementById("place").replaceChildren(el("p", { textContent: `Error: ${err.message}` }));
   console.error(err);
 });
