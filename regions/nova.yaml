@@ -54,3 +54,5 @@ rule_distances:
 # Buildings within this distance of a mapped data center are drawn on the map, colored by use
 # (build_flagged_buildings.py). 750 ft is the largest adopted setback above; 1 mile is too many to draw.
 flag_buildings_within_ft: 750
+# The setback slider moves in these steps up to flag_buildings_within_ft; build_rings.py draws a ring at each.
+slider_step_ft: 50

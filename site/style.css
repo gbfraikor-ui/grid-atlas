@@ -138,6 +138,14 @@ a { color: var(--link); }
 .ladder-key { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 8px; font-size: 11px; color: var(--muted); }
 .ladder-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 
+/* Setback slider: a range input with the rule distances marked under it. */
+.setback { margin: 10px 0 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.setback-range { width: 100%; margin: 4px 0 0; accent-color: var(--link); }
+.setback-marks { position: relative; height: 14px; font-size: 10px; font-weight: 600; }
+.setback-marks span { position: absolute; transform: translateX(-50%); }
+.setback-readout { margin: 6px 0 0; font-size: 13px; }
+.setback-readout b, .setback-ft { font-family: var(--display); font-size: 15px; }
+
 /* Near-data-center tables: numbers right-aligned so columns compare at a glance. */
 h4 { font-size: 13px; margin: 14px 0 6px; }
 .near-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }

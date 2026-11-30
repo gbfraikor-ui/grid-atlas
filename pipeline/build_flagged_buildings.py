@@ -8,10 +8,10 @@ Reads:  data/raw/usa_structures/<file>.zip                 FEMA USA Structures (
         regions/<region>.yaml                              (rule_distances, flag_buildings_within_ft)
 Writes: data/processed/<region>/buildings_flagged.geojson  one outline per building
 
-Each building keeps only its shape, FEMA use class (OCC_CLS), primary use (PRIM_OCC), the
+Each building keeps only its shape, FEMA use class (OCC_CLS), primary use (PRIM_OCC), county (FIPS), the
 distance to the nearest mapped data center, and the smallest rule distance it falls inside.
-Street addresses are never read. Buildings that touch a mapped data center outline are left out,
-since they are most likely the data center itself.
+Street addresses are never read. Buildings that touch a mapped data center outline are flagged
+(touches_dc) and not drawn, since they are most likely the data center itself, but still counted.
 """
 
 import argparse
@@ -43,26 +43,29 @@ def build(region_id: str) -> None:
     bbox = tuple(gpd.GeoSeries([zone], crs=crs).to_crs(4326).total_bounds)
     buildings = gpd.read_file(
         f"/vsizip/{raw_dir / record['file']}/VA_Structures.gdb", layer="VA_Structures",
-        columns=["OCC_CLS", "PRIM_OCC"], bbox=bbox,
+        columns=["OCC_CLS", "PRIM_OCC", "FIPS"], bbox=bbox,
     ).to_crs(crs)
     near = buildings.iloc[buildings.sindex.query(zone, predicate="intersects")].copy()
 
     joined = gpd.sjoin_nearest(near[["geometry"]], dcs[["geometry"]], distance_col="m")
-    near["distance_ft"] = (joined.groupby(level=0)["m"].min() / FEET_TO_METERS).round(-1).astype(int)
-    touching = near["distance_ft"] == 0
-    near = near[~touching]
+    near["distance_ft"] = (joined.groupby(level=0)["m"].min() / FEET_TO_METERS).round().astype(int)  # nearest foot
+    # Buildings touching a mapped data center are most likely the data center itself (or overlap it in the
+    # mapping). They stay in the file, flagged, so counts match build_buildings_near.py; the map doesn't draw them.
+    near["touches_dc"] = near["distance_ft"] == 0
     # The smallest rule distance each building falls inside (200, 500, or 750 ft).
     near["ring_ft"] = pd.cut(near["distance_ft"], bins=[-1, *rings], labels=rings).astype(int)
 
     near["geometry"] = near.geometry.simplify(SIMPLIFY_M)
-    out = near.rename(columns={"OCC_CLS": "use", "PRIM_OCC": "primary_use"})[
-        ["use", "primary_use", "distance_ft", "ring_ft", "geometry"]].to_crs(4326)
+    out = near.rename(columns={"OCC_CLS": "use", "PRIM_OCC": "primary_use", "FIPS": "geoid"})[
+        ["use", "primary_use", "geoid", "distance_ft", "ring_ft", "touches_dc", "geometry"]].to_crs(4326)
     out_file = processed / "buildings_flagged.geojson"
     out.to_file(out_file, driver="GeoJSON", COORDINATE_PRECISION=6)
 
-    print(f"Kept {len(out)} buildings within {max_ft} ft of a mapped data center "
-          f"(left out {int(touching.sum())} touching a data center outline)")
-    print(pd.crosstab(out["use"], out["ring_ft"], margins=True).to_string())
+    drawn = out[~out["touches_dc"]]
+    print(f"Kept {len(out)} buildings within {max_ft} ft of a mapped data center; "
+          f"{int(out['touches_dc'].sum())} touch a data center outline and are counted but not drawn")
+    print("Drawn buildings by use and ring:")
+    print(pd.crosstab(drawn["use"], drawn["ring_ft"], margins=True).to_string())
     print(f"Saved {out_file.relative_to(ROOT)} ({out_file.stat().st_size / 1e6:.1f} MB)")
 
 

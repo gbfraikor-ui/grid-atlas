@@ -49,6 +49,12 @@ def source_record(source_id: str) -> dict:
             "retrieved_at": record["retrieved_at"]}
 
 
+def region_step(region_id: str) -> int:
+    """The setback slider's step in feet, from the region config."""
+    region = yaml.safe_load((ROOT / "regions" / f"{region_id}.yaml").read_text(encoding="utf-8"))
+    return region["slider_step_ft"]
+
+
 def export_near(region_id: str, out_dir: Path) -> dict:
     """Rings and near-counts (build_rings, build_population_near, build_buildings_near), if all have run."""
     processed = ROOT / "data" / "processed" / region_id
@@ -56,6 +62,9 @@ def export_near(region_id: str, out_dir: Path) -> dict:
     if not all(f.exists() for f in files):
         return {}
     shutil.copyfile(files[0], out_dir / "rings.geojson")
+    steps = processed / "rings_steps.geojson"  # the setback slider's rings, loaded only when the slider is used
+    if steps.exists():
+        shutil.copyfile(steps, out_dir / "rings_steps.geojson")
 
     keys = ["layer", "distance_ft", "geoid"]
     population = pd.read_csv(files[1], dtype={"geoid": str})
@@ -84,6 +93,7 @@ def export_near(region_id: str, out_dir: Path) -> dict:
     (out_dir / "near.json").write_text(json.dumps(near, indent=2), encoding="utf-8", newline="\n")
     return {
         "rings": {"status": "built", "file": "rings.geojson",
+                  **({"steps_file": "rings_steps.geojson", "step_ft": region_step(region_id)} if steps.exists() else {}),
                   "note": "Reference distances from mapped features, not legal setbacks."},
         "near": {"status": "built", "file": "near.json", "rows": len(counts), "schools": len(schools)},
     }
@@ -191,7 +201,8 @@ def export(region_id: str) -> None:
             "status": "built", "file": "buildings.geojson", "within_ft": region["flag_buildings_within_ft"],
             **{f"source_{k}": v for k, v in source_record("usa_structures").items()},
             "note": "FEMA USA Structures footprints over 450 sq ft, with FEMA's use class (partly derived from "
-                    "parcel data). Buildings touching a mapped data center are left out as likely the data center itself.",
+                    "parcel data). Buildings touching a mapped data center are not drawn, as likely the data center itself, "
+                    "but are still counted, so the slider matches the tables.",
         }
 
     basemap_file = ROOT / "data" / "processed" / region_id / "basemap.pmtiles"

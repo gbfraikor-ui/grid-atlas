@@ -7,7 +7,7 @@
     -77.0317,
     39.466
   ],
-  "generated_at": "2026-11-27T17:10:34+00:00",
+  "generated_at": "2026-11-30T00:03:10+00:00",
   "layers": {
     "basemap": {
       "status": "built",
@@ -79,6 +79,8 @@
     "rings": {
       "status": "built",
       "file": "rings.geojson",
+      "steps_file": "rings_steps.geojson",
+      "step_ft": 50,
       "note": "Reference distances from mapped features, not legal setbacks."
     },
     "buildings": {
@@ -89,7 +91,7 @@
       "source_url": "https://fema-femadata.s3.us-east-1.amazonaws.com/Partners/ORNL/USA_Structures/Virginia/Deliverable20250606VA.zip",
       "source_license": "CC BY 4.0 (attribute FEMA and ORNL)",
       "source_retrieved_at": "2026-11-14T18:57:00+00:00",
-      "note": "FEMA USA Structures footprints over 450 sq ft, with FEMA's use class (partly derived from parcel data). Buildings touching a mapped data center are left out as likely the data center itself."
+      "note": "FEMA USA Structures footprints over 450 sq ft, with FEMA's use class (partly derived from parcel data). Buildings touching a mapped data center are not drawn, as likely the data center itself, but are still counted, so the slider matches the tables."
     },
     "near": {
       "status": "built",

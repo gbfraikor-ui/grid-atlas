@@ -4,8 +4,9 @@ Usage:
     uv run python pipeline/build_rings.py nova
 
 Reads:  data/processed/<region>/data_centers.geojson, substations.geojson
-        regions/<region>.yaml                         (rule_distances)
+        regions/<region>.yaml                         (rule_distances, slider_step_ft, flag_buildings_within_ft)
 Writes: data/processed/<region>/rings.geojson         one merged shape per layer and distance
+        data/processed/<region>/rings_steps.geojson   rings around data centers every slider_step_ft, for the slider
 
 These are reference distances measured from mapped OSM features, not legal setbacks: ordinances
 measure from lot lines or property boundaries; we measure from OSM outlines (a few are points).
@@ -45,6 +46,18 @@ def build(region_id: str) -> None:
     rings.to_file(out_file, driver="GeoJSON", COORDINATE_PRECISION=6)
     print(rings.drop(columns="geometry").to_string(index=False))
     print(f"Saved {out_file.relative_to(ROOT)} ({out_file.stat().st_size / 1e6:.1f} MB)")
+
+    # The setback slider's rings: around data centers only, every slider_step_ft up to the buildings' reach.
+    dcs = gpd.read_file(processed / "data_centers.geojson")
+    crs = dcs.estimate_utm_crs()
+    projected = dcs.to_crs(crs)
+    step, reach = region["slider_step_ft"], region["flag_buildings_within_ft"]
+    steps = [{"distance_ft": ft, "geometry": gpd.GeoSeries(
+        [projected.buffer(ft * FEET_TO_METERS).union_all().simplify(SIMPLIFY_M)], crs=crs).to_crs(4326).iloc[0]}
+        for ft in range(step, reach + 1, step)]
+    steps_file = processed / "rings_steps.geojson"
+    gpd.GeoDataFrame(steps, crs=4326).to_file(steps_file, driver="GeoJSON", COORDINATE_PRECISION=6)
+    print(f"Saved {steps_file.relative_to(ROOT)} ({len(steps)} rings, {steps_file.stat().st_size / 1e6:.1f} MB)")
 
 
 def main() -> None:

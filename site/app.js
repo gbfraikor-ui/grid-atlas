@@ -109,7 +109,8 @@ function setHashParam(key, value) {
 }
 
 let view = VIEWS[hashParams().get("view")] ? hashParams().get("view") : "in_force";
-let mapRef = null;  // set once the map exists, so the view switch can recolor it
+let mapRef = null;
+let regionRef = null;  // region.json, kept for the slider  // set once the map exists, so the view switch can recolor it
 
 function fillColor() {
   const v = VIEWS[view];
@@ -533,7 +534,7 @@ function areaCard(geoid, title, inForceEntry) {
     ladderCounts: homes,
     school: schools.length ? `${schools[0].name} · ${fmt(schools[0].data_centers_ft)} ft` : null,
     note: rows.length ? "" : "No mapped data centers within a mile.",
-    more: [el("details", { className: "near-notes" }, [el("summary", { textContent: "All numbers" }), nearTable(geoid), ...(geoid ? nearestSchools(geoid) : [])]), ...tabLinks(geoid)],
+    more: [...sliderBlock(geoid), el("details", { className: "near-notes" }, [el("summary", { textContent: "All numbers" }), nearTable(geoid), ...(geoid ? nearestSchools(geoid) : [])]), ...tabLinks(geoid)],
   });
 }
 
@@ -554,6 +555,90 @@ function dataCenterCard(dc) {
     note: "Counts homes near this one building. A campus is often several buildings, and a home near two of them counts for each.",
     more: [el("a", { href: `https://www.openstreetmap.org/${dc.osm_type}/${dc.osm_id}`, target: "_blank", rel: "noopener", textContent: "View in OpenStreetMap" }), ...tabLinks(null)],
   });
+}
+
+// --- setback slider: "what if the setback were X ft?" ------------------------
+// Counts come from the nearby buildings (each knows its distance to the nearest mapped data center) and the
+// NCES school points, so they match the tables at 200, 500, and 750 ft. Loaded on first use.
+
+let sliderFt = 0;               // 0 = slider not in use
+let sliderBuildings = null;     // buildings.geojson properties, loaded on first use
+let sliderRingsLoaded = false;  // rings_steps.geojson added to the map on first use
+
+async function loadSliderData() {
+  if (!sliderBuildings) {
+    sliderBuildings = (await loadJSON(dataUrl(regionRef.layers.buildings.file))).features.map((f) => f.properties);
+  }
+  const rings = regionRef.layers.rings;
+  if (!sliderRingsLoaded && rings?.steps_file && mapRef) {
+    mapRef.addSource("rings-steps", { type: "geojson", data: dataUrl(rings.steps_file) });
+    // Above the buildings, under the data center outlines.
+    mapRef.addLayer({ id: "slider-ring", type: "line", source: "rings-steps", filter: ["==", ["get", "distance_ft"], -1],
+      paint: { "line-color": THEME.accent, "line-width": 2.6 } }, "data-centers-fill");
+    sliderRingsLoaded = true;
+  }
+}
+
+// Highlight buildings inside the slider distance and fade the rest; 0 puts the map back as it was.
+function applySlider(ft) {
+  sliderFt = ft;
+  if (!mapRef?.getLayer("buildings-fill")) return;
+  const inside = ["<=", ["get", "distance_ft"], ft];
+  mapRef.setPaintProperty("buildings-fill", "fill-opacity", ft ? ["case", inside, 0.95, 0.12] : BUILDING_OPACITY);
+  mapRef.setPaintProperty("buildings-line", "line-opacity", ft ? ["case", inside, 1, 0.12] : BUILDING_OPACITY);
+  mapRef.setPaintProperty("buildings-line", "line-color", ft ? ["case", inside, THEME.close, ["match", ["get", "use"], ...Object.entries(USE_COLORS).flat(), USE_COLORS.Unclassified]]
+    : ["case", ["==", ["get", "ring_ft"], 200], THEME.close, ["match", ["get", "use"], ...Object.entries(USE_COLORS).flat(), USE_COLORS.Unclassified]]);
+  if (mapRef.getLayer("slider-ring")) mapRef.setFilter("slider-ring", ["==", ["get", "distance_ft"], ft || -1]);
+}
+
+// Counts within `ft` for one county (geoid) or the region (null; region counties only, like the tables).
+function sliderCounts(ft, geoid) {
+  const inArea = (g) => (geoid === null ? nearData.counts.some((r) => r.geoid === g) : g === geoid);
+  const homes = sliderBuildings.filter((b) => b.use === "Residential" && b.distance_ft <= ft && inArea(b.geoid));
+  const multi = homes.filter((b) => b.primary_use === "Multi - Family Dwelling").length;
+  const schools = nearData.schools.filter((s) => s.data_centers_ft !== null && s.data_centers_ft <= ft && inArea(s.geoid));
+  return { homes: homes.length, multi, schools: schools.length };
+}
+
+// The slider block in a region or county card.
+function sliderBlock(geoid) {
+  const rings = regionRef.layers.rings, buildings = regionRef.layers.buildings;
+  if (!rings?.steps_file || buildings?.status !== "built") return [];
+  const max = buildings.within_ft, step = rings.step_ft;
+  const input = el("input", { type: "range", min: 0, max, step, value: sliderFt, className: "setback-range" });
+  input.setAttribute("aria-label", "Setback distance in feet");
+  const readout = el("p", { className: "setback-readout" });
+  const marks = el("div", { className: "setback-marks" }, ruleDistances().filter((d) => d.ft <= max).map((d) => {
+    const mark = el("span", { textContent: `${d.ft}` });
+    mark.style.left = `${(d.ft / max) * 100}%`;
+    mark.style.color = RING_KINDS[d.kind].color;
+    mark.title = d.label;
+    return mark;
+  }));
+  const show = () => {
+    const ft = Number(input.value);
+    if (!ft) {
+      readout.replaceChildren("Drag to try any setback distance.");
+    } else if (!sliderBuildings) {
+      readout.replaceChildren("Loading…");
+    } else {
+      const c = sliderCounts(ft, geoid);
+      readout.replaceChildren(
+        el("span", { className: "setback-ft", textContent: `${ft} ft` }), " from a mapped data center: ",
+        el("b", { textContent: fmt(c.homes) }), ` homes (${fmt(c.multi)} multi-family), `,
+        el("b", { textContent: fmt(c.schools) }), ` public school${c.schools === 1 ? "" : "s"}.`);
+    }
+    applySlider(ft);
+  };
+  input.addEventListener("input", async () => {
+    show();
+    await loadSliderData();
+    show();
+  });
+  show();
+  return [el("div", { className: "setback" }, [
+    el("p", { className: "meta", textContent: "Try a setback distance" }), input, marks, readout,
+  ])];
 }
 
 function renderDetails(county, policy, inForce) {
@@ -658,7 +743,8 @@ function renderLayers(region, map) {
   if (map.getLayer("buildings-fill")) {
     const shown = new Set(Object.keys(USE_COLORS).filter((use) => !off.has(useKey(use))));
     const applyUses = () => {
-      const filter = ["in", ["get", "use"], ["literal", [...shown]]];
+      // Buildings touching a data center are likely the data center itself: counted, never drawn.
+      const filter = ["all", ["in", ["get", "use"], ["literal", [...shown]]], ["!", ["get", "touches_dc"]]];
       for (const id of ["buildings-fill", "buildings-line"]) map.setFilter(id, filter);
     };
     applyUses();
@@ -729,6 +815,7 @@ async function main() {
   // region.json is always re-checked with the server; its build time then versions every other data file.
   const region = await loadJSON(`${DATA}/region.json`, { cache: "no-cache" });
   dataVersion = encodeURIComponent(region.generated_at);
+  regionRef = region;
   const [policy, inForce] = await Promise.all([loadJSON(dataUrl("policy.json")), loadJSON(dataUrl("in_force.json"))]);
 
   if (region.layers.rings?.status === "built") ringsData = await loadJSON(dataUrl(region.layers.rings.file));
