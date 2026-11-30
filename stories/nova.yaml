@@ -1,0 +1,55 @@
+# Story: a guided walk through the map, one layer at a time (story angle 2, "grid before zoning").
+# pipeline/build_story.py computes every {fact} from the processed data, checks every cited policy_id
+# against policy/nova.csv, and writes data/processed/nova/story.json. Edit the wording here freely;
+# never type a number into the text, add a fact instead.
+#
+# Each step: title, text (with {fact} tokens), layers to show (names from the site's layer chips;
+# all others are hidden), a map view (framing only, not data: center [lng, lat] and zoom, or omit
+# for the whole region), and cites (policy_ids the text rests on).
+
+id: grid-before-zoning
+title: On the grid
+facts:
+  dc_count: { count: data_centers }
+  substation_count: { count: substations }
+  dc_near_230: { share_within: { features: data_centers, of: transmission, min_kv: 230, feet: 5280 } }
+  land_near_230: { land_share_within: { of: transmission, min_kv: 230, feet: 5280 } }
+  homes_750: { near: { layer: data_centers, distance_ft: 750, field: residential_buildings } }
+  schools_1mi: { near: { layer: data_centers, distance_ft: 5280, field: public_schools } }
+  people_1mi: { near: { layer: data_centers, distance_ft: 5280, field: people, round: 100 } }
+  closest_school: { closest_school: { layer: data_centers } }
+
+steps:
+  - title: Start with the grid
+    text: >-
+      These are Northern Virginia's high-voltage transmission lines, 69 kV and up, as volunteers have
+      mapped them in OpenStreetMap. Line color shows voltage; the map key has the scale.
+    layers: [basemap, counties, transmission]
+
+  - title: Where power comes off the lines
+    text: >-
+      {substation_count} substations step that power down for local use. Only {land_near_230} of the
+      region's land lies within a mile of a 230 kV or larger line.
+    layers: [basemap, counties, transmission, substations]
+
+  - title: Data centers sit on the grid
+    text: >-
+      Of the {dc_count} data center buildings mapped in OpenStreetMap, {dc_near_230} are within a mile
+      of a 230 kV or larger line. Closeness does not show which came first: utilities also build new
+      lines to reach data centers.
+    layers: [basemap, counties, transmission, substations, data_centers]
+    view: { center: [-77.47, 39.02], zoom: 11.2 }
+
+  - title: Then the rules followed the lines
+    text: >-
+      Counties wrote the grid into their rules. Fauquier allows data centers only within a mile of an
+      existing transmission line, and Stafford's plan prefers sites within half a mile.
+    layers: [basemap, counties, policy, transmission, data_centers]
+    cites: [FAUQUIER-DC-POLICY-2023, STAFFORD-R25-208]
+
+  - title: Who lives inside the lines
+    text: >-
+      {homes_750} homes stand within 750 feet of a mapped data center, and about {people_1mi} people
+      live within a mile. The closest public school is {closest_school}.
+    layers: [basemap, counties, transmission, data_centers, rings, buildings]
+    view: { center: [-77.4555, 39.0335], zoom: 14 }

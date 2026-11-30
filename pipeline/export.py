@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIRECTIONS = {"tightens", "loosens", "neutral", "unclear"}  # policy/README.md
 
 # Layers the map will eventually have. Anything not built yet is shown as "pending".
-PLANNED_LAYERS = ["basemap", "counties", "policy", "transmission", "substations", "data_centers", "rings", "buildings", "near"]
+PLANNED_LAYERS = ["basemap", "counties", "policy", "transmission", "substations", "data_centers", "rings", "buildings", "near", "story"]
 
 
 def latest_rows(policy: pd.DataFrame) -> pd.DataFrame:
@@ -198,6 +198,12 @@ def export(region_id: str) -> None:
             built[layer]["points_file"] = points_file.name
 
     built.update(export_near(region_id, out_dir))
+
+    # The guided story (build_story.py): steps with their facts already filled in.
+    story = ROOT / "data" / "processed" / region_id / "story.json"
+    if story.exists():
+        shutil.copyfile(story, out_dir / "story.json")
+        built["story"] = {"status": "built", "file": "story.json", "steps": len(json.loads(story.read_text(encoding="utf-8"))["steps"])}
 
     # Buildings near data centers, colored by use on the map (build_flagged_buildings.py).
     flagged = ROOT / "data" / "processed" / region_id / "buildings_flagged.geojson"

@@ -466,6 +466,75 @@ function tabLinks(geoid) {
   return [el("p", { className: "tab-links" }, [geoid ? link("Policy history", "rules") : "", link("How these are counted", "method")])];
 }
 
+// --- story: a guided walk, one layer at a time (story.json from build_story.py) -------------
+// Each step lists the layer chips to show (all others hide) and a map view. The text arrives with its
+// facts already computed; this code only shows it. story= in the address reopens a step, for figures.
+
+let storyData = null;
+let storyStep = -1;  // -1 = closed
+
+function storyVisible(names) {
+  for (const [name, toggle] of Object.entries(LAYER_TOGGLES)) {
+    const on = names.includes(name);
+    for (const id of toggle.ids(mapRef)) if (mapRef.getLayer(id)) mapRef.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+  }
+}
+
+function showStoryStep(i) {
+  const steps = storyData.steps;
+  storyStep = Math.max(0, Math.min(steps.length - 1, i));
+  const step = steps[storyStep];
+  storyVisible(step.layers);
+  if (step.view) mapRef.flyTo({ center: step.view.center, zoom: step.view.zoom, duration: 1600 });
+  else mapRef.fitBounds(regionRef.bounds, { padding: 40, duration: 1600 });
+  setHashParam("story", String(storyStep + 1));
+
+  const back = el("button", { type: "button", className: "story-nav", textContent: "Back", disabled: storyStep === 0 });
+  const next = el("button", { type: "button", className: "story-nav story-next", textContent: storyStep === steps.length - 1 ? "Explore the map" : "Next" });
+  const close = el("button", { type: "button", className: "story-close", textContent: "×" });
+  close.setAttribute("aria-label", "Close the tour");
+  back.addEventListener("click", () => showStoryStep(storyStep - 1));
+  next.addEventListener("click", () => (storyStep === steps.length - 1 ? closeStory() : showStoryStep(storyStep + 1)));
+  close.addEventListener("click", closeStory);
+  const dots = el("span", { className: "story-dots" }, steps.map((_, k) => el("span", { className: k === storyStep ? "on" : "" })));
+  const cites = step.cites.length
+    ? [el("p", { className: "meta story-cites" }, ["Sources: ", ...step.cites.flatMap((c, k) => [k ? " · " : "",
+        el("a", { href: c.source_url, target: "_blank", rel: "noopener", textContent: `${c.jurisdiction}: ${c.source_title}` })])])]
+    : [];
+  const card = document.getElementById("story-card");
+  card.hidden = false;
+  card.replaceChildren(
+    el("div", { className: "story-head" }, [el("span", { className: "meta", textContent: `${storyData.title} · ${storyStep + 1} of ${steps.length}` }), close]),
+    el("h3", { className: "story-title", textContent: step.title }),
+    el("p", { className: "story-text", textContent: step.text }),
+    ...cites,
+    el("div", { className: "story-foot" }, [back, dots, next]),
+  );
+}
+
+function closeStory() {
+  storyStep = -1;
+  document.getElementById("story-card").hidden = true;
+  setHashParam("story", "");
+  renderLayers(regionRef, mapRef);  // back to the reader's own layer choices
+}
+
+function setupStory() {
+  const button = document.getElementById("story-button");
+  if (!storyData) return;
+  button.hidden = false;
+  button.textContent = "Take the tour";
+  button.addEventListener("click", () => showStoryStep(0));
+  document.addEventListener("keydown", (e) => {
+    if (storyStep < 0) return;
+    if (e.key === "ArrowRight") showStoryStep(storyStep + 1);
+    if (e.key === "ArrowLeft") showStoryStep(storyStep - 1);
+    if (e.key === "Escape") closeStory();
+  });
+  const fromLink = Number(hashParams().get("story"));
+  if (fromLink) showStoryStep(fromLink - 1);
+}
+
 // --- place card: the numbers for whatever was clicked (region, county, or data center) ---------
 
 // Rule distances around data centers from rings.geojson: [{ft, kind, label}], nearest first.
@@ -803,7 +872,7 @@ const LAYER_TOGGLES = {
   buildings: { label: "Buildings near data centers", color: USE_COLORS.Residential, ids: () => ["buildings-fill", "buildings-line"] },
 };
 // Data files with nothing to draw (they feed the sidebar), so they get no chip.
-const DATA_ONLY = new Set(["near"]);
+const DATA_ONLY = new Set(["near", "story"]);
 // The glow is a style, not a layer. Off: no blurred halo under boundaries and power lines, and zoomed-out
 // data centers show as outlines only, without the heat-map haze. Each entry is the paint to use with glow off.
 const GLOW_OFF = {
@@ -951,6 +1020,7 @@ async function main() {
 
   if (region.layers.rings?.status === "built") ringsData = await loadJSON(dataUrl(region.layers.rings.file));
   if (region.layers.near?.status === "built") nearData = await loadJSON(dataUrl(region.layers.near.file));
+  if (region.layers.story?.status === "built") storyData = await loadJSON(dataUrl(region.layers.story.file));
 
   renderTabs();
   setupMapKey();
@@ -1149,6 +1219,7 @@ async function main() {
 
     // Built last, once every map layer exists for the checkboxes to control.
     renderLayers(region, map);
+    setupStory();
   });
 }
 

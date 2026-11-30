@@ -138,6 +138,22 @@ a { color: var(--link); }
 .ladder-key { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 8px; font-size: 11px; color: var(--muted); }
 .ladder-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 
+/* Story: a step card floating at the top of the map. */
+#story-button { margin: 8px 0 0 6px; padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 600; color: var(--card); background: var(--text); border: 1px solid var(--text); border-radius: 4px; cursor: pointer; }
+#story-card { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 3; width: min(440px, calc(100% - 24px)); background: var(--key-bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); }
+.story-head { display: flex; justify-content: space-between; align-items: center; }
+.story-close { font: inherit; font-size: 18px; line-height: 1; color: var(--muted); background: none; border: none; cursor: pointer; }
+.story-title { font-family: var(--display); font-size: 19px; margin: 4px 0 6px; }
+.story-text { margin: 0 0 8px; font-size: 14px; line-height: 1.5; }
+.story-cites { font-size: 11px; }
+.story-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.story-nav { padding: 5px 12px; font: inherit; font-size: 12px; color: var(--text); background: transparent; border: 1px solid var(--raised-border); border-radius: 4px; cursor: pointer; }
+.story-nav:disabled { opacity: 0.4; cursor: default; }
+.story-next { color: var(--card); background: var(--text); border-color: var(--text); font-weight: 600; }
+.story-dots { display: flex; gap: 5px; }
+.story-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--raised-border); }
+.story-dots span.on { background: var(--text); }
+
 /* Policy timeline (Rules tab). Mark colors are set in app.js from the theme. */
 .timeline { width: 100%; height: auto; display: block; }
 .timeline-mark { cursor: pointer; }

@@ -13,6 +13,7 @@
       <h1>Grid Atlas</h1>
       <p id="region-name"></p>
       <button id="copy-link" type="button">Copy link to this view</button>
+      <button id="story-button" type="button" hidden></button>
     </header>
     <nav id="tabs" role="tablist" aria-label="Sidebar"></nav>
     <section id="tab-place" role="tabpanel">
@@ -34,6 +35,7 @@
   </aside>
   <main id="map-wrap">
     <div id="map"></div>
+    <div id="story-card" role="dialog" aria-label="Guided tour" hidden></div>
     <div id="map-key">
       <button id="key-toggle" type="button" aria-expanded="true" aria-controls="legend">Map key</button>
       <div id="legend"></div>

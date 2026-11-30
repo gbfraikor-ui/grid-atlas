@@ -1,0 +1,145 @@
+{
+  "id": "grid-before-zoning",
+  "title": "On the grid",
+  "steps": [
+    {
+      "title": "Start with the grid",
+      "text": "These are Northern Virginia's high-voltage transmission lines, 69 kV and up, as volunteers have mapped them in OpenStreetMap. Line color shows voltage; the map key has the scale.",
+      "layers": [
+        "basemap",
+        "counties",
+        "transmission"
+      ],
+      "view": null,
+      "cites": [],
+      "facts": []
+    },
+    {
+      "title": "Where power comes off the lines",
+      "text": "260 substations step that power down for local use. Only 28% of the region's land lies within a mile of a 230 kV or larger line.",
+      "layers": [
+        "basemap",
+        "counties",
+        "transmission",
+        "substations"
+      ],
+      "view": null,
+      "cites": [],
+      "facts": [
+        "land_near_230",
+        "substation_count"
+      ]
+    },
+    {
+      "title": "Data centers sit on the grid",
+      "text": "Of the 364 data center buildings mapped in OpenStreetMap, 94% are within a mile of a 230 kV or larger line. Closeness does not show which came first: utilities also build new lines to reach data centers.",
+      "layers": [
+        "basemap",
+        "counties",
+        "transmission",
+        "substations",
+        "data_centers"
+      ],
+      "view": {
+        "center": [
+          -77.47,
+          39.02
+        ],
+        "zoom": 11.2
+      },
+      "cites": [],
+      "facts": [
+        "dc_count",
+        "dc_near_230"
+      ]
+    },
+    {
+      "title": "Then the rules followed the lines",
+      "text": "Counties wrote the grid into their rules. Fauquier allows data centers only within a mile of an existing transmission line, and Stafford's plan prefers sites within half a mile.",
+      "layers": [
+        "basemap",
+        "counties",
+        "policy",
+        "transmission",
+        "data_centers"
+      ],
+      "view": null,
+      "cites": [
+        {
+          "policy_id": "FAUQUIER-DC-POLICY-2023",
+          "jurisdiction": "Fauquier County",
+          "source_title": "Fauquier County Board of Supervisors Data Center Policy, December 14, 2023",
+          "source_url": "https://fauquier-va.granicus.com/MetaViewer.php?view_id=3&clip_id=1282&meta_id=149234",
+          "source_type": "primary"
+        },
+        {
+          "policy_id": "STAFFORD-R25-208",
+          "jurisdiction": "Stafford County",
+          "source_title": "Resolution R25-208, Comprehensive Plan amendment regarding data centers",
+          "source_url": "https://cdn.staffordcountyva.gov/Community%20Engagement/R25-208.pln%20Data%20Center%20with%20Exhibit.pdf",
+          "source_type": "primary"
+        }
+      ],
+      "facts": []
+    },
+    {
+      "title": "Who lives inside the lines",
+      "text": "1,128 homes stand within 750 feet of a mapped data center, and about 331,100 people live within a mile. The closest public school is Discovery Elementary (Loudoun County), 525 feet from a mapped data center.",
+      "layers": [
+        "basemap",
+        "counties",
+        "transmission",
+        "data_centers",
+        "rings",
+        "buildings"
+      ],
+      "view": {
+        "center": [
+          -77.4555,
+          39.0335
+        ],
+        "zoom": 14
+      },
+      "cites": [],
+      "facts": [
+        "closest_school",
+        "homes_750",
+        "people_1mi"
+      ]
+    }
+  ],
+  "facts": {
+    "dc_count": {
+      "value": "364",
+      "method": "features in data_centers.geojson"
+    },
+    "substation_count": {
+      "value": "260",
+      "method": "features in substations.geojson"
+    },
+    "dc_near_230": {
+      "value": "94%",
+      "method": "share of data_centers within 5280 ft of transmission at 230 kV and up"
+    },
+    "land_near_230": {
+      "value": "28%",
+      "method": "share of region land within 5280 ft of transmission at 230 kV and up"
+    },
+    "homes_750": {
+      "value": "1,128",
+      "method": "region total of residential_buildings within 750 ft of data_centers"
+    },
+    "schools_1mi": {
+      "value": "63",
+      "method": "region total of public_schools within 5280 ft of data_centers"
+    },
+    "people_1mi": {
+      "value": "331,100",
+      "method": "region total of people within 5280 ft of data_centers"
+    },
+    "closest_school": {
+      "value": "Discovery Elementary (Loudoun County), 525 feet from a mapped data center",
+      "method": "nearest NCES public school to data_centers"
+    }
+  }
+}

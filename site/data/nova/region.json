@@ -7,7 +7,7 @@
     -77.0317,
     39.466
   ],
-  "generated_at": "2026-11-30T00:39:38+00:00",
+  "generated_at": "2026-11-30T00:48:11+00:00",
   "layers": {
     "basemap": {
       "status": "built",
@@ -98,6 +98,11 @@
       "file": "near.json",
       "rows": 75,
       "schools": 281
+    },
+    "story": {
+      "status": "built",
+      "file": "story.json",
+      "steps": 5
     }
   }
 }
