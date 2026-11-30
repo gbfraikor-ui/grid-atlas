@@ -197,7 +197,7 @@
     "date": "2016-05-17",
     "stage": "adopted",
     "direction": "loosens",
-    "direction_note": "Overlay created to promote data center development (purpose clause, Sec. 32-509.01, as attached to Res. No. 26-374); 2016 rules outside the overlay not verified.",
+    "direction_note": "Overlay created to promote data center development (purpose clause, Sec. 32-509.01, as attached to Res. No. 26-374); it also required a special use permit outside the overlay (Ord. No. 16-21), so the effect was mixed.",
     "action": "zoning_amendment",
     "threshold_mw": "",
     "topics": "siting",
@@ -205,8 +205,8 @@
     "source_title": "Res. No. 26-374: Initiate a Zoning Text Amendment to the Data Center Opportunity Zone Overlay District",
     "source_url": "https://www.pwcva.gov/assets/2026-06/Res.%20No.%2026-374.pdf",
     "source_type": "primary",
-    "as_of": "2026-11-02",
-    "notes": "Date from the recitals of Res. No. 26-374 (p. 1). Ord. No. 16-21 is linked from the county case page (https://eservice.pwcgov.org/documents/bocs/briefs/2016/0517/ord16-21.pdf); ordinance not opened."
+    "as_of": "2026-11-29",
+    "notes": "Date from the recitals of Res. No. 26-374 (p. 1). Ord. No. 16-21 attachment read from a copy filed in a State Corporation Commission docket (https://www.scc.virginia.gov/docketsearch/DOCS/3fnp01!.PDF; the county's own copy refuses automated downloads). It allowed the overlay on land near transmission lines of 115 kV or more planned or zoned for office or industrial use (Sec. 32-509.02(1)), made data centers by right inside the overlay in the listed office and industrial districts (Sec. 32-509.03), and listed data centers outside the overlay as a special use (Sec. 32-403.33, item 3). Direction kept as loosens by the user (2026-11-29): the overlay's stated purpose was to promote data centers, though the special use outside it made the effect mixed."
   },
   {
     "policy_id": "PWC-DCOZOD-2019",
@@ -262,7 +262,7 @@
     "source_title": "Res. No. 26-374: Initiate a Zoning Text Amendment to the Data Center Opportunity Zone Overlay District",
     "source_url": "https://www.pwcva.gov/assets/2026-06/Res.%20No.%2026-374.pdf",
     "source_type": "primary",
-    "as_of": "2026-11-02",
+    "as_of": "2026-11-29",
     "notes": "Vote 7-0, Vega absent from vote (p. 2). Page 1 is dated June 9; the page 2 header says June 2, which appears to be a typo; county page also says June 9. This replaced an earlier initiation: Res. No. 26-125 (2026-03-03) was stopped by Directive DIR 26-11 (2026-05-19) and rescinded by this resolution. Planning Commission recommended approval 2026-09-09 with a 120-day window and a 500-foot setback (county page)."
   },
   {
@@ -281,8 +281,8 @@
     "source_title": "Ord. No. 26-67: DPA 2026-00006, Zoning Text Amendment to the Data Center Opportunity Zone Overlay District",
     "source_url": "https://pwcgov.granicus.com/services/legistar/download/pdf/4397120/Ord._No._26-67.pdf",
     "source_type": "primary",
-    "as_of": "2026-11-02",
-    "notes": "Vote 8-0; motion Gordy, second Vega (p. 2). Redline deletes Sec. 32-509.02(1), which allowed the overlay on land near transmission lines of 115 kV or more and planned or zoned for office or industrial uses (attachment p. 1). When that clause entered the code not yet verified. Attachment keeps a DRAFT watermark and date placeholders; Board directed staff to insert the adoption date (p. 2). Effective date unresolved: the ordinance has no effective-date clause; a Development Services memo of 2026-10-16 (https://www.pwcva.gov/assets/2026-10/DataCenterSitePlanSubmissionsMemorandum.pdf) says effective 2026-12-21 with site plans accepted by 11:59 pm that day grandfathered; the county's ZTA page says adopted ZTAs generally take effect immediately (https://www.pwcva.gov/department/planning-office/zoning-text-amendments). No effective row yet. Pathways (Sec. 32-509.02(2)): four had an adoption-day deadline; the fifth covers listed applications, final site plans, and final plats accepted within 90 calendar days. The Planning Commission's 120-day window and 500-foot setback do not appear in the adopted text. County page: https://www.pwcva.gov/department/planning-office/dpa2026-00006-data-center-opportunity-zone-overlay-district-dcozod (final boundary map after 2026-12-21). Reporting only: a 3-5 failed motion to remove the 90-day window, per Virginia Business 2026-09-23 (https://virginiabusiness.com/prince-william-county-moves-to-end-by-right-data-centers/); overlay shrinks from about 9,698 to 3,641 acres, per Manassas Journal 2026-09-23 (https://manassasjournal.com/prince-william-county-approves-62-reduction-in-data-center-overlay/). Final acreage waits on the county's map."
+    "as_of": "2026-11-29",
+    "notes": "Vote 8-0; motion Gordy, second Vega (p. 2). Redline deletes Sec. 32-509.02(1), which allowed the overlay on land near transmission lines of 115 kV or more and planned or zoned for office or industrial uses (attachment p. 1). That clause dates from the overlay's creation: it is Sec. 32-509.02(1) in the attachment to Ord. No. 16-21 (2016-05-17), read from a copy filed in a State Corporation Commission docket (https://www.scc.virginia.gov/docketsearch/DOCS/3fnp01!.PDF, p. 1). Municode's history for Sec. 32-509.02 lists Ord. Nos. 16-21, 19-24, and 26-67 (https://library.municode.com/va/prince_william_county/codes/code_of_ordinances?nodeId=CH32ZO_ARTVOVDI_PT509DACEOPZOOVDI). Attachment keeps a DRAFT watermark and date placeholders; Board directed staff to insert the adoption date (p. 2). Effective date unresolved: the ordinance has no effective-date clause; a Development Services memo of 2026-10-16 (https://www.pwcva.gov/assets/2026-10/DataCenterSitePlanSubmissionsMemorandum.pdf) says effective 2026-12-21 with site plans accepted by 11:59 pm that day grandfathered; the county's ZTA page says adopted ZTAs generally take effect immediately (https://www.pwcva.gov/department/planning-office/zoning-text-amendments). No effective row yet. Pathways (Sec. 32-509.02(2)): four had an adoption-day deadline; the fifth covers listed applications, final site plans, and final plats accepted within 90 calendar days. The Planning Commission's 120-day window and 500-foot setback do not appear in the adopted text. County page: https://www.pwcva.gov/department/planning-office/dpa2026-00006-data-center-opportunity-zone-overlay-district-dcozod (final boundary map after 2026-12-21). Reporting only: a 3-5 failed motion to remove the 90-day window, per Virginia Business 2026-09-23 (https://virginiabusiness.com/prince-william-county-moves-to-end-by-right-data-centers/); overlay shrinks from about 9,698 to 3,641 acres, per Manassas Journal 2026-09-23 (https://manassasjournal.com/prince-william-county-approves-62-reduction-in-data-center-overlay/). Final acreage waits on the county's map."
   },
   {
     "policy_id": "FAIRFAX-ZO-112.1-2024-9",
@@ -368,16 +368,16 @@
     "date": "2025-12-09",
     "stage": "adopted",
     "direction": "tightens",
-    "direction_note": "Added setback and screening standards and a noise study for substations, per the county page.",
+    "direction_note": "Added a 100-ft residential setback, walls, buffers, and a noise study for substations (adopted text read).",
     "action": "zoning_amendment",
     "threshold_mw": "",
     "topics": "siting;grid;noise",
-    "summary": "Board adopted Electrical Substations amendment 112.2-2025-17, adding setback and screening standards and a noise study requirement for electrical substations.",
+    "summary": "Board adopted Electrical Substations amendment 112.2-2025-17: new substations must be set back 100 ft from residential lot lines, 50 ft from streets, and 20 ft from commercial districts, with a 12-ft solid wall and landscape buffers near homes and streets, and a noise study.",
     "source_title": "Substations: Adopted Zoning Ordinance Amendment",
     "source_url": "https://www.fairfaxcounty.gov/planning-development/zoning-ordinance/substations",
     "source_type": "primary",
-    "as_of": "2026-11-02",
-    "notes": "Adopted text not read; specific distances and any district permission changes not verified. Vote not stated on county page."
+    "as_of": "2026-11-29",
+    "notes": "Adopted text read (https://plus.fairfaxcounty.gov/CitizenAccess/urlrouting.ashx?type=1001&ID1=REC25&ID2=00000&ID3=01LXY&agency=FFX&SeqNo=6268275, p. 4): setbacks measured to the nearest substation structure or equipment, not the fence; landscape buffers 50 ft wide next to homes, 35 ft along streets, 20 ft next to commercial districts; applies to new substations and to expansions toward those edges; modifiable by special exception. Vote unanimous per FFXnow 2025-12-15 (https://www.ffxnow.com/2025/12/15/fairfax-county-solidifies-new-rules-for-electrical-substations-as-energy-demand-grows/), which also reports a 150-ft motion failing 3-6; the Planning Commission had recommended 200 ft."
   },
   {
     "policy_id": "FAIRFAX-ZO-112.2-2025-17",
@@ -387,7 +387,7 @@
     "date": "2025-12-10",
     "stage": "effective",
     "direction": "tightens",
-    "direction_note": "Added setback and screening standards and a noise study for substations, per the county page.",
+    "direction_note": "Added a 100-ft residential setback, walls, buffers, and a noise study for substations (adopted text read).",
     "action": "zoning_amendment",
     "threshold_mw": "",
     "topics": "siting;grid;noise",
@@ -395,7 +395,7 @@
     "source_title": "Substations: Adopted Zoning Ordinance Amendment",
     "source_url": "https://www.fairfaxcounty.gov/planning-development/zoning-ordinance/substations",
     "source_type": "primary",
-    "as_of": "2026-11-02",
+    "as_of": "2026-11-29",
     "notes": ""
   },
   {
