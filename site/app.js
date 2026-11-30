@@ -535,6 +535,71 @@ function setupStory() {
   if (fromLink) showStoryStep(fromLink - 1);
 }
 
+// --- save image: the current map view as a PNG, for figures ------------------------------
+// Re-renders the same view at a higher pixel ratio (sharper, same framing), copies the map canvas, and adds
+// a strip with the map's credits underneath, since the OSM, FEMA, and Protomaps licenses require them.
+// The map key, tour card, and sidebar are page elements, so they never appear in the image.
+
+async function composeMapImage(scale) {
+  const original = mapRef.getPixelRatio();
+  mapRef.setPixelRatio(original * scale);
+  await new Promise((resolve) => mapRef.once("idle", resolve));
+  const map = mapRef.getCanvas();
+  const css = getComputedStyle(document.documentElement);
+  const unit = original * scale;  // one CSS pixel in image pixels
+  const credits = (document.querySelector(".maplibregl-ctrl-attrib-inner")?.textContent || "").replace(/\s+/g, " ").trim();
+  const out = document.createElement("canvas");
+  const ctx = out.getContext("2d");
+  const fontSize = 11 * unit, pad = 8 * unit, lineH = 15 * unit;
+  ctx.font = `${fontSize}px ${getComputedStyle(document.body).fontFamily}`;
+  // Wrap the credits to the image width.
+  const lines = [];
+  let line = "";
+  for (const word of credits.split(" ")) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > map.width - 2 * pad && line) { lines.push(line); line = word; } else line = test;
+  }
+  if (line) lines.push(line);
+  out.width = map.width;
+  out.height = map.height + lines.length * lineH + 2 * pad;
+  ctx.drawImage(map, 0, 0);
+  ctx.fillStyle = css.getPropertyValue("--panel").trim();
+  ctx.fillRect(0, map.height, out.width, out.height - map.height);
+  ctx.fillStyle = css.getPropertyValue("--muted").trim();
+  ctx.font = `${fontSize}px ${getComputedStyle(document.body).fontFamily}`;
+  ctx.textBaseline = "top";
+  lines.forEach((text, k) => ctx.fillText(text, pad, map.height + pad + k * lineH));
+  mapRef.setPixelRatio(original);
+  return out;
+}
+
+async function saveMapImage(scale, button) {
+  button.disabled = true;
+  button.textContent = "Saving…";
+  try {
+    const image = await composeMapImage(scale);
+    const c = mapRef.getCenter();
+    const name = `grid-atlas-${THEME_NAME}-z${mapRef.getZoom().toFixed(1)}-${c.lat.toFixed(4)}_${c.lng.toFixed(4)}-${scale}x.png`;
+    const blob = await new Promise((resolve) => image.toBlob(resolve, "image/png"));
+    const url = URL.createObjectURL(blob);
+    el("a", { href: url, download: name }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Save image";
+  }
+}
+
+// Scale choices plus the button, for the Layers tab.
+function saveImageControl() {
+  const select = el("select", { className: "save-scale" }, [1, 2, 3].map((s) => el("option", { value: s, textContent: `${s}× resolution`, selected: s === 2 })));
+  select.setAttribute("aria-label", "Image resolution");
+  const button = el("button", { type: "button", className: "chip", textContent: "Save image" });
+  button.addEventListener("click", () => saveMapImage(Number(select.value), button));
+  return el("div", { className: "save-image" }, [button, select,
+    el("p", { className: "hint", textContent: "Saves the map as it looks now, with its credits; the map key and tour card are left out." })]);
+}
+
 // --- place card: the numbers for whatever was clicked (region, county, or data center) ---------
 
 // Rule distances around data centers from rings.geojson: [{ft, kind, label}], nearest first.
@@ -966,6 +1031,8 @@ function renderLayers(region, map) {
     el("div", { className: "chips" }, [glow]),
     el("h2", { textContent: "Theme" }),
     themeSwitch(),
+    el("h2", { textContent: "Export" }),
+    saveImageControl(),
   );
 }
 
@@ -1049,6 +1116,8 @@ async function main() {
     hash: "map",  // keeps map=zoom/lat/lng in the address; a share link's position wins over bounds
     // Full credits on wide screens; on phones a tap-to-open (i) button, so the credits do not cover the map.
     attributionControl: { compact: matchMedia("(max-width: 700px)").matches, customAttribution: credits },
+    // Keep the last drawn frame, so "Save image" can copy the map (browsers otherwise clear it after drawing).
+    canvasContextAttributes: { preserveDrawingBuffer: true },
   });
   mapRef = map;
 

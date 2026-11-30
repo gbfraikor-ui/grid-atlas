@@ -12,6 +12,8 @@ tools/
 # Instructions and settings for Claude Code, never published
 CLAUDE.md
 .claude/
+# Article drafts and figure plans: private until the piece runs
+drafts/
 # Editor and OS clutter
 .vscode/
 .DS_Store
