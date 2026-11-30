@@ -827,45 +827,61 @@ function timelineSvg(policy, asOf, onPick) {
   const rows = timelineRows(policy);
   const css = getComputedStyle(document.documentElement);
   const ink = css.getPropertyValue("--text").trim(), muted = css.getPropertyValue("--muted").trim(), line = css.getPropertyValue("--border").trim();
-  const labelW = 118, plotW = 200, rowH = 18, top = 6, width = labelW + plotW + 8;
+  // A narrow "earlier" band left of the first year holds actions before TIMELINE_START, side by side.
+  const labelW = 118, earlyW = 30, plotW = 196, rowH = 18, top = 6, keyH = 18;
+  const plot0 = labelW + earlyW, width = plot0 + plotW + 8;
   const t0 = Date.parse(TIMELINE_START), t1 = Date.parse(asOf.slice(0, 10));
-  const x = (date) => labelW + Math.max(0, Math.min(1, (Date.parse(date) - t0) / (t1 - t0))) * plotW;
-  const height = top + rows.length * rowH + 22;
+  const x = (date) => plot0 + Math.max(0, Math.min(1, (Date.parse(date) - t0) / (t1 - t0))) * plotW;
+  const axisY = top + rows.length * rowH;
+  const height = axisY + 16 + keyH;
   const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, class: "timeline", role: "img",
-    "aria-label": "Timeline of data center policy actions by jurisdiction since 2022" });
+    "aria-label": "Timeline of data center policy actions by jurisdiction, colored by whether each tightens or loosens the rules" });
   svg.append(svgEl("rect", { x: 0, y: 0, width, height, fill: "none" }));
 
-  // Year grid and labels.
+  // Year grid and labels; a year label that would run into "today" is left out.
+  svg.append(svgEl("text", { x: labelW + 2, y: axisY + 11, fill: muted, "font-size": 8 }, "earlier"));
   for (let year = Number(TIMELINE_START.slice(0, 4)); year <= Number(asOf.slice(0, 4)); year++) {
     const gx = x(`${year}-01-01`);
-    svg.append(svgEl("line", { x1: gx, x2: gx, y1: top - 2, y2: top + rows.length * rowH, stroke: line, "stroke-width": 1 }));
-    svg.append(svgEl("text", { x: gx + 2, y: height - 8, fill: muted, "font-size": 9 }, String(year)));
+    svg.append(svgEl("line", { x1: gx, x2: gx, y1: top - 2, y2: axisY, stroke: line, "stroke-width": 1 }));
+    if (gx + 24 < plot0 + plotW - 26) svg.append(svgEl("text", { x: gx + 2, y: axisY + 11, fill: muted, "font-size": 9 }, String(year)));
   }
-  svg.append(svgEl("text", { x: labelW + plotW, y: height - 8, fill: muted, "font-size": 9, "text-anchor": "end" }, "today"));
+  svg.append(svgEl("text", { x: plot0 + plotW, y: axisY + 11, fill: muted, "font-size": 9, "text-anchor": "end" }, "today"));
+
+  const mark = (row, cx, cy) => {
+    const color = (DIRECTIONS[row.direction] || DIRECTIONS.unclear).color;
+    const g = svgEl("g", { class: "timeline-mark", tabindex: 0, role: "button" });
+    g.append(svgEl("title", {}, `${row.date} · ${row.stage} · ${(DIRECTIONS[row.direction] || DIRECTIONS.unclear).label.toLowerCase()} · ${row.summary}`));
+    if (row.stage === "adopted") g.append(svgEl("circle", { cx, cy, r: 4, fill: color, stroke: THEME.stroke, "stroke-width": 1 }));
+    else if (row.stage === "proposed") g.append(svgEl("circle", { cx, cy, r: 3.5, fill: "none", stroke: color, "stroke-width": 1.5 }));
+    else if (row.stage === "effective") g.append(svgEl("line", { x1: cx, x2: cx, y1: cy - 6, y2: cy + 6, stroke: color, "stroke-width": 1.5 }));
+    else g.append(svgEl("path", { d: `M${cx - 3},${cy - 3}L${cx + 3},${cy + 3}M${cx + 3},${cy - 3}L${cx - 3},${cy + 3}`, stroke: color, "stroke-width": 1.5 }));
+    g.append(svgEl("circle", { cx, cy, r: 7, fill: "transparent" }));  // a larger target for clicks
+    g.addEventListener("click", () => onPick(row));
+    g.addEventListener("keydown", (e) => { if (e.key === "Enter") onPick(row); });
+    return g;
+  };
 
   rows.forEach(([who, items], i) => {
     const cy = top + i * rowH + rowH / 2;
     svg.append(svgEl("text", { x: 0, y: cy + 3, fill: ink, "font-size": 10 }, who));
-    svg.append(svgEl("line", { x1: labelW, x2: labelW + plotW, y1: cy, y2: cy, stroke: line, "stroke-width": 0.5 }));
-    const early = items.filter((r) => r.date < TIMELINE_START);
-    if (early.length) {
-      const years = [...new Set(early.map((r) => r.date.slice(0, 4)))].join(", ");
-      svg.append(svgEl("text", { x: labelW + 2, y: cy - 4, fill: muted, "font-size": 7 }, `◂ ${years}`));
-    }
-    for (const row of [...items].sort((a, b) => a.date.localeCompare(b.date))) {
-      const cx = x(row.date), color = (DIRECTIONS[row.direction] || DIRECTIONS.unclear).color;
-      const g = svgEl("g", { class: "timeline-mark", tabindex: 0, role: "button" });
-      g.append(svgEl("title", {}, `${row.date} · ${row.stage} · ${(DIRECTIONS[row.direction] || DIRECTIONS.unclear).label.toLowerCase()} · ${row.summary}`));
-      if (row.stage === "adopted") g.append(svgEl("circle", { cx, cy, r: 4, fill: color, stroke: THEME.stroke, "stroke-width": 1 }));
-      else if (row.stage === "proposed") g.append(svgEl("circle", { cx, cy, r: 3.5, fill: "none", stroke: color, "stroke-width": 1.5 }));
-      else if (row.stage === "effective") g.append(svgEl("line", { x1: cx, x2: cx, y1: cy - 6, y2: cy + 6, stroke: color, "stroke-width": 1.5 }));
-      else g.append(svgEl("path", { d: `M${cx - 3},${cy - 3}L${cx + 3},${cy + 3}M${cx + 3},${cy - 3}L${cx - 3},${cy + 3}`, stroke: color, "stroke-width": 1.5 }));
-      g.append(svgEl("circle", { cx, cy, r: 7, fill: "transparent" }));  // a larger target for clicks
-      g.addEventListener("click", () => onPick(row));
-      g.addEventListener("keydown", (e) => { if (e.key === "Enter") onPick(row); });
-      svg.append(g);
-    }
+    svg.append(svgEl("line", { x1: labelW, x2: plot0 + plotW, y1: cy, y2: cy, stroke: line, "stroke-width": 0.5 }));
+    const sorted = [...items].sort((a, b) => a.date.localeCompare(b.date));
+    const early = sorted.filter((r) => r.date < TIMELINE_START);
+    early.forEach((row, k) => svg.append(mark(row, labelW + 6 + k * ((earlyW - 10) / Math.max(1, early.length - 1)), cy)));
+    sorted.filter((r) => r.date >= TIMELINE_START).forEach((row) => svg.append(mark(row, x(row.date), cy)));
   });
+
+  // Key, inside the image so a downloaded figure explains itself.
+  let kx = 0;
+  const ky = height - 5;
+  for (const d of [DIRECTIONS.tightens, DIRECTIONS.loosens, { label: "Neutral or unclear", color: DIRECTIONS.neutral.color }]) {
+    svg.append(svgEl("circle", { cx: kx + 4, cy: ky - 3, r: 3.5, fill: d.color }));
+    const label = svgEl("text", { x: kx + 11, y: ky, fill: ink, "font-size": 8 }, d.label);
+    svg.append(label);
+    kx += 11 + d.label.length * 4.4 + 10;
+  }
+  svg.append(svgEl("text", { x: width - 2, y: ky, fill: muted, "font-size": 8, "text-anchor": "end" },
+    "● adopted  ○ proposed  | in effect  ✕ failed"));
   return svg;
 }
 
@@ -893,17 +909,11 @@ function downloadSvg(svg, name) {
 
 function renderTimeline(policy, inForce, asOf) {
   const svg = timelineSvg(policy, asOf, (row) => pickPolicy(row, policy, inForce));
-  const swatch = (d) => {
-    const s = el("span", { className: "ladder-swatch" });
-    s.style.background = d.color;
-    return el("span", {}, [s, d.label]);
-  };
-  const colors = el("p", { className: "ladder-key" }, [DIRECTIONS.tightens, DIRECTIONS.loosens, { label: "Neutral or unclear", color: DIRECTIONS.neutral.color }].map(swatch));
   const key = el("p", { className: "timeline-key meta",
-    textContent: "● adopted   ○ proposed   | took effect   ✕ failed. Direction is our hand coding, with a reason on each record. Click a mark for its record." });
+    textContent: "Direction is our hand coding, with a reason on each record. Click a mark for its record." });
   const download = el("button", { type: "button", className: "link-button", textContent: "Download SVG" });
   download.addEventListener("click", () => downloadSvg(svg, `grid-atlas-timeline-${THEME_NAME}.svg`));
-  document.getElementById("timeline").replaceChildren(el("h2", { textContent: "When each jurisdiction acted" }), svg, colors, key, download);
+  document.getElementById("timeline").replaceChildren(el("h2", { textContent: "When each jurisdiction acted" }), svg, key, download);
 }
 
 function renderDetails(county, policy, inForce) {
