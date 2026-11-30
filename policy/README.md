@@ -17,6 +17,8 @@ comes from the dates.
 | `town` | for a town's own action, the town's name (e.g. `Warrenton`); `geoid` and `jurisdiction` are then the county the town sits in. Blank otherwise |
 | `date` | date this stage happened (YYYY-MM-DD), taken from the source |
 | `stage` | `proposed` · `adopted` · `effective` · `withdrawn` · `failed` · `rescinded` (reversed by the body that adopted it) · `voided` (struck down by a court) |
+| `direction` | what the policy does to data center development, coded by hand and approved by the user: `tightens` (fewer places, more review or standards, ends by-right, bans, pauses) · `loosens` (opens places, creates by-right areas, exempts projects from new rules) · `neutral` (a study, or codifies existing practice) · `unclear` (the source read so far doesn't say). Same for every stage of one policy |
+| `direction_note` | one line on why that code, citing what was read |
 | `action` | `zoning_amendment` · `comprehensive_plan` · `moratorium` · `application_pause` · `executive_order` · `legislation` · `other` |
 | `threshold_mw` | size cutoff in MW if the policy sets one, else blank |
 | `topics` | semicolon-separated: `siting` · `incentives` · `transparency` · `noise` · `air` · `water` · `energy_cost` · `grid` · `workforce` |

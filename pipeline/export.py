@@ -31,6 +31,8 @@ from build_transmission import MIN_KV
 
 ROOT = Path(__file__).resolve().parent.parent
 
+DIRECTIONS = {"tightens", "loosens", "neutral", "unclear"}  # policy/README.md
+
 # Layers the map will eventually have. Anything not built yet is shown as "pending".
 PLANNED_LAYERS = ["basemap", "counties", "policy", "transmission", "substations", "data_centers", "rings", "buildings", "near"]
 
@@ -106,6 +108,10 @@ def export(region_id: str) -> None:
 
     counties = gpd.read_file(ROOT / "data" / "processed" / region_id / "counties.geojson")
     policy = pd.read_csv(ROOT / "policy" / f"{region_id}.csv", dtype=str, keep_default_na=False)
+    # Every row needs a hand-coded direction (policy/README.md); stop rather than publish a blank or a typo.
+    bad = policy[~policy["direction"].isin(DIRECTIONS)]
+    if len(bad):
+        raise SystemExit(f"policy rows with a missing or unknown direction: {bad['policy_id'].tolist()}")
 
     # Join a short policy summary onto each county. Statewide rows (2-digit geoid) are not
     # attached to counties; the sidebar shows them separately. Town rows are left out too, since

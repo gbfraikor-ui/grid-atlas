@@ -80,6 +80,14 @@ const IN_FORCE = {
   not_researched: { label: "Not yet researched", color: THEME.inForce.not_researched },
 };
 
+// What each policy does to data center development (hand-coded in policy/<region>.csv, see policy/README.md).
+const DIRECTIONS = {
+  tightens: { label: "Tightens", color: THEME.inForce.not_allowed },
+  loosens: { label: "Loosens", color: THEME.inForce.by_right_limited },
+  neutral: { label: "Neutral", color: THEME.inForce.unclear },
+  unclear: { label: "Unclear", color: THEME.inForce.unclear },
+};
+
 // The two ways to shade counties. Each names the county property it reads and its legend entries.
 const VIEWS = {
   in_force: {
@@ -198,14 +206,27 @@ function policyRow(row) {
   const source = row.source_url
     ? el("a", { href: row.source_url, target: "_blank", rel: "noopener", textContent: row.source_title || "source" })
     : "no source";
-  return el("div", { className: "policy-row" }, [
+  const node = el("div", { className: "policy-row" }, [
     row.town ? el("div", { className: "town", textContent: `Town of ${row.town}` }) : "",
     el("div", { className: "meta" }, [stageBadge(row.stage), ` ${row.date} · ${row.action.replaceAll("_", " ")}`]),
     el("p", { textContent: row.summary }),
+    row.direction ? directionLine(row) : "",
     el("p", { className: "meta" }, [source, ` (${row.source_type}, checked ${row.as_of})`]),
     row.notes ? el("details", {}, [el("summary", { textContent: "Notes" }), row.notes]) : "",
   ]);
+  node.dataset.key = policyKey(row);
+  return node;
 }
+
+function directionLine(row) {
+  const d = DIRECTIONS[row.direction] || DIRECTIONS.unclear;
+  const badge = el("span", { className: "stage", textContent: d.label });
+  badge.style.setProperty("--badge", d.color);
+  return el("p", { className: "meta direction" }, [badge, ` ${row.direction_note}`]);
+}
+
+// One policy row = one stage of one policy on one date.
+const policyKey = (row) => `${row.policy_id}|${row.stage}|${row.date}`;
 
 // --- sidebar sections ------------------------------------------------------
 
@@ -641,6 +662,116 @@ function sliderBlock(geoid) {
   ])];
 }
 
+// --- policy timeline: when each jurisdiction acted -------------------------------
+// One row per jurisdiction (towns separately), ordered by its first adopted rule; one mark per policy row.
+// Mark color = direction (tightens, loosens, other); shape = stage: filled adopted, hollow proposed,
+// tick took effect, cross failed or reversed.
+// Rows before TIMELINE_START sit at the left edge with their year written beside them.
+
+const TIMELINE_START = "2022-01-01";
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function svgEl(tag, attrs = {}, text) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function timelineRows(policy) {
+  const groups = new Map();
+  for (const row of policy) {
+    const who = row.town ? `${row.town} (town)` : row.geoid.length === 2 ? `${row.jurisdiction} (state)` : row.jurisdiction;
+    if (!groups.has(who)) groups.set(who, []);
+    groups.get(who).push(row);
+  }
+  const firstAdopted = (rows) => rows.filter((r) => r.stage === "adopted").map((r) => r.date).sort()[0] || "9999";
+  return [...groups.entries()].sort((a, b) => firstAdopted(a[1]).localeCompare(firstAdopted(b[1])));
+}
+
+function timelineSvg(policy, asOf, onPick) {
+  const rows = timelineRows(policy);
+  const css = getComputedStyle(document.documentElement);
+  const ink = css.getPropertyValue("--text").trim(), muted = css.getPropertyValue("--muted").trim(), line = css.getPropertyValue("--border").trim();
+  const labelW = 118, plotW = 200, rowH = 18, top = 6, width = labelW + plotW + 8;
+  const t0 = Date.parse(TIMELINE_START), t1 = Date.parse(asOf.slice(0, 10));
+  const x = (date) => labelW + Math.max(0, Math.min(1, (Date.parse(date) - t0) / (t1 - t0))) * plotW;
+  const height = top + rows.length * rowH + 22;
+  const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, class: "timeline", role: "img",
+    "aria-label": "Timeline of data center policy actions by jurisdiction since 2022" });
+  svg.append(svgEl("rect", { x: 0, y: 0, width, height, fill: "none" }));
+
+  // Year grid and labels.
+  for (let year = Number(TIMELINE_START.slice(0, 4)); year <= Number(asOf.slice(0, 4)); year++) {
+    const gx = x(`${year}-01-01`);
+    svg.append(svgEl("line", { x1: gx, x2: gx, y1: top - 2, y2: top + rows.length * rowH, stroke: line, "stroke-width": 1 }));
+    svg.append(svgEl("text", { x: gx + 2, y: height - 8, fill: muted, "font-size": 9 }, String(year)));
+  }
+  svg.append(svgEl("text", { x: labelW + plotW, y: height - 8, fill: muted, "font-size": 9, "text-anchor": "end" }, "today"));
+
+  rows.forEach(([who, items], i) => {
+    const cy = top + i * rowH + rowH / 2;
+    svg.append(svgEl("text", { x: 0, y: cy + 3, fill: ink, "font-size": 10 }, who));
+    svg.append(svgEl("line", { x1: labelW, x2: labelW + plotW, y1: cy, y2: cy, stroke: line, "stroke-width": 0.5 }));
+    const early = items.filter((r) => r.date < TIMELINE_START);
+    if (early.length) {
+      const years = [...new Set(early.map((r) => r.date.slice(0, 4)))].join(", ");
+      svg.append(svgEl("text", { x: labelW + 2, y: cy - 4, fill: muted, "font-size": 7 }, `◂ ${years}`));
+    }
+    for (const row of [...items].sort((a, b) => a.date.localeCompare(b.date))) {
+      const cx = x(row.date), color = (DIRECTIONS[row.direction] || DIRECTIONS.unclear).color;
+      const g = svgEl("g", { class: "timeline-mark", tabindex: 0, role: "button" });
+      g.append(svgEl("title", {}, `${row.date} · ${row.stage} · ${(DIRECTIONS[row.direction] || DIRECTIONS.unclear).label.toLowerCase()} · ${row.summary}`));
+      if (row.stage === "adopted") g.append(svgEl("circle", { cx, cy, r: 4, fill: color, stroke: THEME.stroke, "stroke-width": 1 }));
+      else if (row.stage === "proposed") g.append(svgEl("circle", { cx, cy, r: 3.5, fill: "none", stroke: color, "stroke-width": 1.5 }));
+      else if (row.stage === "effective") g.append(svgEl("line", { x1: cx, x2: cx, y1: cy - 6, y2: cy + 6, stroke: color, "stroke-width": 1.5 }));
+      else g.append(svgEl("path", { d: `M${cx - 3},${cy - 3}L${cx + 3},${cy + 3}M${cx + 3},${cy - 3}L${cx - 3},${cy + 3}`, stroke: color, "stroke-width": 1.5 }));
+      g.append(svgEl("circle", { cx, cy, r: 7, fill: "transparent" }));  // a larger target for clicks
+      g.addEventListener("click", () => onPick(row));
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter") onPick(row); });
+      svg.append(g);
+    }
+  });
+  return svg;
+}
+
+// Open the clicked row: its jurisdiction's history (or the statewide list), scrolled to and highlighted.
+function pickPolicy(row, policy, inForce) {
+  if (row.geoid.length === 5) renderDetails({ geoid: row.geoid, name: row.jurisdiction }, policy, inForce);
+  showTab("rules");
+  const node = document.querySelector(`.policy-row[data-key="${CSS.escape(policyKey(row))}"]`);
+  if (!node) return;
+  document.querySelectorAll(".policy-row.picked").forEach((n) => n.classList.remove("picked"));
+  node.classList.add("picked");
+  node.scrollIntoView({ block: "center" });
+}
+
+// The SVG as a file, for article figures. Colors are set on each mark, so it renders on its own.
+function downloadSvg(svg, name) {
+  const copy = svg.cloneNode(true);
+  copy.setAttribute("xmlns", SVG_NS);
+  copy.setAttribute("font-family", getComputedStyle(document.body).fontFamily);
+  copy.querySelector("rect").setAttribute("fill", getComputedStyle(document.documentElement).getPropertyValue("--panel").trim());
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: "image/svg+xml" }));
+  el("a", { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function renderTimeline(policy, inForce, asOf) {
+  const svg = timelineSvg(policy, asOf, (row) => pickPolicy(row, policy, inForce));
+  const swatch = (d) => {
+    const s = el("span", { className: "ladder-swatch" });
+    s.style.background = d.color;
+    return el("span", {}, [s, d.label]);
+  };
+  const colors = el("p", { className: "ladder-key" }, [DIRECTIONS.tightens, DIRECTIONS.loosens, { label: "Neutral or unclear", color: DIRECTIONS.neutral.color }].map(swatch));
+  const key = el("p", { className: "timeline-key meta",
+    textContent: "● adopted   ○ proposed   | took effect   ✕ failed. Direction is our hand coding, with a reason on each record. Click a mark for its record." });
+  const download = el("button", { type: "button", className: "link-button", textContent: "Download SVG" });
+  download.addEventListener("click", () => downloadSvg(svg, `grid-atlas-timeline-${THEME_NAME}.svg`));
+  document.getElementById("timeline").replaceChildren(el("h2", { textContent: "When each jurisdiction acted" }), svg, colors, key, download);
+}
+
 function renderDetails(county, policy, inForce) {
   const rows = policy.filter((r) => r.geoid === county.geoid).sort((a, b) => b.date.localeCompare(a.date));
   const readings = inForce.filter((r) => r.geoid === county.geoid).sort((a, b) => a.town.localeCompare(b.town));
@@ -833,6 +964,7 @@ async function main() {
   renderLegend(region);
   if (nearData && ringsData) areaCard(null, "Whole region", null);
   renderStatewide(policy);
+  renderTimeline(policy, inForce, region.generated_at);
 
   const credits = [`Boundaries: <a href="${region.layers.counties.source_url}">U.S. Census Bureau</a>`];
   const lines = region.layers.transmission;
